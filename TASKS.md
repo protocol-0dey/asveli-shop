@@ -4,7 +4,9 @@ Rules: one line per task. Change status, do not delete lines. Put your name in [
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
 ## Argon (server 3.125.234.105, sales & catalogue)
-- TODO [Argon] Install this repo on the server (see HANDOFF.md, part 2), run `npm test` in backend, start the admin.
+- DONE [Owner+Claude] New server 145.239.30.155: repo installed, tests pass, service `asveli` runs, db restored (66 products).
+- TODO [Argon] Plan the catalog import from Drive (ASVELI-Global-Catalog-900M, 59 GB): B2B folders first, disk is 100 GB.
+- TODO [Argon] Daily backup of data/asveli.db to gdrive:AWS-shop-server-backup/asveli-db (sqlite .backup + zstd + rclone).
 - TODO [Argon] Owner creates the `Argon` API key (role sales_manager); you import products (ARGON.md → Import).
 - TODO [Argon] Run autocat dry → apply; report how many products have no category.
 - TODO [Argon] `check_all_cards`, then fix the worst cards (`sales_cards_to_fix`). No invented facts.
@@ -17,6 +19,10 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - DONE [Claude] v17: sales department, sub-agents, owner-away mode, free delivery, Shopify CSV import, category tags sync.
 
 ## Owner (decisions only the owner makes)
+- TODO [Owner] Revoke rclone access in Google account (token was visible on a screenshot) and reconnect `rclone config reconnect gdrive:`.
+- TODO [Owner] DNS: api.asveli.com → 145.239.30.155 (then Claude/Argon set up nginx + HTTPS).
+- TODO [Owner] Re-enter Shopify and AI keys in the admin (old encrypted ones are unreadable).
+- TODO [Owner] OVH b3-16 is free for 1 month only (~366 zł + VAT after): decide before ~25.12.
 - TODO [Owner] Publish the Shopify theme "Asveli"? (Claude never publishes without your yes.)
 - TODO [Owner] Keep Express 65 zł or drop it?
 - TODO [Owner] Who pays return shipping?

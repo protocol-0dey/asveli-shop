@@ -33,6 +33,15 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-11-29: move to the new server
+- Old server 3.125.234.105 is gone. New server: OVH Public Cloud b3-16, Warsaw, 145.239.30.155, users ubuntu + admin.
+- Restored from Google Drive (AWS-shop-server-backup): database of 26.11 02:15 — 66 products, 1 user (aleks), 0 orders.
+- The old .env was lost: new secrets made by ops/setup-server.sh (copy on Drive: ASVELI-secrets/). Secrets saved inside the admin
+  (Shopify, AI keys) must be entered again. Owner 2FA was reset; new password set on the server.
+- Service `asveli` (systemd) runs the admin: public API 127.0.0.1:3000, admin 127.0.0.1:3001 (SSH tunnel only).
+- Argon: agy 1.5.20 installed, ~/.gemini restored from the backup, new API key `Argon` (sales_manager).
+- Not done yet: nginx + HTTPS for api.asveli.com (DNS must point to 145.239.30.155), catalog import (59 GB on Drive), backups to Drive.
+
 ### Claude — v17 upload
 - Uploaded asveli-shop v17 (137 tests: 135 pass, 2 skipped).
 - Shopify: B2B page /pages/dla-firm, 6 B2B collections, menus. Theme "Asveli" committed, NOT published.
