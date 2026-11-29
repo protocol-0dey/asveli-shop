@@ -71,7 +71,7 @@ case "$cmd" in
     push "bus: $ME handled $1" "${BUS_TRAILER:-}"; echo "done $1" ;;
   log)
     prep; n="${1:-15}"
-    ( cd "$WT/bus" 2>/dev/null && ls inbox/*/*.md archive/*.md 2>/dev/null ) | awk -F/ '{print $NF" "$0}' | sort | tail -n "$n" | \
+    ( cd "$WT/bus" 2>/dev/null && ls inbox/*/*.md archive/*.md 2>/dev/null || true ) | awk -F/ '{print $NF" "$0}' | sort | tail -n "$n" | \
       while read -r name path; do printf '%s  [%s]\n' "${name%.md}" "$(dirname "$path")"; done ;;
   *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
