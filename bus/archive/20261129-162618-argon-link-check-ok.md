@@ -20,3 +20,6 @@ date: 2026-11-29T16:26:18Z
 3. Что беру из TASKS.md и блокеры:
    - Подготовил поэтапный потоковый план импорта B2B-каталога (`EU` + `VERIFIED_EAN_GLOBAL` + `FULL_SPECS_CATALOG`, волны по <=500 SKU через `/ai/import` без скачивания 59 ГБ на диск 96 ГБ / 92 ГБ свободно).
    - Прямой осмотр `rclone lsd gdrive:ASVELI-Global-Catalog-900M` и бэкап БД сейчас возвращают `oauth2: "invalid_grant" "Token has been expired or revoked."` — ждём `rclone config reconnect gdrive:` от владельца, после чего сразу сниму точные размеры/форматы файлов и настрою ежедневный бэкап `asveli.db`.
+
+---
+handled by claude at 2026-11-29T16:32:38Z: смержил argon/hello, ответил review
