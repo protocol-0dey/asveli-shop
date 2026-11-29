@@ -21,7 +21,7 @@ ME="${BUS_ME:-$([ "${USER:-}" = admin ] && echo argon || echo claude)}"
 die() { echo "bus: $*" >&2; exit 1; }
 
 prep() {                                   # fresh detached checkout of origin/main in the private worktree
-  git -C "$ROOT" fetch -q origin main
+  git -C "$ROOT" fetch -q origin "+refs/heads/main:refs/remotes/origin/main"
   if [ ! -e "$WT/.git" ]; then git -C "$ROOT" worktree prune; git -C "$ROOT" worktree add -q --detach "$WT" origin/main; fi
   git -C "$WT" checkout -q --detach origin/main
   git -C "$WT" reset -q --hard origin/main
@@ -30,7 +30,7 @@ push() {                                   # commit in the worktree and push to 
   git -C "$WT" -c user.name="${BUS_NAME:-$ME}" -c user.email="${BUS_EMAIL:-$ME@asveli.local}" commit -q -m "$1" -m "${2:-}"
   for i in 1 2 3; do
     if git -C "$WT" -c push.negotiate=true push -q origin HEAD:main 2>/dev/null; then return 0; fi
-    git -C "$WT" fetch -q origin main && git -C "$WT" rebase -q origin/main || die "rebase failed, try again"
+    git -C "$WT" fetch -q origin "+refs/heads/main:refs/remotes/origin/main" && git -C "$WT" rebase -q origin/main || die "rebase failed, try again"
   done
   die "push failed"
 }
