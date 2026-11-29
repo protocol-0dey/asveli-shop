@@ -3,11 +3,12 @@
 Rules: one line per task. Change status, do not delete lines. Put your name in [ ].
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
-## Argon (server 3.125.234.105, sales & catalogue)
+## Argon (server 145.239.30.155, sales & catalogue)
+- DONE [Argon] Link check (`bus/`, MCP `shop_overview`: 66 products, 0 orders) and staged streaming B2B catalog import plan drafted.
 - DONE [Owner+Claude] New server 145.239.30.155: repo installed, tests pass, service `asveli` runs, db restored (66 products).
-- TODO [Argon] Plan the catalog import from Drive (ASVELI-Global-Catalog-900M, 59 GB): B2B folders first, disk is 100 GB.
-- TODO [Argon] Daily backup of data/asveli.db to gdrive:AWS-shop-server-backup/asveli-db (sqlite .backup + zstd + rclone).
-- TODO [Argon] Owner creates the `Argon` API key (role sales_manager); you import products (ARGON.md → Import).
+- BLOCKED [Argon] Plan & inspect live catalog on Drive (ASVELI-Global-Catalog-900M, 59 GB): wave plan ready, live `rclone lsd` blocked by `oauth2: invalid_grant` until owner runs `rclone config reconnect gdrive:`.
+- BLOCKED [Argon] Daily backup of data/asveli.db to gdrive:AWS-shop-server-backup/asveli-db (sqlite .backup + zstd + rclone) — awaits `rclone config reconnect gdrive:`.
+- BLOCKED [Argon] Owner creates/updates the `Argon` API key with role `sales_manager` in `~/.gemini/config/mcp_config.json` (`sales_whoami` currently 403 under `catalog_manager`); then import products (ARGON.md → Import).
 - TODO [Argon] Run autocat dry → apply; report how many products have no category.
 - TODO [Argon] `check_all_cards`, then fix the worst cards (`sales_cards_to_fix`). No invented facts.
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.

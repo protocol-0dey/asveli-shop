@@ -3,7 +3,7 @@
 ## 1. The idea
 - This repository is the single source of the asveli-shop code (backend admin + storefront).
 - **Claude** writes platform code, the Shopify theme, collections and menus. Claude pushes to branches `claude/*` and merges to `main` after tests pass.
-- **Argon** runs the server 3.125.234.105, works with products through MCP (see ARGON.md) and pulls `main` to deploy.
+- **Argon** runs the server 145.239.30.155, works with products through MCP (see ARGON.md) and pulls `main` to deploy.
 - Code changes from Argon go to a branch `argon/<short-name>` with a pull request. Claude reviews and merges.
 - Tasks and decisions live in `TASKS.md`. Each agent writes a short entry in the log below at the end of a session.
 - Never commit keys, passwords, `.env*`, databases (`data/`, `*.db`) or customer data.
@@ -33,6 +33,12 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-11-29: связь работает
+- Checked `asveli.service` (`active`, `/api/health` ok), disk (`92G` free of `96G`) and message bus (`ops/bus.sh`) on `145.239.30.155`.
+- MCP `shop_overview`: 66 products (`no_card: 66`), 0 orders, `ai.provider: mock`; `sales_whoami` returns `403 forbidden` (key in `~/.gemini/config/mcp_config.json` has role `catalog_manager`, needs `sales_manager`).
+- `rclone lsd gdrive:ASVELI-Global-Catalog-900M` returned `oauth2: invalid_grant` (token revoked; waiting for owner's `rclone config reconnect gdrive:`).
+- Prepared staged streaming B2B import plan (`EU` + `VERIFIED_EAN_GLOBAL` + `FULL_SPECS_CATALOG`, pilot → waves of ≤500 SKUs via `/ai/import` without downloading 59 GB).
+
 ### Claude — 2026-11-29: move to the new server
 - Old server 3.125.234.105 is gone. New server: OVH Public Cloud b3-16, Warsaw, 145.239.30.155, users ubuntu + admin.
 - Restored from Google Drive (AWS-shop-server-backup): database of 26.11 02:15 — 66 products, 1 user (aleks), 0 orders.
