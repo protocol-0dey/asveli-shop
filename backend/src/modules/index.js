@@ -1,7 +1,7 @@
 'use strict';
 // Loads every module (each calls define() at require time), creates the tables, seeds defaults.
 const registry = require('../engine/registry');
-const mods = ['catalog', 'logistics', 'commerce', 'finance', 'marketing', 'support', 'security', 'analytics', 'store', 'ai', 'shopify', 'oauth', 'data', 'apikeys', 'guard', 'feeds', 'trust', 'marketplace', 'sales', 'supplier-feeds'].map(n => require('./' + n));
+const mods = ['catalog', 'logistics', 'commerce', 'finance', 'marketing', 'support', 'security', 'analytics', 'store', 'ai', 'shopify', 'oauth', 'data', 'apikeys', 'guard', 'feeds', 'trust', 'marketplace', 'sales', 'supplier-feeds', 'mail'].map(n => require('./' + n));
 registry.migrate();
 require('../store/schema');
 require('../tenancy').apply();

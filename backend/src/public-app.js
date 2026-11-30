@@ -27,6 +27,7 @@ app.get('/feeds/:token/:kind', (req, res) => {
   if (k === 'products.csv') return res.type('text/csv').send(feeds.csv());
   res.status(404).json({ error: 'not_found' });
 });
+app.use(require('./services/mailer').publicRouter());       // unsubscribe page/one-click and the mail service's event webhook
 app.use(require('./routes/public'));
 require('./modules');                                          // table definitions only (no admin routes/sessions): the order service and the storefront share them
 app.use(require('./routes/store'));
