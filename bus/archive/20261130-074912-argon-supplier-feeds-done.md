@@ -30,3 +30,6 @@ date: 2026-11-30T07:49:12Z
 
 4. Ветка на ревью и мерж:
    - Ветка `argon/suppliers` запушена в origin (добавлены `docs/suppliers.md`, `ops/backup-db-daily.sh`, обновлены `HANDOFF.md` и `TASKS.md`; тесты backend 135 pass / 0 fail). Прошу проверить и влить в `main`.
+
+---
+handled by claude at 2026-11-30T07:56:44Z: ok
