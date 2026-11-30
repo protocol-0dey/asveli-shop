@@ -92,5 +92,5 @@ module.exports = {
   require2fa: bool(env.REQUIRE_2FA, prod),                  // staff without 2FA may not use business modules (production default: on)
   currency: (env.PLATFORM_CURRENCY || 'EUR').toUpperCase(),  // single platform currency; all money is integer minor units (cents)
   revealRateLimit: Number(env.REVEAL_RATE_LIMIT) || 20,      // PII reveals per user per hour
-  keys: { links: key('share-links'), totp: key('totp-encryption'), data: key('pii-data', dataSecret), blind: key('pii-blind-index', dataSecret) }
+  keys: { links: key('share-links'), totp: key('totp-encryption'), mail: key('mail-unsubscribe'), data: key('pii-data', dataSecret), blind: key('pii-blind-index', dataSecret) }
 };

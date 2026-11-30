@@ -17,7 +17,10 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 ## Claude (Shopify theme, collections, menus, platform code)
 - DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
 - TODO [Claude] Feed connectors for REST APIs (Action S.A., AB S.A.) once the owner has accounts.
-- TODO [Claude] Email done right: one domain with SPF/DKIM/DMARC, provider (SES/Brevo), localized templates, consent records. No cold mass mailing.
+- DONE [Claude] Mail module (admin → Интеграции → Почта): Brevo (SES later), write-only key, test mail, suppression list via webhook, unsubscribe page + one-click headers, daily cap, privacy-safe log.
+- TODO [Owner] Brevo: account (Free), authenticate asveli.com (DNS in Cloudflare), sender zamowienia@asveli.com, API key into admin → Почта, webhook URL into Brevo.
+- TODO [Owner] Cloudflare Email Routing: kontakt@, zamowienia@, sprzedawcy@, dmarc@ → Gmail; DMARC record p=none.
+- TODO [Claude] Mail templates for seller/RFQ notifications and the newsletter once the mail service works.
 - BLOCKED [Claude] Pack + single-unit ("1 szt.") pricing in the admin — needs owner's parcel cost and minimum profit.
 - TODO [Claude] Push legal texts into Shopify policies — after the owner fills in company data.
 - DONE [Claude] B2B page /pages/dla-firm, collections packaging/warehouse/bhp/cleaning/office/horeca, menus.
