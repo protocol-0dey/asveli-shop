@@ -62,6 +62,21 @@ body: { "seller_id": 1, "csv": "<the CSV text>" }
 
 Category: a tag `cat-<slug>` (for example `cat-packaging-film`) puts the product in that category. Without a tag the title decides.
 
+### Supplier feeds (the main source of products)
+
+Wholesalers' catalogues come in as feeds and refresh themselves. Resource `supplier_feeds` (admin: «Фиды поставщиков»).
+
+1. `create_record` `supplier_feeds`: `name`, `seller_id`, `format` (`ceneo` | `iof` | `xml` | `csv`), `url` (https), `markup_pct`,
+   `shipping_cost` and `min_profit` (in grosze — delivery is free, so they must be inside the price), `sku_prefix` (e.g. `ACT`),
+   `category_default` (optional). For `xml`/`csv` also `mapping` (JSON): `item` (XML element of one product), `id`, `title`, `description`,
+   `price`, `vat`, `stock`, `ean`, `brand`, `mpn`, `category`, `images`, `weight`, `url`. XML paths: `nazwa`, `cena@netto`, `zdjecia/zdjecie`.
+2. `record_action` `dry_run`: reads up to 500 products, writes nothing, shows 20 with computed cost and price and the errors. Check it.
+3. `record_action` `run_now`, then set `active: true` and `interval_min` (default 120) — the server refreshes it by itself.
+4. A feed behind a login: set `auth_kind` and `auth_user`; the password/token is set by the owner only (`set_secret`). Never ask for it in chat.
+
+Rules built in: new products are drafts (moderation decides), cards you edited keep their text (only price, cost and stock refresh),
+products gone from a feed get stock 0, a feed that suddenly shrinks below half is not applied, at most `max_new_per_run` new products per run.
+
 ### Put products into categories
 
 - Check first, without saving: `admin_api POST /catalog/autocat` with body `{ "dry": true, "limit": 400 }`.

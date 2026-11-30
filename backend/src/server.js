@@ -29,6 +29,7 @@ if (require.main === module) {
   if (process.env.JOBS !== '0') require('./services/trust').start();             // yearly seller re-certification watch
   require('./services/mirror').start();                                          // live copy into the external SQL database (when switched on)
   if (process.env.JOBS !== '0') require('./services/backup').service().start();
+  if (process.env.JOBS !== '0') require('./services/supplier-feeds').start();        // wholesalers' feeds on their schedules
   if (process.env.JOBS !== '0') require('./services/i18n').start();                                      // auto-translation of cards (when switched on)                          // scheduled encrypted backups (when switched on)
   const stop = () => { pub.close(); adm.close(() => { db.close(); process.exit(0); }); setTimeout(() => process.exit(0), 5000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);

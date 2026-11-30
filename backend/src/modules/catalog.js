@@ -9,7 +9,7 @@ const { event, now } = require('../services/common');
 const { can } = require('../iam/permissions');
 const ai = require('../services/ai');
 
-const SRC_TYPES = ['url', 'pdf', 'vision', 'manual'];
+const SRC_TYPES = ['url', 'pdf', 'vision', 'manual', 'feed'];
 const activeBrand = () => db.prepare('SELECT * FROM m_brand_kits WHERE active=1 ORDER BY id DESC LIMIT 1').get() || null;
 
 const CC = /^[A-Z]{2}$/;
