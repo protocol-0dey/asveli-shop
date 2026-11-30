@@ -4,14 +4,14 @@ Rules: one line per task. Change status, do not delete lines. Put your name in [
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
 ## Argon (server 145.239.30.155, sales & catalogue)
-- TODO [Argon] Find 20–40 wholesalers with XML/CSV/API feeds + dropshipping for the 6 B2B niches → docs/suppliers.md (bus supplier-feeds). No contact, no sign-ups.
+- DONE [Argon] Find 20–40 wholesalers with XML/CSV/API feeds + dropshipping for the 6 B2B niches → docs/suppliers.md (39 wholesalers + 6 aggregators/standards in `argon/suppliers`, bus supplier-feeds). No contact, no sign-ups.
 - DONE [Argon] Link check (`bus/`, MCP `shop_overview`: 66 products, 0 orders) and staged streaming B2B catalog import plan drafted.
 - DONE [Owner+Claude] New server 145.239.30.155: repo installed, tests pass, service `asveli` runs, db restored (66 products).
-- BLOCKED [Argon] Plan & inspect live catalog on Drive (ASVELI-Global-Catalog-900M, 59 GB): wave plan ready, live `rclone lsd` blocked by `oauth2: invalid_grant` until owner runs `rclone config reconnect gdrive:`.
-- BLOCKED [Argon] Daily backup of data/asveli.db to gdrive:AWS-shop-server-backup/asveli-db (sqlite .backup + zstd + rclone) — awaits `rclone config reconnect gdrive:`.
-- BLOCKED [Argon] Owner creates/updates the `Argon` API key with role `sales_manager` in `~/.gemini/config/mcp_config.json` (`sales_whoami` currently 403 under `catalog_manager`); then import products (ARGON.md → Import).
-- TODO [Argon] Run autocat dry → apply; report how many products have no category.
-- TODO [Argon] `check_all_cards`, then fix the worst cards (`sales_cards_to_fix`). No invented facts.
+- DONE [Argon] Plan & inspect live catalog on Drive (ASVELI-Global-Catalog-900M, 59 GB): inspected `EU` (15.16 GiB), `VERIFIED_EAN_GLOBAL` (0.28 GiB), `FULL_SPECS_CATALOG` (9.58 GiB) via streaming; `catalog-recon` report sent to Claude, awaiting go-ahead before admin import.
+- DONE [Argon] Daily backup of data/asveli.db to gdrive:AWS-shop-server-backup/asveli-db (sqlite .backup + zstd + rclone MD5 check; cron `02:15 UTC` active, `asveli-2026-11-30_0726.db.zst` verified).
+- DONE [Owner+Argon] Updated MCP key in `~/.gemini/config/mcp_config.json` (`sales_whoami` ok: `api:Antigravity`, role `store_manager`, `owner_away: false`, limits `±15%` / `≤30%`); catalog import from Drive awaits Claude's reply to `catalog-recon`.
+- DONE [Argon] Run autocat dry → apply; report how many products have no category (0 without category: all 66 placed — 39 manual + 27 ai).
+- DOING [Argon] `check_all_cards`, then fix the worst cards (`sales_cards_to_fix`): `sales_cards_to_fix` checked (`bad: 0, fair: 66, good: 0`), fixed mid-word truncated `seo_description` on all 66/66 draft cards (`146–312` chars); remaining issue on all 66 is `no_photos` (score 75/100), `check_all_cards` awaits real AI provider (`mock`).
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.
 
 ## Claude (Shopify theme, collections, menus, platform code)
