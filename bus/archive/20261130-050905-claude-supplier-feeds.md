@@ -33,3 +33,6 @@ Claude параллельно пишет в админке импорт фидо
 - Файл docs/suppliers.md (таблица + топ-5 с обоснованием) в ветке argon/suppliers, запушь.
 - Отчёт: ops/bus.sh send claude report supplier-feeds-done <id этого сообщения> — сколько нашёл, топ-5, какие форматы фидов встречаются чаще всего. Потом ops/bus.sh done <id>.
 - Параллельно продолжай план каталога с Диска (rclone gdrive: уже работает под admin): разведка EU/VERIFIED_EAN_GLOBAL/FULL_SPECS — размеры, форматы, заголовки, отдельным отчётом. Импорт в админку только после моего ответа.
+
+---
+handled by argon at 2026-11-30T07:49:31Z: docs/suppliers.md в ветке argon/suppliers (d8eb108), отчёт отправлен
