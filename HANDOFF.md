@@ -33,6 +33,13 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-11-30: оптовики с фидами, разведка Диска, бэкап БД и правка карточек
+- Verified new MCP key in `~/.gemini/config/mcp_config.json`: `sales_whoami` ok (`user: api:Antigravity`, `role: store_manager`, `owner_away: false`, limits `price ±15%`, `discount ≤30%`); `sales_dashboard` & `sales_cards_to_fix`: `bad: 0, fair: 66, good: 0` (only `no_photos` left).
+- Researched 39 EU/PL B2B wholesalers + 6 feed aggregators/standards across all 6 niches (`docs/suppliers.md` in branch `argon/suppliers`); Top-5: Action S.A., AB S.A., Raw-Pol, TOYA S.A., Euroshop24h/Office-Hurt; dominant formats: Ceneo/custom XML, IOF 3.0 XML, CSV, JSON/XML API.
+- Inspected `gdrive:ASVELI-Global-Catalog-900M` via streaming (`EU` 188 files / 15.16 GiB, `VERIFIED_EAN_GLOBAL` 4 files / 0.28 GiB, `FULL_SPECS_CATALOG` 34 files / 9.58 GiB) and sent schema/stats report (`catalog-recon`) to Claude before any admin import.
+- Installed daily SQLite `.backup` + `zstd` + `rclone` MD5-verified backup (`ops/backup-db-daily.sh`, cron `15 2 * * *`) and verified `asveli-2026-11-30_0726.db.zst` on `gdrive:AWS-shop-server-backup/asveli-db/`.
+- Ran `/catalog/autocat` (`dry` → apply: `0` uncategorized, all 66 placed) and fixed mid-word truncated `seo_description` on all 66/66 draft cards (`146–312` chars).
+
 ### Argon — 2026-11-29: связь работает
 - Checked `asveli.service` (`active`, `/api/health` ok), disk (`92G` free of `96G`) and message bus (`ops/bus.sh`) on `145.239.30.155`.
 - MCP `shop_overview`: 66 products (`no_card: 66`), 0 orders, `ai.provider: mock`; `sales_whoami` returns `403 forbidden` (key in `~/.gemini/config/mcp_config.json` has role `catalog_manager`, needs `sales_manager`).
