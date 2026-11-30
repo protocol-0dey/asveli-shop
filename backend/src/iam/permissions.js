@@ -9,7 +9,7 @@ const L2 = [...L1, 'tickets.l2', 'returns.*', 'disputes.read', 'disputes.write',
 const ROLES = {
   owner:            { label: 'Owner',                 perms: ['*'] },
   security_admin:   { label: 'Security admin',        perms: ['audit.read', 'staff.read', 'fraud.*', 'alerts.*', 'sessions.read', 'guard.*'] },
-  catalog_manager:  { label: 'Catalog manager',       perms: ['ai.*', 'brand.*', 'channels.*', 'shopify.*', 'sellers.read', 'sellers.write', 'products.read', 'products.write', 'stock.*', 'inbound.*', 'compliance.read', 'orders.read', 'files.read', 'files.write'] },
+  catalog_manager:  { label: 'Catalog manager',       perms: ['ai.*', 'supplier_feeds.*', 'brand.*', 'channels.*', 'shopify.*', 'sellers.read', 'sellers.write', 'products.read', 'products.write', 'stock.*', 'inbound.*', 'compliance.read', 'orders.read', 'files.read', 'files.write'] },
   kyc_officer:      { label: 'KYC / onboarding',      perms: ['sellers.*', 'files.read', 'files.write', 'files.kyc', 'compliance.*', 'pii.reveal'] },
   moderator:        { label: 'Content moderator',     perms: ['ai.read', 'ai.review', 'brand.read', 'products.read', 'products.moderate', 'reviews.read', 'reviews.moderate', 'compliance.read', 'sellers.read', 'customers.read'] },
   logistics:        { label: 'Logistics',             perms: ['shopify.read', 'warehouses.*', 'stock.*', 'inbound.*', 'shipments.*', 'carriers.*', 'returns.*', 'orders.read', 'products.read'] },

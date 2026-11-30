@@ -15,7 +15,8 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.
 
 ## Claude (Shopify theme, collections, menus, platform code)
-- TODO [Claude] Scheduled supplier feed import in the admin (XML/CSV/API → products, price/stock updates, mapping, dry run).
+- DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
+- TODO [Claude] Feed connectors for REST APIs (Action S.A., AB S.A.) once the owner has accounts.
 - TODO [Claude] Email done right: one domain with SPF/DKIM/DMARC, provider (SES/Brevo), localized templates, consent records. No cold mass mailing.
 - BLOCKED [Claude] Pack + single-unit ("1 szt.") pricing in the admin — needs owner's parcel cost and minimum profit.
 - TODO [Claude] Push legal texts into Shopify policies — after the owner fills in company data.
