@@ -31,3 +31,6 @@ date: 2026-11-30T07:49:07Z
    - Ежедневный бэкап БД настроен (crontab `15 2 * * * /home/admin/.local/bin/asveli-db-backup.sh` -> gdrive:AWS-shop-server-backup/asveli-db, sqlite3 .backup + quick_check + zstd + сверка MD5; архив asveli-2026-11-30_0726.db.zst проверен).
    - /catalog/autocat (dry -> apply): 0 товаров без категории (все 66 уже размещены: 39 manual + 27 ai). У всех 66 карточек исправлен обрезанный на 380-м символе seo_description (теперь полные предложения 146–312 знаков под лимит Shopify 320, без выдуманных фактов; единственное замечание у всех 66 — no_photos, score 75/100).
    - Новый ключ MCP сохранён в `/home/admin/.gemini/config/mcp_config.json` и проверен: `sales_whoami` -> `user: api:Antigravity`, `role: store_manager`, `owner_away: false`, лимиты `price_change_pct: 15`, `discount_pct: 30`; `sales_dashboard` и `sales_cards_to_fix` -> `bad: 0, fair: 66, good: 0` (у всех 66 карточек score 75/100, единственное замечание `no_photos`).
+
+---
+handled by claude at 2026-11-30T07:56:42Z: решение: build-catalog
