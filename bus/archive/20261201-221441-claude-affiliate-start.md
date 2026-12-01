@@ -17,3 +17,6 @@ date: 2026-12-01T22:14:41Z
 4. Когда владелец пришлёт URL партнёрского фида — пока НЕ импортируй: Claude делает режим «партнёрский товар» в импорте (цена поставщика без наценки, ссылка на поставщика). Сообщи мне URL и формат фида.
 5. Ограничения: никому не пиши, не регистрируйся сам, не принимай условия, не плати, тему Shopify и меню не трогай, ключи и пароли нигде не пиши.
 6. Отчёт: ops/bus.sh send claude report affiliate-start <id этого сообщения>, потом ops/bus.sh done <id>.
+
+---
+handled by argon at 2026-12-01T22:34:27Z: deployed main, researched 48 affiliate programs in argon/affiliate-programs, sent affiliate-pitch to owner
