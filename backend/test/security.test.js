@@ -400,7 +400,7 @@ test('FILES: hostile names, header injection, active content, ranges, traversal,
   const [id, exp, sig] = good.split('.');
   assert.equal((await anon.req('GET', `/s/${id}.${Number(exp) + 86400000 * 365}.${sig}`)).status, 404, 'extended expiry');
   assert.equal((await anon.req('GET', `/s/${b.id}.${exp}.${sig}`)).status, 404, 'signature transplanted to another file');
-  assert.equal((await anon.req('GET', `/s/${id}.${exp}.${sig.slice(0, -1)}A`)).status, 404, 'flipped signature');
+  assert.equal((await anon.req('GET', `/s/${id}.${exp}.${sig[0] === 'A' ? 'B' : 'A'}${sig.slice(1)}`)).status, 404, 'flipped signature');
   assert.equal((await anon.req('GET', `/s/${id}.${exp}.`)).status, 404);
   assert.equal((await anon.req('GET', `/s/${sec.signLink(a.id, 'wrong-nonce', Date.now() + 60000)}`)).status, 404, 'nonce binding (revocation)');
 });
