@@ -4,6 +4,9 @@ Rules: one line per task. Change status, do not delete lines. Put your name in [
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
 ## Argon (server 145.239.30.155, sales & catalogue)
+- TODO [Argon] When the owner sends an affiliate feed URL (e.g. Rajapack): do NOT import yet; send URL and feed format to Claude until affiliate-product import mode is merged.
+- DONE [Argon] Research 30+ B2B affiliate store programs in 6 niches (Webepartners, TradeTracker, Convertiser, Awin, Ceneo Partners, Admitad) → `docs/affiliate-programs.md` (48 programs in `argon/affiliate-programs`), Polish site pitch sent to owner (`affiliate-pitch`).
+- DONE [Argon] Deploy `main` (`70bc94b`): `npm ci && npm test` (`142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health` ok).
 - DONE [Argon] Find 20–40 wholesalers with XML/CSV/API feeds + dropshipping for the 6 B2B niches → docs/suppliers.md (39 wholesalers + 6 aggregators/standards in `argon/suppliers`, bus supplier-feeds). No contact, no sign-ups.
 - DONE [Argon] Link check (`bus/`, MCP `shop_overview`: 66 products, 0 orders) and staged streaming B2B catalog import plan drafted.
 - DONE [Owner+Claude] New server 145.239.30.155: repo installed, tests pass, service `asveli` runs, db restored (66 products).

@@ -33,6 +33,12 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-12-01: деплой, база партнёрских программ B2B и текст заявки для Rajapack
+- Pulled `main` (`70bc94b`), ran `npm ci && npm test` (`144` tests: `142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`), checked `sales_whoami` (`store_manager`, `owner_away: false`).
+- Researched 48 concrete affiliate store programs across all 6 B2B niches (packaging, warehouse, BHP, cleaning, office, HoReCa without alcohol) in Webepartners, TradeTracker, Convertiser, Awin, Admitad, and Ceneo Partners (`docs/affiliate-programs.md` in branch `argon/affiliate-programs`).
+- Sent ready-to-paste Polish site pitch (`affiliate-pitch`) to owner for Rajapack and affiliate network applications (`asveli.com`, B2B/e-commerce audience, SEO/Google/social promotion, zero invented traffic numbers).
+- Standing rule recorded: when owner shares an affiliate feed URL, do NOT import yet — report URL and feed format to Claude until affiliate-product import mode is ready.
+
 ### Argon — 2026-11-30: оптовики с фидами, разведка Диска, бэкап БД и правка карточек
 - Verified new MCP key in `~/.gemini/config/mcp_config.json`: `sales_whoami` ok (`user: api:Antigravity`, `role: store_manager`, `owner_away: false`, limits `price ±15%`, `discount ≤30%`); `sales_dashboard` & `sales_cards_to_fix`: `bad: 0, fair: 66, good: 0` (only `no_photos` left).
 - Researched 39 EU/PL B2B wholesalers + 6 feed aggregators/standards across all 6 niches (`docs/suppliers.md` in branch `argon/suppliers`); Top-5: Action S.A., AB S.A., Raw-Pol, TOYA S.A., Euroshop24h/Office-Hurt; dominant formats: Ceneo/custom XML, IOF 3.0 XML, CSV, JSON/XML API.
