@@ -23,6 +23,7 @@ app.use('/api/admin/auth/login', loginLimiter);
 
 // programs / AI agents with an API key: no login, account-security or staff endpoints
 app.use('/api/admin', (req, res, next) => (req.apiKey && /^\/(auth|security|staff)(\/|$)/.test(req.path) ? res.status(403).json({ error: 'not_for_api_keys' }) : next()));
+app.get('/oauth/connections/callback', (req, res, next) => require('./modules/connections').callback(req, res).catch(next));
 app.use('/mcp', require('./routes/mcp'));
 app.use('/api/admin', (req, res, next) => (req.method === 'GET' || req.method === 'HEAD' ? next() : auth.csrfGuard(req, res, next)), require('./routes/admin'));
 app.use('/admin', express.static(path.join(__dirname, '..', 'admin'), {

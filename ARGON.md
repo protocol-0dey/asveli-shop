@@ -156,3 +156,11 @@ To avoid two agents changing the same thing:
 - **Claude:** Shopify theme, collections and menus, the asveli-shop platform code.
 
 Before you change a theme, a menu or a collection, ask the owner.
+
+## Подключения (внешние сервисы)
+
+Владелец входит в сервис один раз в админке («Интеграции → Подключения»): OAuth-кнопка или вставленный токен. Ты работаешь с сервисом через MCP:
+- `connections_list` — что подключено (id, хосты, режим изменений). Токенов не видно и не будет.
+- `connection_call` — вызов API: `{id, method, path, query, body, reason}`. GET выполняется сразу. POST/PUT/PATCH/DELETE в режиме `approve` уходят владельцу на подтверждение; всегда пиши в `reason`, что меняешь и зачем.
+- `connection_request` — статус такого запроса.
+Не пытайся получить токен, обойти хосты сервиса или повторять отклонённый запрос. Публикации в соцсетях и изменения DNS — только через подтверждение владельца.
