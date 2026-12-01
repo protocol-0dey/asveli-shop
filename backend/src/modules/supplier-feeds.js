@@ -14,6 +14,7 @@ define({
     { k: 'name', label: 'Поставщик (название)', t: 'text', req: true, max: 120 },
     { k: 'seller_id', label: 'Продавец, от имени которого товары', t: 'ref', ref: 'sellers', req: true },
     { k: 'format', label: 'Формат фида', t: 'enum', vals: ['ceneo', 'iof', 'xml', 'csv'], def: 'ceneo', req: true },
+    { k: 'mode', label: 'Режим: dropship — продаём сами (наценка, доставка); affiliate — партнёрский товар (цена поставщика, ссылка «Kup u dostawcy»)', t: 'enum', vals: ['dropship', 'affiliate'], def: 'dropship' },
     { k: 'url', label: 'Адрес фида (https, без логина в адресе)', t: 'text', req: true, max: 600, pattern: /^https?:\/\/[^\s"'<>]+$/ },
     { k: 'auth_kind', label: 'Доступ к фиду', t: 'enum', vals: ['none', 'basic', 'header', 'query'], def: 'none' },
     { k: 'auth_user', label: 'Логин (basic) / имя заголовка (header) / имя параметра (query)', t: 'text', max: 120 },

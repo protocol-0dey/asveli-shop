@@ -255,3 +255,16 @@ test('category tags: a product placed in our tree reaches Shopify with cat-* tag
   assert.ok(s.tags.includes('cat-office-b2b') && s.tags.includes('cat-office-supplies') && !s.tags.includes('cat-packaging'), JSON.stringify(s.tags));
   assert.ok(s.tags.includes('promo-black-friday') && s.tags.includes('asveli'));
 });
+
+test('affiliate offer: reaches Shopify with the partner link in custom.buy_url and the asveli-affiliate tag; needs a link', async () => {
+  assert.equal((await call(owner, 'POST', '/m/products', { sku: 'AFF-0', title: 'Karton klapowy', seller_id: seller.id, category: 'Packaging', price: 390, offer_type: 'affiliate' })).j.error, 'affiliate_needs_buy_url');
+  const link = 'https://track.example-network.pl/click?p=123&url=https%3A%2F%2Fsupplier.example.pl%2Fkarton';
+  const p = await mkProduct({ sku: 'AFF-1', title: 'Karton klapowy 300x200x100', category: 'Packaging', price: 390, offer_type: 'affiliate', buy_url: link });
+  await sync('push');
+  const s = await shopOf(p.id);
+  assert.equal(s.buyUrl, link); assert.ok(s.tags.includes('asveli-affiliate'), JSON.stringify(s.tags));
+  // a new link from the feed goes out on the next push
+  await ok(owner, 'PATCH', `/m/products/${p.id}`, { buy_url: link + '&v=2' });
+  await sync('push'); await wait(300);
+  assert.equal((await shopOf(p.id)).buyUrl, link + '&v=2');
+});

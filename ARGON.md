@@ -72,7 +72,8 @@ Wholesalers' catalogues come in as feeds and refresh themselves. Resource `suppl
    `price`, `vat`, `stock`, `ean`, `brand`, `mpn`, `category`, `images`, `weight`, `url`. XML paths: `nazwa`, `cena@netto`, `zdjecia/zdjecie`.
 2. `record_action` `dry_run`: reads up to 500 products, writes nothing, shows 20 with computed cost and price and the errors. Check it.
 3. `record_action` `run_now`, then set `active: true` and `interval_min` (default 120) — the server refreshes it by itself.
-4. A feed behind a login: set `auth_kind` and `auth_user`; the password/token is set by the owner only (`set_secret`). Never ask for it in chat.
+4. Affiliate feeds (partner networks: Webepartners, TradeTracker, Awin…): set `mode: "affiliate"`. The price is the supplier's own (no markup, no shipping), the feed's product link (the partner tracking link) becomes `buy_url`, and the shop shows «Kup u dostawcy» instead of the cart. Products without a link are skipped.
+5. A feed behind a login: set `auth_kind` and `auth_user`; the password/token is set by the owner only (`set_secret`). Never ask for it in chat.
 
 Rules built in: new products are drafts (moderation decides), cards you edited keep their text (only price, cost and stock refresh),
 products gone from a feed get stock 0, a feed that suddenly shrinks below half is not applied, at most `max_new_per_run` new products per run.

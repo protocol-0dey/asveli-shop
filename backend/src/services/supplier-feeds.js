@@ -170,6 +170,7 @@ function pricing(feed, it) {
   const p = num(it.price); if (p == null || p <= 0) return null;
   const vat = num(it.vat) ?? feed.vat_default ?? 23, net = it.net !== undefined ? it.net : !!feed.prices_are_net;
   const cost = Math.round(cents(p) * (net ? (100 + vat) / 100 : 1));
+  if (feed.mode === 'affiliate') return { cost: null, price: cost, vat };          // the supplier's own price: no markup, nothing of ours added
   const byMarkup = Math.ceil(cost * (100 + (feed.markup_pct ?? 30)) / 100), byFloor = cost + (feed.shipping_cost || 0) + (feed.min_profit || 0);
   return { cost, price: Math.max(byMarkup, byFloor), vat };
 }
@@ -178,6 +179,7 @@ function normalise(feed, raw) {
   const ext = safeExt(raw.id || raw.mpn || raw.ean); if (!ext) return { error: 'no_id' };
   const title = txt(raw.title, 200); if (!title || title.length < 3) return { ext, error: 'no_title' };
   const pr = pricing(feed, raw); if (!pr) return { ext, error: 'no_price' };
+  if (feed.mode === 'affiliate' && !/^https:\/\/[^\s"'<>]{1,990}$/.test(String(raw.url || '').trim())) return { ext, error: 'no_buy_url' };
   const ean = String(raw.ean || '').replace(/\D/g, ''), stock = num(raw.stock), w = num(raw.weight);
   const images = (Array.isArray(raw.images) ? raw.images : []).map(String).filter(u => /^https:\/\/[^\s"'<>]+$/.test(u) && u.length < 240).slice(0, 8);
   while (images.length && JSON.stringify(images).length > 2000) images.pop();
@@ -187,7 +189,8 @@ function normalise(feed, raw) {
     brand: txt(raw.brand, 60), mpn: txt(raw.mpn, 80), category: txt(raw.category, 60), images,
     // Ceneo gives kg, IOF grams; a mapped feed: a decimal number is kg, a whole number grams
     weight_g: w == null || w < 0 ? null : Math.round((raw.weightUnit || (/[.,]/.test(String(raw.weight)) ? 'kg' : 'g')) === 'kg' ? w * 1000 : w),
-    url: /^https:\/\/[^\s"'<>]{1,290}$/.test(String(raw.url || '')) ? String(raw.url) : null
+    url: /^https:\/\/[^\s"'<>]{1,290}$/.test(String(raw.url || '')) ? String(raw.url) : null,
+    buy_url: /^https:\/\/[^\s"'<>]{1,990}$/.test(String(raw.url || '').trim()) ? String(raw.url).trim() : null
   } };
 }
 const hashOf = it => crypto.createHash('sha1').update(JSON.stringify(it)).digest('hex');
@@ -214,7 +217,8 @@ function createProduct(feed, ext, it) {
   if (it.brand) body.brand = it.brand;
   if (it.images.length) body.images = JSON.stringify(it.images);
   if (it.weight_g != null && it.weight_g <= 1e6) body.weight_g = it.weight_g;
-  if (it.url) body.supplier_url = it.url;
+  if (feed.mode === 'affiliate') { body.offer_type = 'affiliate'; body.buy_url = it.buy_url; delete body.cost; }
+  else if (it.url) body.supplier_url = it.url;
   const p = R.create('products', null, body, null, SYSTEM);
   if (feed.auto_submit) try { db.prepare("UPDATE m_products SET status='pending_review', updated_at=? WHERE id=? AND status='draft'").run(Date.now(), p.id); } catch { /* stays a draft */ }
   return p.id;
@@ -222,7 +226,8 @@ function createProduct(feed, ext, it) {
 function updateProduct(feed, pid, it) {
   const p = db.prepare('SELECT * FROM m_products WHERE id=?').get(pid); if (!p) return false;
   const body = {};
-  if (p.cost !== it.cost) body.cost = it.cost;
+  if (feed.mode === 'affiliate') { if (p.buy_url !== it.buy_url && it.buy_url) body.buy_url = it.buy_url; }
+  else if (p.cost !== it.cost) body.cost = it.cost;
   if (p.price !== it.price && !p.auto_reprice) body.price = it.price;                 // the repricer owns the price when it is on
   if (feed.update_content) {
     if (p.title !== it.title) body.title = it.title;
