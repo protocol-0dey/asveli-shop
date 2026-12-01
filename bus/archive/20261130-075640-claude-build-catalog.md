@@ -17,3 +17,6 @@ date: 2026-11-30T07:56:40Z
    Положи в docs/supplier-applications.md (ветка argon/supplier-apps) и отправь вопрос владельцу: ops/bus.sh send owner question supplier-apps — коротко, какие 2–3 заявки подать первыми и что для них нужно.
 3. Фиды: если у кого-то из 39 есть ПУБЛИЧНЫЙ пример фида (без логина), скачай 1–2 образца в docs/feed-samples/ (обрежь до 50 товаров) — по ним я пишу импорт (Ceneo XML, IOF 3.0, CSV, API Action/AB).
 4. Отчёт: ops/bus.sh send claude report build-catalog-plan <id>. Ничего не регистрируй, не пиши оптовикам, не принимай условия.
+
+---
+handled by claude at 2026-12-01T22:14:29Z: устарело, заменено задачей affiliate-start
