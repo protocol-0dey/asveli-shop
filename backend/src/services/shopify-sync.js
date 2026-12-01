@@ -40,6 +40,7 @@ const j = (s, d) => { try { return s ? JSON.parse(s) : d; } catch { return d; } 
 
 /* ---------------------------------------------------------------- GraphQL documents (checked against the 2026-10 Admin schema) */
 const PRODUCT = `id legacyResourceId handle title descriptionHtml vendor productType status tags updatedAt
+  buyUrl: metafield(namespace: "custom", key: "buy_url") { value }
   seo { description } options { name values } media(first: 8) { nodes { ... on MediaImage { image { url } } } }
   variantsCount { count }
   variants(first: 1) { nodes { id sku price compareAtPrice selectedOptions { name value } barcodes(first: 1) { nodes { value } }
@@ -93,7 +94,7 @@ function htmlToText(html) {
 }
 
 /* ---------------------------------------------------------------- the two comparable views */
-const FIELDS = ['title', 'description', 'vendor', 'category', 'price', 'compare_at', 'sku', 'barcode', 'weight', 'status', 'qty', 'images', 'seo', 'tags'];
+const FIELDS = ['title', 'description', 'vendor', 'category', 'price', 'compare_at', 'sku', 'barcode', 'weight', 'status', 'qty', 'images', 'seo', 'tags', 'buy_url'];
 /* Category in Shopify: product type = the root of our category tree (English name), tags cat-<slug> for every level
    (cat-packaging, cat-packaging-film…). The store's automatic collections select on those tags, so a product lands in
    the right collection as soon as it is synced. Other tags in Shopify (set by the merchant or apps) are kept. */
@@ -116,7 +117,8 @@ function localView(p, c) {
   return {
     title: p.title, description: textToHtml(p.description || ''), vendor: p.brand || (sel && sel.name) || '', category: (catPath(p)[0] || {}).name || p.category || '', tags: catTags(p),
     price: p.price, compare_at: null, sku: p.sku || '', barcode: p.barcode || '', weight: p.weight_g == null ? null : Number(p.weight_g), status: localStatus(p), qty: st.managed ? st.available : null,
-    images: j(p.images, []).filter(u => typeof u === 'string'), seo: p.seo_description || ''
+    images: j(p.images, []).filter(u => typeof u === 'string'), seo: p.seo_description || '',
+    buy_url: p.offer_type === 'affiliate' && p.buy_url ? p.buy_url : null      // affiliate offer: the theme shows «Kup u dostawcy» instead of the cart
   };
 }
 function shopView(n, rate) {
@@ -126,7 +128,8 @@ function shopView(n, rate) {
     title: n.title, description: n.descriptionHtml || '', vendor: n.vendor || '', category: n.productType || '', tags: (n.tags || []).filter(t => t.startsWith('cat-')).sort(),
     price: fromShopMoney(v.price, rate), compare_at: fromShopMoney(v.compareAtPrice, rate), sku: v.sku || '', barcode: (v.barcodes && v.barcodes.nodes[0] && v.barcodes.nodes[0].value) || '',
     weight: inv.measurement && inv.measurement.weight ? Math.round(inv.measurement.weight.value * (GRAMS[inv.measurement.weight.unit] || 1)) : null,
-    status: n.status, qty: lvl ? lvl.quantity : null, images: n.media.nodes.map(m => m && m.image && m.image.url).filter(Boolean), seo: (n.seo && n.seo.description) || ''
+    status: n.status, qty: lvl ? lvl.quantity : null, images: n.media.nodes.map(m => m && m.image && m.image.url).filter(Boolean), seo: (n.seo && n.seo.description) || '',
+    buy_url: (n.buyUrl && n.buyUrl.value) || null
   };
 }
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
@@ -142,7 +145,8 @@ function setInput(p, local, link, c, rate, { fields, create, shopTags = [] }) {
   if (want('status')) input.status = local.status;
   if (want('seo')) input.seo = { description: local.seo.slice(0, 320) };
   if (want('images')) { const urls = local.images.map(publicImage).filter(Boolean); input.files = urls.map(u => ({ originalSource: u, contentType: 'IMAGE' })); }
-  if (create) input.tags = ['asveli', 'asveli-sku:' + p.sku, ...local.tags].filter(Boolean);
+  if (want('buy_url') && local.buy_url) input.metafields = [{ namespace: 'custom', key: 'buy_url', type: 'url', value: local.buy_url }];
+  if (create) input.tags = ['asveli', 'asveli-sku:' + p.sku, ...(local.buy_url ? ['asveli-affiliate'] : []), ...local.tags].filter(Boolean);
   else if (fields.has('tags')) input.tags = [...shopTags.filter(t => !t.startsWith('cat-')), ...local.tags];   // replace only our cat-* tags
   // the single variant: everything price/stock-related. Products with several variants in Shopify keep their variants (managed there).
   if (!link || !link.multi) {
@@ -184,6 +188,7 @@ function applyToLocal(p, shopNow, fields, c, by) {
     if (k === 'sku' && /^[A-Za-z0-9._-]{1,64}$/.test(shopNow.sku)) body.sku = shopNow.sku;
     if (k === 'barcode') body.barcode = /^\d{8,14}$/.test(shopNow.barcode) ? shopNow.barcode : null;
     if (k === 'seo') body.seo_description = shopNow.seo || null;
+    if (k === 'buy_url' && /^https:\/\/[^\s"'<>]{1,990}$/.test(shopNow.buy_url || '')) body.buy_url = shopNow.buy_url;
     if (k === 'weight' && shopNow.weight != null && shopNow.weight <= 1e6) body.weight_g = shopNow.weight;
     if (k === 'images') body.images = shopNow.images.length ? JSON.stringify(shopNow.images.slice(0, 8)) : null;
     if (k === 'status') Object.assign(body, statusFromShop(p, shopNow, by));

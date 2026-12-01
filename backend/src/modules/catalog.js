@@ -129,6 +129,9 @@ define({
     { k: 'supplier_name', label: 'Поставщик (у кого закупаем)', t: 'text', max: 120 },
     { k: 'supplier_sku', label: 'Артикул у поставщика', t: 'text', max: 80 },
     { k: 'supplier_url', label: 'Ссылка на товар у поставщика', t: 'text', max: 300, pattern: /^https:\/\/[^\s"'<>]+$/ },
+    // affiliate offer: the buyer buys in the supplier's shop through our partner link; we sell nothing ourselves (no cart, no delivery)
+    { k: 'offer_type', label: 'Тип предложения (own — продаём сами, affiliate — покупка у поставщика по партнёрской ссылке)', t: 'enum', vals: ['own', 'affiliate'], def: 'own' },
+    { k: 'buy_url', label: 'Партнёрская ссылка «Kup u dostawcy»', t: 'text', max: 1000, pattern: /^https:\/\/[^\s"'<>]+$/ },
     { k: 'markup_pct', label: 'Наценка, % (к закупочной цене)', t: 'int', min: 0, max: 5000 },
     { k: 'price_from_markup', label: 'Считать цену из закупки + наценки', t: 'bool', def: 0 },
     { k: 'price_confirm', label: 'Да, я уверен в резком снижении цены', t: 'bool', def: 0 },
@@ -184,6 +187,7 @@ define({
   },
   validate: (data, user, before, internal) => {
     const v = k => (k in data ? data[k] : before ? before[k] : null);
+    if (v('offer_type') === 'affiliate' && !v('buy_url')) throw E.bad('affiliate_needs_buy_url');
     const confirmed = !!data.price_confirm; delete data.price_confirm;                    // a one-shot confirmation, never stored as "on"
     const min = v('min_price'), max = v('max_price'), cost = v('cost');
     // price = purchase price + markup, when the product is set to work that way (recomputed whenever cost or markup changes)

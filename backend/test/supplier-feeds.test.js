@@ -128,3 +128,17 @@ test('AI keys can run feeds but never set or read a feed password', () => {
   assert.equal(can(key('sales_manager'), 'secrets.supplier_feeds'), false);
   assert.equal(can({ role: 'owner', active: 1 }, 'secrets.supplier_feeds'), true);
 });
+
+test('affiliate feed: the supplier price as is (no markup, no shipping floor), the partner link, no cost; a product without a link is skipped', async () => {
+  files['/aff.xml'] = { body: ceneo([{ id: 'R1', name: 'Taśma pakowa brązowa 48 mm', price: '4.99', stock: 500, ean: '5901234123457' }]).replace('url="https://hurt.example.pl/p/R1"', 'url="https://track.example-network.pl/c?p=7&u=rajapack-R1"') };
+  files['/aff-nolink.xml'] = { body: ceneo([{ id: 'R2', name: 'Folia bąbelkowa 50 cm', price: '29.90', stock: 3 }]).replace(/ url="[^"]*"/, '') };
+  const f = await ok(owner, 'POST', '/m/supplier_feeds', { name: 'Rajapack (Webepartners)', seller_id: seller.id, format: 'ceneo', mode: 'affiliate', url: feedBase + '/aff.xml',
+    prices_are_net: false, markup_pct: 30, shipping_cost: 1500, min_profit: 500, sku_prefix: 'RAJ' }, 201);
+  assert.equal((await ok(owner, 'POST', `/m/supplier_feeds/${f.id}/do/run_now`, {})).created, 1);
+  const [p] = await products('RAJ');
+  assert.equal(p.offer_type, 'affiliate'); assert.equal(p.price, 499); assert.equal(p.cost, null);
+  assert.equal(p.buy_url, 'https://track.example-network.pl/c?p=7&u=rajapack-R1'); assert.equal(p.supplier_url, null);
+  const g = await ok(owner, 'POST', '/m/supplier_feeds', { name: 'Bez linków', seller_id: seller.id, format: 'ceneo', mode: 'affiliate', url: feedBase + '/aff-nolink.xml', sku_prefix: 'NOL' }, 201);
+  const dry = await ok(owner, 'POST', `/m/supplier_feeds/${g.id}/do/dry_run`, {});
+  assert.equal(dry.errors.no_buy_url.n, 1);
+});

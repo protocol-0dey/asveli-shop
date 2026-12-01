@@ -12,7 +12,7 @@ function createFakeShopify({ currency = 'PLN', token = 'shpat_test_token_123456'
   const node = p => {
     const v = p.variant;
     return { id: p.id, legacyResourceId: p.id.split('/').pop(), handle: p.handle, title: p.title, descriptionHtml: p.descriptionHtml, vendor: p.vendor, productType: p.productType,
-      status: p.status, tags: p.tags, updatedAt: p.updatedAt, seo: { description: p.seo || null }, options: [{ name: v.optName, values: [v.optValue] }],
+      status: p.status, tags: p.tags, updatedAt: p.updatedAt, buyUrl: p.buyUrl ? { value: p.buyUrl } : null, seo: { description: p.seo || null }, options: [{ name: v.optName, values: [v.optValue] }],
       media: { nodes: p.media.map(url => ({ image: { url } })) }, variantsCount: { count: p.variants || 1 },
       variants: { nodes: [{ id: v.id, sku: v.sku, price: v.price, compareAtPrice: null, selectedOptions: [{ name: v.optName, value: v.optValue }], barcodes: { nodes: v.barcode ? [{ value: v.barcode }] : [] },
         inventoryItem: { id: v.item, tracked: v.tracked, harmonizedSystemCode: v.hs || null, countryCodeOfOrigin: v.origin || null, measurement: { weight: { value: v.weight || 0, unit: 'GRAMS' } },
@@ -35,6 +35,7 @@ function createFakeShopify({ currency = 'PLN', token = 'shpat_test_token_123456'
     for (const [k, to] of [['title', 'title'], ['descriptionHtml', 'descriptionHtml'], ['vendor', 'vendor'], ['productType', 'productType'], ['status', 'status'], ['tags', 'tags']]) if (input[k] !== undefined) p[to] = input[k];
     if (input.descriptionHtml !== undefined) p.descriptionHtml = String(input.descriptionHtml).replace(/<br>/g, '<br/>');   // Shopify normalises HTML a little
     if (input.seo) p.seo = input.seo.description;
+    for (const m of input.metafields || []) if (m.namespace === 'custom' && m.key === 'buy_url') p.buyUrl = m.value;
     if (input.files) p.media = input.files.map(f => 'https://cdn.shopify.com/s/files/1/test/' + f.originalSource.split('/').pop());
     if (input.variants) {
       if (input.variants.length !== 1) return { userErrors: [{ field: ['variants'], message: 'test fake supports one variant', code: 'INVALID' }] };
