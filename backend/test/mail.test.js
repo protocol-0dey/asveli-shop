@@ -79,3 +79,22 @@ test('API keys never reach mail settings', () => {
   const { can } = require('../src/iam/permissions');
   for (const role of ['sales_manager', 'store_manager', 'marketing']) assert.equal(can({ role, active: 1, apiKey: true }, 'secrets.mail'), false);
 });
+
+test('mailboxes: each address has a purpose for people and AI; the sender is chosen per message, news@ only for marketing', async () => {
+  const ids = (await call(owner, 'GET', '/mail/identities')).j.rows;
+  assert.deepEqual(ids.map(r => r.key), ['orders', 'info', 'partners', 'support', 'news']);
+  assert.ok(ids.every(r => r.purpose && r.email.endsWith('@asveli.com')));
+  assert.deepEqual(ids.find(r => r.key === 'news').kinds, ['marketing']);
+  const r = await call(owner, 'POST', '/mail/test', { to: 'me@example.com', from: 'info' });
+  assert.equal(r.j.status, 'sent'); assert.deepEqual(got.at(-1).sender, { name: 'ASVELI', email: 'info@asveli.com' });
+  assert.equal((await call(owner, 'POST', '/mail/test', { to: 'me@example.com', from: 'news' })).j.error, 'sender_not_for_transactional');
+  assert.equal((await call(owner, 'POST', '/mail/test', { to: 'me@example.com', from: 'nope' })).j.error, 'unknown_sender');
+  const v = (await call(owner, 'PUT', '/mail/identities/info', { purpose: 'Первое письмо поставщику.', rules: 'Лично, без рассылок.' })).j;
+  assert.equal(v.purpose, 'Первое письмо поставщику.');
+  // the AI manager reads purposes, cannot edit them
+  const k = (await call(owner, 'POST', '/apikeys', { name: 'Argon', role: 'store_manager', days: 1 })).j.token;
+  const get = await fetch(T.adminBase + '/api/admin/mail/identities', { headers: { Authorization: 'Bearer ' + k } });
+  assert.equal(get.status, 200);
+  const put = await fetch(T.adminBase + '/api/admin/mail/identities/info', { method: 'PUT', headers: { Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' }, body: '{"purpose":"x"}' });
+  assert.equal(put.status, 403);
+});
