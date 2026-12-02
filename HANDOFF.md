@@ -69,6 +69,6 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 ## 2026-12-02 — подключения и DNS
 - «Подключения» в админке: id=1 Google (Search Console sc-domain:asveli.com, Analytics read), id=2 Cloudflare (DNS edit + Zone read, только asveli.com, только с IP 145.239.30.155).
 - DNS: api.asveli.com A → 145.239.30.155 (было 3.125.234.105, старый AWS). HTTPS для API — задача Аргона api-https.
-- Почта домена asveli.com: в DNS ещё записи **Google Workspace** (MX aspmx.l.google.com, SPF include:_spf.google.com), но владелец Workspace больше не использует — выбор нового сервиса не сделан (варианты: Cloudflare Email Routing + Brevo, Amazon SES). До решения владельца MX/SPF **не трогать** и `backend/scripts/mail-setup.js` не запускать.
+- Почта домена asveli.com (решение владельца 2026-12-02): входящие — Cloudflare Email Routing, catch-all → markialxend2@gmail.com (MX/SPF Google Workspace удалены); исходящие — Brevo, домен аутентифицирован (DKIM brevo1/brevo2, DMARC p=none rua=dmarc@), отправитель ASVELI <orders@asveli.com>, reply-to support@asveli.com. Адреса — по-английски: orders@, support@, partners@. Позже возможен переход на Amazon SES. `mail-setup.js` больше не нужен.
 - Search Console: sitemap https://asveli.com/sitemap.xml отправлен 2026-12-02; 0 страниц в индексе (noindex времён пароля на витрине), в Shopify 0 товаров.
 - Theme Access: пароль создан и отправлен владельцу; ждём ~/.asveli-theme.env с shptka_… у admin.

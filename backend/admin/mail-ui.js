@@ -14,9 +14,9 @@
     let v, sup, log; try { [v, sup, log] = await Promise.all([api('/mail/settings'), api('/mail/suppressions'), api('/mail/log')]); } catch (e) { return fail(el, e); }
     const m = h('p', { class: 'msg', role: 'status' }), tm = h('p', { class: 'msg', role: 'status' });
     const prov = h('select', { class: 'input', 'aria-label': 'Сервис' }, ['none', ...v.providers].map(p => h('option', { value: p, selected: p === v.provider || null }, p === 'none' ? 'не отправлять' : p === 'brevo' ? 'Brevo (бесплатно 300 писем/день)' : p)));
-    const from = h('input', { class: 'input', type: 'email', value: v.from_email, placeholder: 'zamowienia@asveli.com', 'aria-label': 'Адрес отправителя' });
+    const from = h('input', { class: 'input', type: 'email', value: v.from_email, placeholder: 'orders@asveli.com', 'aria-label': 'Адрес отправителя' });
     const name = h('input', { class: 'input', type: 'text', value: v.from_name, maxlength: 60, 'aria-label': 'Имя отправителя' });
-    const reply = h('input', { class: 'input', type: 'email', value: v.reply_to, placeholder: 'kontakt@asveli.com', 'aria-label': 'Ответы на адрес' });
+    const reply = h('input', { class: 'input', type: 'email', value: v.reply_to, placeholder: 'support@asveli.com', 'aria-label': 'Ответы на адрес' });
     const limit = h('input', { class: 'input', type: 'number', min: 1, value: v.daily_limit, 'aria-label': 'Лимит в сутки' });
     const key = h('input', { class: 'input', type: 'password', autocomplete: 'off', placeholder: v.key_set ? `ключ сохранён (${v.key_hint}) — вставьте новый, чтобы заменить` : 'вставьте API-ключ сервиса', 'aria-label': 'API-ключ' });
     const to = h('input', { class: 'input', type: 'email', placeholder: 'куда отправить тест', 'aria-label': 'Тестовый адрес' });

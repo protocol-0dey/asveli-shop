@@ -25,14 +25,14 @@ after(() => { if (T) T.stop(); if (fake) fake.close(); });
 
 test('settings: the key is write-only, a test mail goes through the service from the configured sender', async () => {
   assert.equal((await call(owner, 'POST', '/mail/test', { to: 'me@example.com' })).j.error, 'mail_not_configured');
-  const v = (await call(owner, 'PUT', '/mail/settings', { provider: 'brevo', from_email: 'zamowienia@asveli.com', from_name: 'ASVELI', reply_to: 'kontakt@asveli.com', apiKey: 'xkeysib-test-0123456789abcdef' })).j;
+  const v = (await call(owner, 'PUT', '/mail/settings', { provider: 'brevo', from_email: 'orders@asveli.com', from_name: 'ASVELI', reply_to: 'support@asveli.com', apiKey: 'xkeysib-test-0123456789abcdef' })).j;
   assert.equal(v.key_set, true); assert.equal(v.key_hint, '…cdef'); assert.ok(!JSON.stringify(v).includes('xkeysib'));
   assert.match(v.webhook_url, /\/api\/mail\/webhook\/brevo\?token=/);
   const r = await call(owner, 'POST', '/mail/test', { to: 'Me@Example.com' });
   assert.equal(r.j.status, 'sent');
   const m = got.at(-1);
-  assert.deepEqual(m.sender, { name: 'ASVELI', email: 'zamowienia@asveli.com' }); assert.deepEqual(m.to, [{ email: 'me@example.com' }]);
-  assert.deepEqual(m.replyTo, { email: 'kontakt@asveli.com' }); assert.equal(m.headers, undefined, 'transactional mail has no unsubscribe header');
+  assert.deepEqual(m.sender, { name: 'ASVELI', email: 'orders@asveli.com' }); assert.deepEqual(m.to, [{ email: 'me@example.com' }]);
+  assert.deepEqual(m.replyTo, { email: 'support@asveli.com' }); assert.equal(m.headers, undefined, 'transactional mail has no unsubscribe header');
   assert.match(m.htmlContent, /wiadomość testowa/);
   const log = (await call(owner, 'GET', '/mail/log')).j.rows;
   assert.equal(log[0].status, 'sent'); assert.equal(log[0].to_domain, 'example.com'); assert.ok(!JSON.stringify(log).includes('me@'));

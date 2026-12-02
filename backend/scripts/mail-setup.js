@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
 /* One-shot e-mail setup for asveli.com, without a browser:
-     Cloudflare: Email Routing (kontakt@, zamowienia@, sprzedawcy@, dmarc@ → Gmail) and the DNS records Brevo asks for;
-     Brevo: the sending domain (create, authenticate), the sender zamowienia@asveli.com, the bounce/complaint webhook;
+     Cloudflare: Email Routing (catch-all → Gmail) and the DNS records Brevo asks for;
+     Brevo: the sending domain (create, authenticate), the sender orders@asveli.com, the bounce/complaint webhook;
      the admin: provider, sender and the Brevo key go into «Почта» (sealed, as if the owner had saved them there).
 
    Run on the server, from the backend folder:
@@ -18,7 +18,7 @@ const fs = require('fs'), os = require('os'), path = require('path');
 const APPLY = process.argv.includes('--apply');
 const DOMAIN = process.env.MAIL_DOMAIN || 'asveli.com';
 const FORWARD_TO = process.env.MAIL_FORWARD_TO || 'markialxend2@gmail.com';
-const SENDER = { name: 'ASVELI', email: `zamowienia@${DOMAIN}` }, REPLY_TO = `kontakt@${DOMAIN}`;
+const SENDER = { name: 'ASVELI', email: `orders@${DOMAIN}` }, REPLY_TO = `support@${DOMAIN}`;
 const ALIASES = ['kontakt', 'zamowienia', 'sprzedawcy', 'dmarc'];
 
 function loadKeys() {
