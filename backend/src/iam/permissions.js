@@ -27,7 +27,7 @@ const ROLES = {
 // shipments, returns, customer tickets. Neither has payouts, ledger, tax, commissions, KYC, fraud decisions or disputes decisions;
 // keys never get secrets/staff/security/PII (KEY_DENY) and never refund money (refund actions refuse API keys).
 const uniq = a => [...new Set(a)];
-ROLES.sales_manager = { label: 'Sales & marketing (AI manager)', perms: uniq([...ROLES.catalog_manager.perms, ...ROLES.marketing.perms, 'pricing.*', 'sales.*', 'reviews.read', 'alerts.read', 'agents.*', 'connections.read', 'connections.use']) };
+ROLES.sales_manager = { label: 'Sales & marketing (AI manager)', perms: uniq([...ROLES.catalog_manager.perms, ...ROLES.marketing.perms, 'pricing.*', 'sales.*', 'reviews.read', 'alerts.read', 'agents.*', 'connections.read', 'connections.use', 'mail_identities.read']) };
 // narrow roles for sub-agents the AI manager creates (each must fit inside its creator's own role — checked in modules/apikeys)
 ROLES.copywriter = { label: 'Sub-agent: copywriter (cards, SEO)', perms: ['products.read', 'products.write', 'ai.read', 'ai.run', 'brand.read', 'seo.*', 'sales.read'] };
 ROLES.pricing_analyst = { label: 'Sub-agent: pricing analyst', perms: ['products.read', 'pricing.read', 'analytics.read', 'sales.read'] };

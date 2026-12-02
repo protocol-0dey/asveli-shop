@@ -55,6 +55,8 @@ const TOOLS = [
     run: (c, a) => c.send('POST', '/agents', a) },
   { name: 'agents_revoke', description: 'Отключить своего саб-агента по id (из agents_list).', inputSchema: S({ id: int('id саб-агента') }, ['id']),
     run: (c, a) => c.send('DELETE', `/agents/${num(a.id)}`, {}) },
+  { name: 'mail_identities', description: 'Почтовые адреса магазина и для чего каждый: key, email, purpose (назначение), rules (правила для ИИ), kinds (transactional/marketing). Прочитай ПЕРЕД тем, как писать или предлагать письмо, и выбирай адрес строго по purpose/rules. news@ — только подписавшимся; info@ — первое письмо поставщику, лично, без массовых рассылок.', inputSchema: S({}),
+    run: c => c.get('/mail/identities') },
   /* ---------- outside services the owner signed in to (Подключения) ---------- */
   { name: 'connections_list', description: 'Внешние сервисы, к которым владелец подключил магазин (Google Search Console/Analytics/Merchant, Cloudflare, Brevo, Awin, партнёрские сети, соцсети…): id, хосты API, подключено ли, режим изменений (approve — владелец подтверждает, allow — сразу, deny — только чтение). Токенов здесь нет и не будет.', inputSchema: S({}),
     run: c => c.get('/connections').then(j => ({ connections: j.rows, providers: Object.fromEntries(Object.entries(j.providers).map(([k, p]) => [k, p.label])) })) },

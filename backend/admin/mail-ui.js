@@ -11,7 +11,7 @@
 
   async function page(el) {
     loading(el);
-    let v, sup, log; try { [v, sup, log] = await Promise.all([api('/mail/settings'), api('/mail/suppressions'), api('/mail/log')]); } catch (e) { return fail(el, e); }
+    let v, sup, log, ids; try { [v, sup, log, ids] = await Promise.all([api('/mail/settings'), api('/mail/suppressions'), api('/mail/log'), api('/mail/identities')]); } catch (e) { return fail(el, e); }
     const m = h('p', { class: 'msg', role: 'status' }), tm = h('p', { class: 'msg', role: 'status' });
     const prov = h('select', { class: 'input', 'aria-label': 'Сервис' }, ['none', ...v.providers].map(p => h('option', { value: p, selected: p === v.provider || null }, p === 'none' ? 'не отправлять' : p === 'brevo' ? 'Brevo (бесплатно 300 писем/день)' : p)));
     const from = h('input', { class: 'input', type: 'email', value: v.from_email, placeholder: 'orders@asveli.com', 'aria-label': 'Адрес отправителя' });
@@ -40,9 +40,32 @@
         h('p', { class: 'hint' }, 'Brevo → Transactional → Settings → Webhook → «Add a new webhook»: вставьте адрес ниже, отметьте события Hard bounce, Spam, Blocked, Invalid email, Unsubscribed. Тогда такие адреса автоматически попадают в стоп-лист. Адрес секретный — не публикуйте его.'),
         h('input', { class: 'input mono', readonly: true, value: v.webhook_url, 'aria-label': 'Адрес webhook' }),
         h('button', { class: 'btn ghost sm', type: 'button', onclick: async () => { if (!confirm('Сменить секретный адрес? Старый перестанет работать — замените его в Brevo.')) return; await api('/mail/settings/rotate-webhook', { method: 'POST' }); page(el); } }, 'Сменить секретный адрес')) : null,
+      identitiesCard(el, ids.rows, to),
       h('div', { class: 'card' }, h('h3', null, 'Стоп-лист'), h('p', { class: 'hint' }, 'Сюда не уходят письма. Жалобы и отписки снять нельзя — только сам человек может подписаться снова.'),
         tbl(['Адрес', 'Причина', 'Откуда', 'Когда'], sup.rows.map(r => [r.email, REASON[r.reason] || r.reason, r.source || '', fmtDate(r.at)]))),
       h('div', { class: 'card' }, h('h3', null, 'Последние письма'), tbl(['Когда', 'Тип', 'Домен получателя', 'Тема', 'Статус'], log.rows.map(r => [fmtDate(r.at), r.kind, r.to_domain || '', r.subject, (STATUS[r.status] || r.status) + (r.error ? ' — ' + r.error : '')])))));
+  }
+
+  // Mailboxes: one job per address. The purpose and rules are what Argon/Claude read (MCP mail_identities) before writing.
+  function identitiesCard(el, rows, toInput) {
+    return h('div', { class: 'card' }, h('h3', null, 'Адреса и их назначение'),
+      h('p', { class: 'hint' }, 'У каждого адреса одна задача. «Назначение» и «Правила для ИИ» читают Аргон и Claude перед тем, как писать письмо. Входящие на любой адрес @asveli.com пересылаются вам в Gmail (Cloudflare).'),
+      rows.map(r => {
+        const m = h('p', { class: 'msg', role: 'status' });
+        const name = h('input', { class: 'input', value: r.name, maxlength: 60, 'aria-label': 'Имя отправителя ' + r.email });
+        const purpose = h('textarea', { class: 'input', rows: 2, maxlength: 500, 'aria-label': 'Назначение ' + r.email }, r.purpose);
+        const rules = h('textarea', { class: 'input', rows: 3, maxlength: 1000, 'aria-label': 'Правила для ИИ ' + r.email }, r.rules || '');
+        const active = h('input', { type: 'checkbox', checked: r.active || null, 'aria-label': 'Включён ' + r.email });
+        const save = async () => { try { await api('/mail/identities/' + r.key, { method: 'PUT', body: { name: name.value, purpose: purpose.value, rules: rules.value, active: active.checked } }); say(m, true, 'Сохранено.'); } catch (e) { say(m, false, err(e)); } };
+        const test = async () => { if (!toInput.value.trim()) return say(m, false, 'Впишите адрес в «Тестовое письмо» выше.'); try { const x = await api('/mail/test', { method: 'POST', body: { to: toInput.value.trim(), from: r.key } }); say(m, x.status === 'sent', 'Тест: ' + x.status); } catch (e) { say(m, false, err(e)); } };
+        return h('div', { class: 'card inner form' },
+          h('p', null, h('b', { class: 'mono' }, r.email), ' · ', r.kinds.map(k => k === 'marketing' ? 'рассылка (только подписчикам)' : 'обычные письма').join(', ')),
+          h('div', { class: 'two' }, h('label', { class: 'field' }, h('span', null, 'Имя отправителя'), name), h('label', { class: 'check' }, active, ' включён')),
+          h('label', { class: 'field' }, h('span', null, 'Назначение'), purpose),
+          h('label', { class: 'field' }, h('span', null, 'Правила для ИИ'), rules),
+          h('div', { class: 'row' }, h('button', { class: 'btn primary sm', type: 'button', onclick: save }, 'Сохранить'),
+            r.kinds.includes('transactional') ? h('button', { class: 'btn ghost sm', type: 'button', onclick: test }, 'Тест с этого адреса') : null), m);
+      }));
   }
 
   const prev = window.Asv.navEntries;

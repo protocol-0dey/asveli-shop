@@ -7,6 +7,10 @@ const mailer = require('../services/mailer');
 
 module.exports.routes = (r, h) => {
   r.get('/mail/settings', h.need('secrets.mail'), (req, res) => res.json(mailer.view()));
+  // Mailboxes and what each one is for — readable by the AI manager (context before writing), editable by the owner.
+  r.get('/mail/identities', h.need('mail_identities.read'), (req, res) => res.json({ rows: mailer.identities() }));
+  r.put('/mail/identities/:key', h.need('secrets.mail'), (req, res) => { const v = mailer.saveIdentity(req.params.key, req.body || {}, false); audit(req, 'mail.identity', `${v.key} ${v.email}`, req.user.username); res.json(v); });
+  r.post('/mail/identities', h.need('secrets.mail'), (req, res) => { const b = req.body || {}; const v = mailer.saveIdentity(String(b.key || ''), b, true); audit(req, 'mail.identity', `+${v.key} ${v.email}`, req.user.username); res.status(201).json(v); });
   r.put('/mail/settings', h.need('secrets.mail'), (req, res) => {
     const b = req.body || {}, patch = {};
     for (const k of ['provider', 'from_email', 'from_name', 'reply_to', 'daily_limit', 'apiKey']) if (b[k] !== undefined) patch[k] = b[k];
@@ -19,7 +23,7 @@ module.exports.routes = (r, h) => {
   r.post('/mail/settings/rotate-webhook', h.need('secrets.mail'), (req, res) => { audit(req, 'mail.settings', 'webhook token rotated', req.user.username); res.json(mailer.rotateHook()); });
   r.post('/mail/test', h.need('secrets.mail'), h.wrap(async (req, res) => {
     const to = (req.body || {}).to;
-    const out = await mailer.send({ to, subject: 'ASVELI — test poczty', paragraphs: ['To jest wiadomość testowa z panelu ASVELI.', 'Jeśli ją widzisz, wysyłka działa poprawnie.'], kind: 'transactional' });
+    const out = await mailer.send({ to, subject: 'ASVELI — test poczty', paragraphs: ['To jest wiadomość testowa z panelu ASVELI.', 'Jeśli ją widzisz, wysyłka działa poprawnie.'], kind: 'transactional', from: (req.body || {}).from || undefined });
     audit(req, 'mail.test', `${mailer.hash(to)} → ${out.status}`, req.user.username);
     res.json(out);
   }));

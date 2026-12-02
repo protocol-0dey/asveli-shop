@@ -16,7 +16,42 @@ const { E } = require('../engine/errors');
 
 db.exec(`CREATE TABLE IF NOT EXISTS mail_suppressions(email TEXT PRIMARY KEY, reason TEXT NOT NULL, source TEXT, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS mail_log(id INTEGER PRIMARY KEY, at INTEGER NOT NULL, kind TEXT, to_hash TEXT, to_domain TEXT, subject TEXT, status TEXT, provider_id TEXT, error TEXT);
-CREATE INDEX IF NOT EXISTS mail_log_at ON mail_log(at);`);
+CREATE INDEX IF NOT EXISTS mail_log_at ON mail_log(at);
+CREATE TABLE IF NOT EXISTS mail_identities(key TEXT PRIMARY KEY, email TEXT NOT NULL, name TEXT NOT NULL, kinds TEXT NOT NULL, purpose TEXT NOT NULL,
+  rules TEXT, active INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0, updated_at INTEGER);`);
+
+/* Mailboxes of the shop: each address has one job. 'purpose' and 'rules' are short notes for people and AI agents (Argon reads them
+   through MCP before writing), so nobody has to remember which address is for what. kinds: which mail may go out from it. */
+const IDENTITY_SEED = [
+  ['orders', 'orders', 'ASVELI', 'transactional', 'Автоматические письма системы: подтверждения подписки, уведомления, позже — заказы и оплаты.', 'Только автоматические письма сервера. Вручную не писать. Без рекламы.', 1],
+  ['info', 'info', 'ASVELI', 'transactional', 'Первое письмо новому поставщику и общие вопросы о сотрудничестве.', 'Одно письмо — один получатель, лично и по делу, на опубликованный контактный адрес фирмы. Никаких массовых рассылок и списков. Предложить подписку на news@ можно только ссылкой, не подписывать самим.', 2],
+  ['partners', 'partners', 'ASVELI Partners', 'transactional', 'Переписка с партнёрами, с которыми уже работаем, и с партнёрскими сетями (webePartners, TradeTracker, Awin…).', 'Только с действующими партнёрами и сетями. Регистрационные данные и договоры — решает владелец.', 3],
+  ['support', 'support', 'ASVELI Support', 'transactional', 'Ответы покупателям: вопросы, проблемы, жалобы. Сюда же приходят ответы на письма с orders@.', 'Вежливо, конкретно, без обещаний, которых не можем выполнить (товар продаёт и отправляет поставщик). Персональные данные не пересылать.', 4],
+  ['news', 'news', 'ASVELI News', 'marketing', 'Рассылка новостей: новые поставщики, подборки товаров.', 'Только тем, кто сам подписался и подтвердил подписку. В каждом письме ссылка «отписаться» (сервер добавляет сам). Купленные и собранные базы — запрещено.', 5]
+];
+const MAIL_DOMAIN = process.env.MAIL_DOMAIN || 'asveli.com';
+if (!db.prepare('SELECT COUNT(*) c FROM mail_identities').get().c) {
+  const ins = db.prepare('INSERT INTO mail_identities(key,email,name,kinds,purpose,rules,sort,updated_at) VALUES(?,?,?,?,?,?,?,?)');
+  for (const [k, local, name, kinds, purpose, rules, sort] of IDENTITY_SEED) ins.run(k, `${local}@${MAIL_DOMAIN}`, name, kinds, purpose, rules, sort, Date.now());
+}
+const identities = () => db.prepare('SELECT key, email, name, kinds, purpose, rules, active, updated_at FROM mail_identities ORDER BY sort, key').all()
+  .map(r => ({ ...r, kinds: r.kinds.split(','), active: !!r.active }));
+function saveIdentity(key, b, create) {
+  if (!/^[a-z][a-z0-9_-]{1,30}$/.test(String(key))) throw E.bad('invalid_key');
+  const cur = db.prepare('SELECT * FROM mail_identities WHERE key=?').get(key);
+  if (create ? cur : !cur) throw create ? E.bad('identity_exists') : E.notFound();
+  const v = { ...(cur || { active: 1, sort: 50, kinds: 'transactional' }) };
+  if (b.email !== undefined) { const e = norm(b.email); if (!EMAIL.test(e)) throw E.bad('invalid_email'); v.email = e; }
+  if (b.name !== undefined) { const n = String(b.name).replace(/[\r\n<>"]/g, '').trim().slice(0, 60); if (!n) throw E.bad('invalid_name'); v.name = n; }
+  if (b.purpose !== undefined) { const t = String(b.purpose).trim().slice(0, 500); if (!t) throw E.bad('purpose_required'); v.purpose = t; }
+  if (b.rules !== undefined) v.rules = String(b.rules).trim().slice(0, 1000) || null;
+  if (b.kinds !== undefined) { const k = (Array.isArray(b.kinds) ? b.kinds : String(b.kinds).split(',')).map(x => String(x).trim()).filter(Boolean); if (!k.length || k.some(x => !['transactional', 'marketing'].includes(x))) throw E.bad('invalid_kinds'); v.kinds = [...new Set(k)].join(','); }
+  if (b.active !== undefined) v.active = b.active ? 1 : 0;
+  if (!v.email || !v.name || !v.purpose) throw E.bad('email_name_purpose_required');
+  db.prepare('INSERT INTO mail_identities(key,email,name,kinds,purpose,rules,active,sort,updated_at) VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(key) DO UPDATE SET email=excluded.email, name=excluded.name, kinds=excluded.kinds, purpose=excluded.purpose, rules=excluded.rules, active=excluded.active, updated_at=excluded.updated_at')
+    .run(key, v.email, v.name, v.kinds, v.purpose, v.rules, v.active, v.sort, Date.now());
+  return identities().find(x => x.key === key);
+}
 
 const KEY = 'mail.settings', AAD = 'mail:key', HOOK_AAD = 'mail:hook';
 const PROVIDERS = { brevo: { url: 'https://api.brevo.com/v3/smtp/email', freeDaily: 300 } };
@@ -88,8 +123,16 @@ function log(kind, to, subject, status, providerId, error) {
     .run(Date.now(), kind, hash(to), norm(to).split('@')[1] || null, String(subject).slice(0, 150), status, providerId || null, error ? String(error).slice(0, 200) : null);
 }
 // kind: 'transactional' | 'marketing'
-async function send({ to, subject, title, paragraphs, lang = 'pl', kind = 'transactional' }) {
+async function send({ to, subject, title, paragraphs, lang = 'pl', kind = 'transactional', from }) {
   const s = stored(), email = norm(to);
+  let idn = null;
+  if (from !== undefined && from !== null) {
+    idn = db.prepare('SELECT * FROM mail_identities WHERE key=? AND active=1').get(String(from));
+    if (!idn) throw E.bad('unknown_sender');
+    if (!idn.kinds.split(',').includes(kind)) throw E.bad('sender_not_for_' + kind);
+  } else if (kind === 'marketing') {
+    idn = db.prepare("SELECT * FROM mail_identities WHERE key='news' AND active=1").get() || null;
+  }
   if (!EMAIL.test(email)) throw E.bad('invalid_recipient');
   if (typeof subject !== 'string' || !subject.trim() || subject.length > 150 || /[\r\n]/.test(subject)) throw E.bad('invalid_subject');
   if (!Array.isArray(paragraphs) || !paragraphs.length || paragraphs.some(p => typeof p !== 'string' || p.length > 5000)) throw E.bad('invalid_body');
@@ -102,7 +145,7 @@ async function send({ to, subject, title, paragraphs, lang = 'pl', kind = 'trans
   if (sent >= (s.daily_limit || 280)) { log(kind, email, subject, 'daily_limit'); throw E.bad('mail_daily_limit'); }
   const unsub = kind === 'marketing' ? unsubUrl(email) : null;
   const { html, text } = layout({ title: title || subject, paragraphs, lang, unsubscribe: unsub });
-  const body = { sender: { name: s.from_name || 'ASVELI', email: s.from_email }, to: [{ email }], subject, htmlContent: html, textContent: text, tags: [kind] };
+  const body = { sender: idn ? { name: idn.name, email: idn.email } : { name: s.from_name || 'ASVELI', email: s.from_email }, to: [{ email }], subject, htmlContent: html, textContent: text, tags: [kind, ...(idn ? [idn.key] : [])] };
   if (s.reply_to) body.replyTo = { email: s.reply_to };
   if (unsub) body.headers = { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' };
   const url = (cfg.ai.allowPrivateHosts && process.env.MAIL_BREVO_URL) || prov.url;           // a fake service only in tests
@@ -151,4 +194,4 @@ function publicRouter() {
   return r;
 }
 
-module.exports = { view, save, clearKey, rotateHook, send, suppress, suppressed, publicRouter, layout, unsubUrl, hash };
+module.exports = { view, save, clearKey, rotateHook, send, identities, saveIdentity, suppress, suppressed, publicRouter, layout, unsubUrl, hash };
