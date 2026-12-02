@@ -107,3 +107,11 @@ test('presets keep their fixed hosts; agents and keys never get secrets.connecti
   for (const role of ['sales_manager', 'store_manager', 'owner']) assert.equal(can({ role, active: 1, apiKey: true }, 'secrets.connections'), false);
   assert.equal(can({ role: 'store_manager', active: 1, apiKey: true }, 'connections.use'), true);
 });
+
+test('Basic auth tokens ("login:key") are encoded by the server and the key never echoes back', async () => {
+  const c = (await call(owner, 'POST', '/connections', { provider: 'custom_token', label: 'basic', hosts: `localhost:${fport}`, header: 'Authorization', prefix: 'Basic ' })).j;
+  await call(owner, 'PUT', `/connections/${c.id}/token`, { token: 'me@example.com:key-0123456789' });
+  const r = await asKey('POST', `/connections/${c.id}/call`, { path: '/Wydawca/GetPrograms' });
+  assert.equal(seen.at(-1).auth, 'Basic ' + Buffer.from('me@example.com:key-0123456789').toString('base64'));
+  assert.ok(!JSON.stringify(r.j).includes('key-0123456789'));
+});

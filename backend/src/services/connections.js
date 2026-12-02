@@ -55,7 +55,9 @@ const PROVIDERS = {
     scopes: { openid: 'вход', profile: 'профиль', w_member_social: 'публикации' }, default_scopes: ['openid', 'profile'], test: '/v2/userinfo',
     help: 'linkedin.com/developers → Create app → Auth → Authorized redirect URL — адрес ниже.' },
   custom_token: { label: 'Другой сервис с API-токеном (webePartners, TradeTracker, Convertiser, Admitad…)', kind: 'token', custom: true,
-    help: 'Хост API и заголовок — из документации сервиса. Токен — из кабинета сервиса.' },
+    help: 'Хост API и заголовок — из документации сервиса. Токен — из кабинета сервиса. Для входа «логин + ключ» (Basic, например webePartners) поставьте префикс «Basic » и вставьте токен в виде логин:ключ.' },
+  webepartners: { label: 'webePartners (партнёрская сеть)', kind: 'token', hosts: ['api2.webepartners.pl'], header: 'Authorization', prefix: 'Basic ',
+    test: '/Wydawca/GetPrograms', help: 'panel.webepartners.pl → Dostęp API → Nowy klucz. В поле токена вставьте: ваш_e-mail:ключ (одной строкой, через двоеточие).' },
   custom_oauth: { label: 'Другой сервис с входом OAuth 2.0', kind: 'oauth2', custom: true, help: 'Адреса авторизации и токена — из документации сервиса.' }
 };
 
@@ -200,7 +202,11 @@ async function oauthCallback(q) {
 async function secretFor(r) {
   if (!r.secret) throw E.bad('not_connected');
   const s = JSON.parse(sec.open(r.secret, aad(r.id)));
-  if (r.kind === 'token') return { header: r.header, value: (r.prefix || '') + s.token, raw: s.token };
+  if (r.kind === 'token') {
+    // HTTP Basic (e.g. webePartners: login = e-mail, password = API key): the owner pastes "login:key", the server encodes it
+    if ((r.prefix || '').trim().toLowerCase() === 'basic' && s.token.includes(':')) return { header: r.header, value: 'Basic ' + Buffer.from(s.token).toString('base64'), raw: s.token.slice(s.token.indexOf(':') + 1) };
+    return { header: r.header, value: (r.prefix || '') + s.token, raw: s.token };
+  }
   if (r.expires_at && r.expires_at - 60000 < now()) {
     if (!s.refresh) { db.prepare("UPDATE m_connections SET status='expired' WHERE id=?").run(r.id); throw E.bad('oauth_expired_sign_in_again'); }
     const t = storeTokens(r, await tokenRequest(oauthCfg(r), { grant_type: 'refresh_token', refresh_token: s.refresh }), s);
