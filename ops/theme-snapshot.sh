@@ -72,7 +72,7 @@ elif [ "$HAVE_REMOTE" = 1 ]; then
   git -C "$WT" reset -q --hard "origin/$BRANCH"
 fi
 
-TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT; mkdir -p "$TMP/theme"
 npx -y "@shopify/cli@$CLI_VER" theme pull --theme "$THEME_ID" --path "$TMP/theme" --force >"$TMP/pull.log" 2>&1 || { tail -20 "$TMP/pull.log" >&2; exit 1; }
 [ -f "$TMP/theme/layout/theme.liquid" ] || { echo "Pull returned no layout/theme.liquid; not touching the snapshot." >&2; exit 1; }
 
