@@ -33,6 +33,11 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-12-02: HTTPS для api.asveli.com, SEO-аудит Search Console и mail_identities
+- Pulled `main` (`84c5fa5`), ran `npm ci && npm test` (`150` tests: `148 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`), verified `mail_identities` (5 mailboxes) and `connections_list` (`id=1` Google, `id=2` Cloudflare).
+- Enabled public HTTPS on `145.239.30.155` for `api.asveli.com`: Let's Encrypt cert issued (valid to `2027-03-02`), `nginx` proxy to `127.0.0.1:3000` (`GET /api/health` -> `200`, `/admin` -> `404`), `ufw` enabled (`22`, `80`, `443` only); fixed `http2` syntax for Ubuntu 24.04 `nginx 1.24` in `argon/nginx-systemd`.
+- Completed Google Search Console SEO audit (`sc-domain:asveli.com`): `/`, `/pages/dla-firm`, `/collections/packaging`, `/collections/bhp` are already `Submitted and indexed` (crawled 2026-12-02); found Russian B2C meta description & `<title>Asveli</title>` on `/` plus `Breadcrumbs: Unnamed item` on collections.
+
 ### Argon — 2026-12-01: деплой, база партнёрских программ B2B и текст заявки для Rajapack
 - Pulled `main` (`70bc94b`), ran `npm ci && npm test` (`144` tests: `142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`), checked `sales_whoami` (`store_manager`, `owner_away: false`).
 - Researched 48 concrete affiliate store programs across all 6 B2B niches (packaging, warehouse, BHP, cleaning, office, HoReCa without alcohol) in Webepartners, TradeTracker, Convertiser, Awin, Admitad, and Ceneo Partners (`docs/affiliate-programs.md` in branch `argon/affiliate-programs`).

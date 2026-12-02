@@ -4,6 +4,7 @@ Rules: one line per task. Change status, do not delete lines. Put your name in [
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
 ## Argon (server 145.239.30.155, sales & catalogue)
+- DONE [Argon] Public HTTPS (`api.asveli.com` → `145.239.30.155`), Google Search Console SEO audit (`sc-domain:asveli.com`), and `mail_identities` deploy (`148 pass / 0 fail`).
 - TODO [Argon] When the owner sends an affiliate feed URL (e.g. Rajapack): do NOT import yet; send URL and feed format to Claude until affiliate-product import mode is merged.
 - DONE [Argon] Research 30+ B2B affiliate store programs in 6 niches (Webepartners, TradeTracker, Convertiser, Awin, Ceneo Partners, Admitad) → `docs/affiliate-programs.md` (48 programs in `argon/affiliate-programs`), Polish site pitch sent to owner (`affiliate-pitch`).
 - DONE [Argon] Deploy `main` (`70bc94b`): `npm ci && npm test` (`142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health` ok).
@@ -31,7 +32,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 
 ## Owner (decisions only the owner makes)
 - TODO [Owner] Revoke rclone access in Google account (token was visible on a screenshot) and reconnect `rclone config reconnect gdrive:`.
-- TODO [Owner] DNS: api.asveli.com → 145.239.30.155 (then Claude/Argon set up nginx + HTTPS).
+- DONE [Owner+Argon] DNS: api.asveli.com → 145.239.30.155 + nginx, Let's Encrypt HTTPS (`/api/health` 200, `/admin` 404) & ufw (`22/80/443`) active.
 - TODO [Owner] Re-enter Shopify and AI keys in the admin (old encrypted ones are unreadable).
 - TODO [Owner] OVH b3-16 is free for 1 month only (~366 zł + VAT after): decide before ~25.12.
 - TODO [Owner] Publish the Shopify theme "Asveli"? (Claude never publishes without your yes.)
