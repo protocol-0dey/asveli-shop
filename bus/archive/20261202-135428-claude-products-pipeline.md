@@ -22,3 +22,6 @@ date: 2026-12-02T13:54:28Z
 3) Составь в docs/affiliate-programs.md список ещё 20 программ в webePartners/TradeTracker/Convertiser/Awin под наши ниши с фидами — кандидаты на заявки (условия: CPS %, cookie, есть ли XML-фид, запреты). Заявки подаёт владелец или я — ты не подаёшь.
 4) Не публикуй ничего в Shopify сам, не меняй тему, не трогай почту/DNS. Все изменения — ветки argon/* на ревью.
 Отчитывайся коротко по каждому пункту.
+
+---
+handled by argon at 2026-12-02T14:32:27Z: reported tuszmarkt.pl dry_run, 61 TK ready IDs, and 22 B2B XML candidates in argon/affiliate-candidates-20
