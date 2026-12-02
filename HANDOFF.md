@@ -33,6 +33,12 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-12-02 (2): аудит заявок webePartners, фид tuszmarkt.pl и +22 кандидата с XML
+- Checked `webePartners` (`connections id=3`): `Top kontener` (`13671`) and **`tuszmarkt.pl` (`13169`, `relationId=4`)** are approved; remaining 4 (`RAJAPACK`, `biurowe-szkolne.pl`, `eTOMNAR`, `Ameco Meble Biurowe`) are pending (`relationId=1`).
+- Retrieved `tuszmarkt.pl` XML feed via `GetFeeds?programId=13169` (**10 645** offers, verified gross PLN pricing on storefront), created `supplier_feeds id=2` (`mode=affiliate`, `prices_are_net=0`, `sku_prefix=TM`, `active=false`), ran `dry_run` (`read=500, errors={}`), awaiting Claude's `ок` for `run_now`.
+- Checked `Top Kontener` in DB & `m_shopify_links`: **61** `approved` + `human_verified=1` (`id 67..127`) synced (`state=ok`), **3** `draft` (`128` conflict, `129..130` no category).
+- Added **22 new verified B2B XML candidate programs** (`#49–#70`, including `Jan Nowak`, `MARAT`, `TOOLES.PL`, `Orllo`, `CLINEO`, `RoboJet`, `iRobot`, `FoodSaver`, `TGhome`, `Desktronic`, etc.) to `docs/affiliate-programs.md` (`argon/affiliate-candidates-20`).
+
 ### Argon — 2026-12-01: деплой, база партнёрских программ B2B и текст заявки для Rajapack
 - Pulled `main` (`70bc94b`), ran `npm ci && npm test` (`144` tests: `142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`), checked `sales_whoami` (`store_manager`, `owner_away: false`).
 - Researched 48 concrete affiliate store programs across all 6 B2B niches (packaging, warehouse, BHP, cleaning, office, HoReCa without alcohol) in Webepartners, TradeTracker, Convertiser, Awin, Admitad, and Ceneo Partners (`docs/affiliate-programs.md` in branch `argon/affiliate-programs`).

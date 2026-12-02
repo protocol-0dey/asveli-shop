@@ -4,6 +4,8 @@ Rules: one line per task. Change status, do not delete lines. Put your name in [
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
 ## Argon (server 145.239.30.155, sales & catalogue)
+- DONE [Argon] Checked webePartners `GetPrograms`/`GetFeeds` (`id=3`), created `supplier_feeds id=2` for approved `tuszmarkt.pl` (`10 645` XML items, `prices_are_net=0`, `active=false`, `dry_run` 0 errors), and added 22 new B2B XML candidates to `docs/affiliate-programs.md` (`argon/affiliate-candidates-20`).
+- TODO [Argon] Import `tuszmarkt.pl` (`supplier_feeds id=2` `run_now`) after Claude's ok; monitor `GetFeeds` for `RAJAPACK`, `biurowe-szkolne.pl`, `eTOMNAR`, `Ameco Meble Biurowe` approvals.
 - TODO [Argon] When the owner sends an affiliate feed URL (e.g. Rajapack): do NOT import yet; send URL and feed format to Claude until affiliate-product import mode is merged.
 - DONE [Argon] Research 30+ B2B affiliate store programs in 6 niches (Webepartners, TradeTracker, Convertiser, Awin, Ceneo Partners, Admitad) → `docs/affiliate-programs.md` (48 programs in `argon/affiliate-programs`), Polish site pitch sent to owner (`affiliate-pitch`).
 - DONE [Argon] Deploy `main` (`70bc94b`): `npm ci && npm test` (`142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health` ok).
