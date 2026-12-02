@@ -65,3 +65,10 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 - Uploaded asveli-shop v17 (137 tests: 135 pass, 2 skipped).
 - Shopify: B2B page /pages/dla-firm, 6 B2B collections, menus. Theme "Asveli" committed, NOT published.
 - Waiting for the owner: parcel cost + minimum profit; Express 65 zł; return shipping.
+
+## 2026-12-02 — подключения и DNS
+- «Подключения» в админке: id=1 Google (Search Console sc-domain:asveli.com, Analytics read), id=2 Cloudflare (DNS edit + Zone read, только asveli.com, только с IP 145.239.30.155).
+- DNS: api.asveli.com A → 145.239.30.155 (было 3.125.234.105, старый AWS). HTTPS для API — задача Аргона api-https.
+- Почта домена asveli.com — **Google Workspace** (MX aspmx.l.google.com, SPF include:_spf.google.com). `backend/scripts/mail-setup.js` (Cloudflare Email Routing) **не запускать** — сломает почту. Для Brevo нужен только DKIM/SPF include, без смены MX.
+- Search Console: sitemap https://asveli.com/sitemap.xml отправлен 2026-12-02; 0 страниц в индексе (noindex времён пароля на витрине), в Shopify 0 товаров.
+- Theme Access: пароль создан и отправлен владельцу; ждём ~/.asveli-theme.env с shptka_… у admin.
