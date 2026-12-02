@@ -42,6 +42,8 @@ const PROVIDERS = {
     scopes: { 'https://www.googleapis.com/auth/webmasters.readonly': 'Search Console — чтение', 'https://www.googleapis.com/auth/webmasters': 'Search Console — изменения (sitemap)',
       'https://www.googleapis.com/auth/analytics.readonly': 'Analytics — чтение', 'https://www.googleapis.com/auth/content': 'Merchant Center' },
     default_scopes: ['https://www.googleapis.com/auth/webmasters.readonly', 'https://www.googleapis.com/auth/analytics.readonly'],
+    // POST endpoints that only read (reports) — not changes, so they need no approval
+    read_post: [/^\/webmasters\/v3\/sites\/[^/]+\/searchAnalytics\/query$/, /^\/v1beta\/properties\/\d+:(runReport|batchRunReports|runRealtimeReport|runPivotReport)$/, /^\/v1\/urlInspection\/index:inspect$/],
     extra: { access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true' },
     test: '/webmasters/v3/sites', help: 'console.cloud.google.com → APIs & Services → Credentials → OAuth client ID (Web application). Redirect URI — адрес ниже.' },
   meta: { label: 'Facebook / Instagram (страница магазина)', kind: 'oauth2', hosts: ['graph.facebook.com'],
@@ -253,7 +255,8 @@ async function call(id, user, a) {
   const method = String(a.method || 'GET').toUpperCase(); if (!METHODS.has(method)) throw E.bad('invalid_method');
   const u = await target(r, a.host, a.path, a.query);
   const where = `#${r.id} ${method} ${u.host}${u.pathname}`;
-  if (WRITE.has(method) && user.apiKey) {
+  const readPost = method === 'POST' && ((PROVIDERS[r.provider] || {}).read_post || []).some(re => re.test(u.pathname));
+  if (WRITE.has(method) && !readPost && user.apiKey) {
     if (r.writes === 'deny') throw E.forbidden('writes_disabled_for_this_connection');
     if (r.writes !== 'allow') {
       const body = a.body === undefined ? null : (typeof a.body === 'string' ? a.body : JSON.stringify(a.body));
