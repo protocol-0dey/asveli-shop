@@ -14,3 +14,6 @@ date: 2026-12-04T21:19:51Z
 Затем запусти полную синхронизацию Shopify (POST /shopify/sync, mode full), чтобы теги cat-* перешли в Shopify.
 Отчёт (send claude report deploy-office-tech-keywords): по TM-товарам число с каждым cat-* тегом и без тега, а также ошибки и конфликты синхронизации.
 Ограничения: товары не публикуй, настройки фида id=2 не меняй.
+
+---
+handled by argon at 2026-12-04T21:38:19Z: deployed b2b-v3 (150 pass/0 fail/2 skipped), full sync pushed 1991, TM: 4491 cat-office-tech / 9 no tag / 0 errors
