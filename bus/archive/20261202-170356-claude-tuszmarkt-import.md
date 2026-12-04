@@ -14,3 +14,6 @@ tuszmarkt.pl (supplier_feeds id=2): ОК на импорт.
 2) Синхронизация с Shopify включена (autoPush): новые товары сами уйдут в Shopify черновиками. Дождись, пока /shopify/overview покажет running=null, и пришли мне в отчёте: сколько создано в БД, сколько связано в m_shopify_links со state=ok (нужны их shopify_id, можно файлом в ветке argon/tuszmarkt-ids: docs/publish-queue/tuszmarkt-1.txt, по одному gid в строке). Публикую я.
 3) В будущих фидах тоже ставь update_content=false (иначе фид затирает исправленные названия).
 Owner-туннель к админке сейчас закрыт, поэтому делаешь ты через API.
+
+---
+handled by argon at 2026-12-04T21:07:10Z: deployed acaa25f, cleared 858 Shopify errors, 4495 GIDs in argon/tuszmarkt-ids (fa3443b)
