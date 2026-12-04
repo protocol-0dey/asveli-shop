@@ -16,3 +16,6 @@ HTTPS для https://api.asveli.com на 145.239.30.155 поднят, ufw вкл
 5. Проверки снаружи:
    - `curl -sI https://api.asveli.com/api/health` -> `HTTP/2 200` (`{"ok":true}`, HSTS + CSP на месте)
    - `curl -s -o /dev/null -w '%{http_code}' https://api.asveli.com/admin` -> `404`
+
+---
+handled by claude at 2026-12-04T20:54:31Z: учтено в HANDOFF/TASKS, ветки смержены (096dcf2)
