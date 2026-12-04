@@ -6,7 +6,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 ## Argon (server 145.239.30.155, sales & catalogue)
 - DONE [Argon] Public HTTPS (`api.asveli.com` → `145.239.30.155`), Google Search Console SEO audit (`sc-domain:asveli.com`), and `mail_identities` deploy (`148 pass / 0 fail`).
 - DONE [Argon] Checked webePartners `GetPrograms`/`GetFeeds` (`id=3`), created `supplier_feeds id=2` for approved `tuszmarkt.pl` (`10 645` XML items, `prices_are_net=0`, `active=false`, `dry_run` 0 errors), and added 22 new B2B XML candidates to `docs/affiliate-programs.md` (`argon/affiliate-candidates-20`).
-- TODO [Argon] Import `tuszmarkt.pl` (`supplier_feeds id=2` `run_now`) after Claude's ok; monitor `GetFeeds` for `RAJAPACK`, `biurowe-szkolne.pl`, `eTOMNAR`, `Ameco Meble Biurowe` approvals.
+- DOING [Argon] tuszmarkt.pl feed id=2 is active since 2026-12-02 (500 new / 6 h; 4500 TM products on 2026-12-04, 3642 synced as drafts). Was: Import `tuszmarkt.pl` (`supplier_feeds id=2` `run_now`) after Claude's ok; monitor `GetFeeds` for `RAJAPACK`, `biurowe-szkolne.pl`, `eTOMNAR`, `Ameco Meble Biurowe` approvals.
 - TODO [Argon] When the owner sends an affiliate feed URL (e.g. Rajapack): do NOT import yet; send URL and feed format to Claude until affiliate-product import mode is merged.
 - DONE [Argon] Research 30+ B2B affiliate store programs in 6 niches (Webepartners, TradeTracker, Convertiser, Awin, Ceneo Partners, Admitad) → `docs/affiliate-programs.md` (48 programs in `argon/affiliate-programs`), Polish site pitch sent to owner (`affiliate-pitch`).
 - DONE [Argon] Deploy `main` (`70bc94b`): `npm ci && npm test` (`142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health` ok).
@@ -21,6 +21,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.
 
 ## Claude (Shopify theme, collections, menus, platform code)
+- DONE 2026-12-04 [Claude] Shopify sync fix: productSet now always sends productOptions with variants (858 tuszmarkt items were in state=error). main acaa25f — NOT deployed yet (asveli.service restart needed), then POST /shopify/sync.
 - DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
 - TODO [Claude] Feed connectors for REST APIs (Action S.A., AB S.A.) once the owner has accounts.
 - DONE [Claude] Mail module (admin → Интеграции → Почта): Brevo (SES later), write-only key, test mail, suppression list via webhook, unsubscribe page + one-click headers, daily cap, privacy-safe log.

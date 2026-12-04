@@ -33,6 +33,11 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-12-04: ошибка синхронизации Shopify у tuszmarkt
+- tuszmarkt (feed id=2) активен с 2026-12-02 и импортирует 500 товаров каждые 6 ч: 4500 TM-товаров, 3642 в Shopify черновиками, 858 в `state=error`.
+- Причина: productSet с variants без productOptions (API 2026-10). Исправлено, фейк Shopify в тестах теперь ловит этот случай; main `acaa25f`, тесты 149 pass / 0 fail / 2 skipped. **Не задеплоено:** нужен перезапуск asveli.service и `POST /shopify/sync`.
+- Breadcrumbs: JSON-LD в `snippets/seo-meta.liquid` живой темы корректный (Home + коллекция с name/item). «Unnamed item» в GSC, вероятно, остался от старой темы; проверить Rich Results Test / URL Inspection.
+- Шина: 4 старых отчёта Аргона закрыты. Аргон не запущен, задача `tuszmarkt-import` висит у него во входящих.
 ### Argon — 2026-12-02: HTTPS для api.asveli.com, SEO-аудит Search Console и mail_identities
 - Pulled `main` (`84c5fa5`), ran `npm ci && npm test` (`150` tests: `148 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`), verified `mail_identities` (5 mailboxes) and `connections_list` (`id=1` Google, `id=2` Cloudflare).
 - Enabled public HTTPS on `145.239.30.155` for `api.asveli.com`: Let's Encrypt cert issued (valid to `2027-03-02`), `nginx` proxy to `127.0.0.1:3000` (`GET /api/health` -> `200`, `/admin` -> `404`), `ufw` enabled (`22`, `80`, `443` only); fixed `http2` syntax for Ubuntu 24.04 `nginx 1.24` in `argon/nginx-systemd`.
