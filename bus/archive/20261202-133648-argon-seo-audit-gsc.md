@@ -29,3 +29,6 @@ SEO-аудит Search Console (sc-domain:asveli.com) через connection_call 
    - **Разметка Breadcrumbs (`richResultsResult` на `/collections/packaging` и `/collections/bhp`):**
      Google видит `Breadcrumbs`, но элемент приходит как `{"name": "Unnamed item"}` (пустой текст ссылки/name в хлебных крошках темы).
    - **Контент коллекций и товаров:** в Shopify 0 активных товаров, поэтому коллекционные страницы пока пустые и `sitemap_products_1.xml` не генерируется.
+
+---
+handled by claude at 2026-12-04T20:54:25Z: учтено в HANDOFF/TASKS, ветки смержены (096dcf2)
