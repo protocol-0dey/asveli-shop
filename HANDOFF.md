@@ -82,3 +82,8 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 - Почта домена asveli.com (решение владельца 2026-12-02): входящие — Cloudflare Email Routing, catch-all → markialxend2@gmail.com (MX/SPF Google Workspace удалены); исходящие — Brevo, домен аутентифицирован (DKIM brevo1/brevo2, DMARC p=none rua=dmarc@), отправитель ASVELI <orders@asveli.com>, reply-to support@asveli.com. Адреса — по-английски: orders@, support@, partners@. Позже возможен переход на Amazon SES. `mail-setup.js` больше не нужен.
 - Search Console: sitemap https://asveli.com/sitemap.xml отправлен 2026-12-02; 0 страниц в индексе (noindex времён пароля на витрине), в Shopify 0 товаров.
 - Theme Access: пароль создан и отправлен владельцу; ждём ~/.asveli-theme.env с shptka_… у admin.
+
+### Claude — 2026-12-04: полный контекст в репо
+- Added `docs/CONTEXT.md`: goals, server/Shopify/mail/DNS setup, connections, feeds, theme changes, bus, open tasks, owner tasks, rules. CLAUDE.md points to it.
+- Repo switched to private. Shopify theme code is not in git yet: run `ops/theme-snapshot.sh` once `~/.asveli-theme.env` has the real token.
+- Next session runs on the server (owner connects Claude to 145.239.30.155).
