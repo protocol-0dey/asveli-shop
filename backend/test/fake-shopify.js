@@ -39,6 +39,8 @@ function createFakeShopify({ currency = 'PLN', token = 'shpat_test_token_123456'
     if (input.files) p.media = input.files.map(f => 'https://cdn.shopify.com/s/files/1/test/' + f.originalSource.split('/').pop());
     if (input.variants) {
       if (input.variants.length !== 1) return { userErrors: [{ field: ['variants'], message: 'test fake supports one variant', code: 'INVALID' }] };
+      // real API (2026-10): productSet with variants must also list the product options, on update too
+      if (!input.productOptions || !input.productOptions.length) return { userErrors: [{ field: ['input', 'productOptions'], message: 'Product options input is required when updating variants', code: 'INVALID' }] };
       const v = input.variants[0];
       if (v.id && v.id !== p.variant.id) return { userErrors: [{ field: ['variants', '0', 'id'], message: 'Variant does not exist', code: 'INVALID' }] };
       if (!v.optionValues || !v.optionValues[0] || v.optionValues[0].name !== p.variant.optValue && identifier) return { userErrors: [{ field: ['variants', '0', 'optionValues'], message: 'Option value mismatch', code: 'INVALID' }] };

@@ -153,7 +153,7 @@ function setInput(p, local, link, c, rate, { fields, create, shopTags = [] }) {
     const variantChange = create || ['price', 'sku', 'barcode', 'weight', 'qty'].some(k => fields.has(k));
     if (variantChange) {
       const optName = (link && link.opt_name) || 'Title', optValue = (link && link.opt_value) || 'Default Title';
-      if (create) input.productOptions = [{ name: optName, values: [{ name: optValue }] }];
+      input.productOptions = [{ name: optName, values: [{ name: optValue }] }];   // productSet needs the options whenever variants are sent (create and update)
       const v = { optionValues: [{ optionName: optName, name: optValue }], price: toShopMoney(local.price, rate), sku: local.sku,
         barcodes: local.barcode ? [{ value: local.barcode }] : [] };
       if (link && link.variant_id) v.id = link.variant_id;
