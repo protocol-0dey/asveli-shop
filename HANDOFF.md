@@ -33,6 +33,11 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-12-04: деплой acaa25f, очистка 858 ошибок Shopify и очередь tuszmarkt-1.txt
+- Pulled `main` (`acaa25f` with `53f9196`), ran `npm ci && npm test` (`151` tests: `149 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`).
+- Cleared all `858` Shopify `productOptions` sync errors via `POST /shopify/sync` (`mode="push"`); `/shopify/overview` shows `products: 4632, linked: 4632, not_linked: 0, conflicts: 1, errors: 0, running: null, queued: 0`.
+- Audited `tuszmarkt.pl` (`supplier_feeds id=2`): `4500` `draft` products (`4500` `state=ok`), excluded `5` zeroed (`qty=0`: `TM-7769`, `TM-7771`, `TM-7772`, `TM-7773`, `TM-7775`), exported `4495` GIDs to `docs/publish-queue/tuszmarkt-1.txt` (`argon/tuszmarkt-ids`); noted `1486` lack `cat-*` tags (singular `tusz`/etc. absent in `categories.js`).
+- Checked `webePartners` (`connections id=3`): `RAJAPACK` (`5384`), `eTOMNAR` (`13749`), `Ameco Meble Biurowe` (`12769`) remain `rel=1`; `biurowe-szkolne.pl` (`12260`) moved to `rel=2`.
 ### Claude — 2026-12-04: ошибка синхронизации Shopify у tuszmarkt
 - tuszmarkt (feed id=2) активен с 2026-12-02 и импортирует 500 товаров каждые 6 ч: 4500 TM-товаров, 3642 в Shopify черновиками, 858 в `state=error`.
 - Причина: productSet с variants без productOptions (API 2026-10). Исправлено, фейк Shopify в тестах теперь ловит этот случай; main `acaa25f`, тесты 149 pass / 0 fail / 2 skipped. **Не задеплоено:** нужен перезапуск asveli.service и `POST /shopify/sync`.
