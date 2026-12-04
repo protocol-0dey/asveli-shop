@@ -85,5 +85,5 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 
 ### Claude — 2026-12-04: полный контекст в репо
 - Added `docs/CONTEXT.md`: goals, server/Shopify/mail/DNS setup, connections, feeds, theme changes, bus, open tasks, owner tasks, rules. CLAUDE.md points to it.
-- Repo is still PUBLIC: owner switches it to private in GitHub settings (proxy blocks it for Claude). Shopify theme code is not in git yet: run `ops/theme-snapshot.sh` once `~/.asveli-theme.env` has the real token.
+- Repo is PRIVATE (owner switched it 2026-12-04). Shopify theme code is not in git yet: run `ops/theme-snapshot.sh` once `~/.asveli-theme.env` has the real token.
 - Next session runs on the server (owner connects Claude to 145.239.30.155).
