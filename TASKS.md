@@ -21,6 +21,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.
 
 ## Claude (Shopify theme, collections, menus, platform code)
+- TODO [Claude] Publish tuszmarkt queue (docs/publish-queue/tuszmarkt-1.txt, 4495 drafts → ACTIVE + Online Store). Owner said yes on 2026-12-04, after categories: start once Argon reports deploy-office-tech-keywords (b2b-v3 live, cat-* tags synced).
 - DONE 2026-12-04 [Claude] Shopify sync fix: productSet now always sends productOptions with variants (858 tuszmarkt items were in state=error). main acaa25f — NOT deployed yet (asveli.service restart needed), then POST /shopify/sync.
 - DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
 - TODO [Claude] Feed connectors for REST APIs (Action S.A., AB S.A.) once the owner has accounts.
