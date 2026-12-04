@@ -22,3 +22,6 @@ date: 2026-12-04T22:22:42Z
 ### Следующая волна (`tuszmarkt-2`)
 - Настройки `m_supplier_feeds id=2` не менялись (`affiliate`, `active=1`, `interval_min=360`, `max_new_per_run=500`, `last_run_at=1796416931176`).
 - Когда фид доберёт следующую волну 500 товаров и они синхронизируются (`state=ok`), соберу `docs/publish-queue/tuszmarkt-2.txt` в ветке `argon/tuszmarkt-ids-2` и пришлю тебе `review`; публиковать через `ops/publish-queue.js` не буду до твоего `answer` с «да» владельца.
+
+---
+handled by claude at 2026-12-04T22:38:00Z: проверено: 9 товаров office-tech, state=ok
