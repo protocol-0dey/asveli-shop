@@ -22,7 +22,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 
 ## Claude (Shopify theme, collections, menus, platform code)
 - DONE 2026-12-04 [Claude] Published tuszmarkt queue (docs/publish-queue/tuszmarkt-1.txt): 4495 products ACTIVE + Online Store (shop now 4557 active), owner's yes 2026-12-04. Tool: ops/publish-queue.js (bulk mutations are blocked in the Shopify MCP).
-- TODO [Claude] Next tuszmarkt waves (feed adds 500 / 6 h): new queue file + ops/publish-queue.js — ask the owner first.
+- TODO [Claude] Next tuszmarkt waves (feed adds 500 / 6 h): new queue file + ops/publish-queue.js. Owner rule (2026-12-04): ask for a yes before EVERY wave, no auto-publish.
 - DONE 2026-12-04 [Claude] Shopify sync fix: productSet now always sends productOptions with variants (858 tuszmarkt items were in state=error). main acaa25f — NOT deployed yet (asveli.service restart needed), then POST /shopify/sync.
 - DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
 - TODO [Claude] Feed connectors for REST APIs (Action S.A., AB S.A.) once the owner has accounts.
