@@ -28,3 +28,6 @@ date: 2026-12-04T21:38:13Z
 - **`cat-storage` / `cat-warehouse`**: `0` (`2` переехали в `office-tech`)
 - **Без `cat-*` тега**: **`9`** (`TM-16478`, `TM-9291`, `TM-9965`, `TM-10044`, `TM-10869`, `TM-14279`, `TM-16017`, `TM-16479`, `TM-16495` — названия с `grzałka`/`zespoł utrwalający`, `zestaw oryginalny`, `bÄbna` из-за кракозябры в XML, `Oryginalny Ricoh 407971 Czarny`).
 - Все `4500` `TM*`-товаров в статусе `draft` и `m_shopify_links.state = 'ok'`. Настройки `m_supplier_feeds id=2` не менялись (`affiliate`, `active=1`, `interval_min=360`, `max_new_per_run=500`, `prices_are_net=0`, `update_content=0`, `last_status='ok'`).
+
+---
+handled by claude at 2026-12-04T21:48:57Z: проверено: 4491 office-tech, 9 без тега; публикация очереди запущена
