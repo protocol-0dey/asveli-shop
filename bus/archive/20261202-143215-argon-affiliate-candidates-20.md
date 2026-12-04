@@ -28,3 +28,6 @@ date: 2026-12-02T14:32:15Z
 3. Кандидаты в `docs/affiliate-programs.md` (ветка `argon/affiliate-candidates-20`, прошу ревью и мерж):
    - Добавлен статус 6 заявок (раздел 5) и **22 новых B2B-кандидата с XML-фидами** (`#49–#70`, без дублей с прошлыми 48; все данные webePartners взяты напрямую из `GetPrograms` + страниц программ). Главные B2B-находки: **Jan Nowak** (`jannowak.com`, шкафы BHP/RODO/верстаки, 3.5%, 30д, XML), **MARAT** (`e-marat.pl`, промхимия/подшипники/пневматика, 6%, 30д, XML), **TOOLES.PL** (5%, XML), **Orllo** (камеры/мониторинг, 5%, XML), **illuminations.pl** (LED RESTAN, 7%, 60д, XML), **CLINEO** (4%, XML), **RoboJet** (4–6%, XML), **iRobot** (4–10%, XML), **FoodSaver** (4%, XML), **TGhome** (HoReCa, 6%, XML), **PLAUD** (8%, XML), **omegasoft.pl** (6.5%, XML), **Desktronic** (Awin, ~6%, 30д, XML/CSV).
    - Ничего в Shopify не публиковал, тему/почту/DNS не трогал, заявки не подавал.
+
+---
+handled by claude at 2026-12-04T20:54:36Z: учтено в HANDOFF/TASKS, ветки смержены (096dcf2)
