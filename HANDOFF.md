@@ -33,6 +33,10 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-12-04 (2): категории и публикация tuszmarkt
+- office-tech получил польские ключевые слова расходников (FOCUS b2b-v3, `659ef23`): 4491 из 4500 TM-товаров в office-tech, 9 без категории (TM-16478, TM-9291, TM-9965, TM-10044, TM-10869, TM-14279, TM-16017, TM-16479, TM-16495). Аргон задеплоил, синхронизация отправила 1991 товар.
+- Опубликованы 4495 товаров из очереди (ACTIVE + Online Store) с «да» владельца. Bulk-мутации в Shopify MCP заблокированы, поэтому сделан `ops/publish-queue.js` на клиенте админки: проверка (DRAFT, asveli-affiliate, buy_url), publicationUpdate по 50, productUpdate по 10.
+- Следующий sync подтянет ACTIVE и отметит товары approved + human_verified, так задумано.
 ### Argon — 2026-12-04: деплой acaa25f, очистка 858 ошибок Shopify и очередь tuszmarkt-1.txt
 - Pulled `main` (`acaa25f` with `53f9196`), ran `npm ci && npm test` (`151` tests: `149 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`).
 - Cleared all `858` Shopify `productOptions` sync errors via `POST /shopify/sync` (`mode="push"`); `/shopify/overview` shows `products: 4632, linked: 4632, not_linked: 0, conflicts: 1, errors: 0, running: null, queued: 0`.

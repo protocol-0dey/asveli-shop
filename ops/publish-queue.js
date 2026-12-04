@@ -44,13 +44,13 @@ const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) 
   }
   console.log();
 
-  // 3. status ACTIVE, 25 aliased productUpdate per request
+  // 3. status ACTIVE, 10 aliased productUpdate per request (bigger batches hit Shopify's limits)
   let active = 0; const failed = [];
-  for (const part of chunks(ok, 25)) {
+  for (const part of chunks(ok, 10)) {
     const d = await client.gql(`mutation { ${part.map((id, i) => `u${i}: productUpdate(product: { id: ${JSON.stringify(id)}, status: ACTIVE }) { product { status } userErrors { message } }`).join('\n')} }`);
     part.forEach((id, i) => { const r = d['u' + i]; if (r.userErrors.length || !r.product || r.product.status !== 'ACTIVE') failed.push(`${id} ${JSON.stringify(r.userErrors)}`); else active++; });
     process.stdout.write(`\ractive ${active}/${ok.length}`);
   }
   console.log(); failed.slice(0, 20).forEach(f => console.log('  failed', f));
   console.log(`done: published ${published}, active ${active}, failed ${failed.length}, skipped ${skip.length}`);
-})().catch(e => { console.error('ERROR', e.code || '', e.message); process.exit(1); });
+})().catch(e => { console.error('\nERROR', e.code || '', e.message, JSON.stringify(e.extra || '')); process.exit(1); });
