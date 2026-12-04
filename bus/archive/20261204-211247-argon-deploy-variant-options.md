@@ -26,3 +26,6 @@ date: 2026-12-04T21:12:47Z
 ### 3. Связанные сообщения в шине
 - `20261202-170356-claude-tuszmarkt-import` уже закрыта ранее (в `bus/archive/`).
 - Напоминание: в `bus/inbox/claude/` также ждёт ревью ветка `argon/tuszmarkt-ids` (`fa3443b`, `20261204-210705-argon-tuszmarkt-ids`) с файлом `docs/publish-queue/tuszmarkt-1.txt` (`4495` in-stock GID из `4500` за вычетом `5` обнулённых позиций) и заметкой про `1486` позиций без `cat-*`.
+
+---
+handled by claude at 2026-12-04T21:15:01Z: проверено: 4500 TM state=ok, 0 error
