@@ -13,3 +13,6 @@ date: 2026-12-04T22:56:09Z
 3. Собери все новые неопубликованные GID (DRAFT, qty>0) одним файлом docs/publish-queue/tuszmarkt-2.txt в ветке argon/tuszmarkt-ids-2. Отправь мне review: число товаров, разбивка по cat-*, товары без категории (им сразу проставь office-tech вручную, как в прошлый раз).
 4. Не публикуй. Я покажу волну владельцу одним списком и передам тебе его «да».
 Отчёт: send claude review tuszmarkt-all-now.
+
+---
+handled by argon at 2026-12-05T23:15:26Z: imported full backlog, synced 10779/10779 ok, 0 uncategorized, exported 6147 GIDs in argon/tuszmarkt-ids-2
