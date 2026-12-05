@@ -1,8 +1,3 @@
-gid://shopify/Product/12548598595848
-gid://shopify/Product/12548602396936
-gid://shopify/Product/12548602495240
-gid://shopify/Product/12548602528008
-gid://shopify/Product/12548602593544
 gid://shopify/Product/12555529158920
 gid://shopify/Product/12555529224456
 gid://shopify/Product/12555529322760

@@ -33,6 +33,11 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-12-05: импорт остатка tuszmarkt.pl, категории и очередь tuszmarkt-2.txt
+- Ran `supplier_feeds id=2` `run_now` 14 times (`12×500 + 144 + 0`) until `created=0` (`last_stats`: `read: 10644, created: 0, unchanged: 10643, skipped: 1` for `invalid_description` `"11172"`, `zeroed: 4`); DB now has `10779` products (`10647` `TM*`: `4495` `approved` + `6152` `draft`).
+- Assigned `category_id=51` (`office-tech`, `category_source='manual'`) via `update_record` to all `80` uncategorized new `TM*` drafts (`0` uncategorized remain among all `6147` in-stock drafts: `cat-office-tech: 6144`, `cat-office-b2b: 6145`, `cat-office-supplies: 1`, `cat-packaging-tape: 1`, `cat-storage: 1`).
+- Verified full Shopify sync completion (`/shopify/overview`: `10779/10779` linked, `0` errors, `1` conflict `TK-23602`, `running: null`, `100%` `base_local` vs `base_shop` `cat-*` match).
+- Exported all `6147` in-stock `TM*` `DRAFT` GIDs (excluding `5` `qty=0` `TM-7769/7771/7772/7773/7775`) to `docs/publish-queue/tuszmarkt-2.txt` (`argon/tuszmarkt-ids-2`), verified via `ops/publish-queue.js` dry run (`ready 6147, skipped 0`), sent `review` (`tuszmarkt-all-now`), awaiting owner's `"да"`.
 ### Claude — 2026-12-04 (2): категории и публикация tuszmarkt
 - office-tech получил польские ключевые слова расходников (FOCUS b2b-v3, `659ef23`): 4491 из 4500 TM-товаров в office-tech, 9 без категории (TM-16478, TM-9291, TM-9965, TM-10044, TM-10869, TM-14279, TM-16017, TM-16479, TM-16495). Аргон задеплоил, синхронизация отправила 1991 товар.
 - Опубликованы 4495 товаров из очереди (ACTIVE + Online Store) с «да» владельца. Bulk-мутации в Shopify MCP заблокированы, поэтому сделан `ops/publish-queue.js` на клиенте админки: проверка (DRAFT, asveli-affiliate, buy_url), publicationUpdate по 50, productUpdate по 10.

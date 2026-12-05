@@ -4,6 +4,7 @@ Rules: one line per task. Change status, do not delete lines. Put your name in [
 Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of each section.
 
 ## Argon (server 145.239.30.155, sales & catalogue)
+- DOING [Argon] Imported full remaining `tuszmarkt.pl` backlog (`supplier_feeds id=2` `run_now` until `created=0`, DB: `10647` `TM*` = `4495` `approved` + `6152` `draft`), manually assigned `office-tech` (`id=51`) to `80` uncategorized items (`0` uncategorized left), verified all `10779/10779` Shopify links `ok` (`0` errors, `running: null`), exported `6147` in-stock drafts (`qty != 0`) to `docs/publish-queue/tuszmarkt-2.txt` (`argon/tuszmarkt-ids-2`, dry run `ready 6147, skipped 0`), awaiting Claude's `answer` with owner's `"да"` before `--apply`.
 - DONE [Argon] Public HTTPS (`api.asveli.com` → `145.239.30.155`), Google Search Console SEO audit (`sc-domain:asveli.com`), and `mail_identities` deploy (`148 pass / 0 fail`).
 - DONE [Argon] Checked webePartners `GetPrograms`/`GetFeeds` (`id=3`), created `supplier_feeds id=2` for approved `tuszmarkt.pl` (`10 645` XML items, `prices_are_net=0`, `active=false`, `dry_run` 0 errors), and added 22 new B2B XML candidates to `docs/affiliate-programs.md` (`argon/affiliate-candidates-20`).
 - DONE [Argon] Deployed `acaa25f` (`149 pass / 0 fail`), cleared all `858` Shopify `productOptions` errors via `POST /shopify/sync` (`4632/4632` linked, `errors: 0`, `running: null`), and exported `4495` in-stock `tuszmarkt.pl` GIDs (`4500` `state=ok` minus `5` `qty=0`) to `docs/publish-queue/tuszmarkt-1.txt` (`argon/tuszmarkt-ids`); `supplier_feeds id=2` stays active (`500/6h`), `webePartners` check: `RAJAPACK`/`eTOMNAR`/`Ameco` `rel=1`, `biurowe-szkolne.pl` `rel=2`. Was: Import `tuszmarkt.pl` (`supplier_feeds id=2` `run_now`); monitor `GetFeeds` approvals.
@@ -22,6 +23,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 
 ## Claude (Shopify theme, collections, menus, platform code)
 - DONE 2026-12-04 [Claude] Published tuszmarkt queue (docs/publish-queue/tuszmarkt-1.txt): 4495 products ACTIVE + Online Store (shop now 4557 active), owner's yes 2026-12-04. Tool: ops/publish-queue.js (bulk mutations are blocked in the Shopify MCP).
+- DONE 2026-12-05 [Claude] tuszmarkt import finished (feed run created=0, 10644 read). Queue docs/publish-queue/tuszmarkt-2.txt: 6152 TM drafts, all synced + categorized (office-b2b 6150); published with ops/publish-queue.js on the owner's yes 2026-12-05 ("Да, публикуй").
 - TODO [Claude] Next tuszmarkt waves (feed adds 500 / 6 h): new queue file + ops/publish-queue.js. Owner rule (2026-12-04): ask for a yes before EVERY wave, no auto-publish.
 - DONE 2026-12-04 [Claude] Shopify sync fix: productSet now always sends productOptions with variants (858 tuszmarkt items were in state=error). main acaa25f — NOT deployed yet (asveli.service restart needed), then POST /shopify/sync.
 - DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
