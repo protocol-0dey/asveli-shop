@@ -31,3 +31,7 @@
   - знак: градиент `#eefaff` → `#79c8f0`.
 - Шрифт: Manrope.
 - Знак «A» взят из `storefront/public/logo-stacked.svg`.
+
+## Созданные профили
+- 2026-12-05 Facebook Page **Asveli** (FB не принял «ASVELI» капсом): https://www.facebook.com/profile.php?id=61597105927039. Создана Claude через Chrome владельца с его «да». Заполнено: категория «Покупки и розничная торговля», bio, сайт asveli.com, аватар, обложка. Пропущено: WhatsApp, приглашения друзей, телефон/почта/адрес, кнопка действия. TODO: username страницы (@asvelipl), кнопка «Подробнее» → asveli.com.
+- LinkedIn, Instagram: владелец не залогинен в Chrome — регистрацию (пароль/SMS) делает владелец.
