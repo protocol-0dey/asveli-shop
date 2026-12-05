@@ -11,6 +11,7 @@
 | [03-plan-postov.md](03-plan-postov.md) | 12 постов на 4 недели, расписание, правила UOKiK |
 | [04-marketplejsy-analiz.md](04-marketplejsy-analiz.md) | Какие маркетплейсы и товарные каналы подходят affiliate-каталогу, а какие нет |
 | [05-shopify-kanaly.md](05-shopify-kanaly.md) | Какие каналы продаж Shopify ставить и что кликнуть |
+| [profili.md](profili.md) | Ссылки на созданные профили и статус |
 | [grafika/](grafika/) | Аватары, обложки под размеры каждой сети, 6 карточек постов, скрипт рендера |
 
 ## Порядок действий

@@ -37,7 +37,7 @@ EN: ASVELI is a B2B product catalog for companies in Poland: office supplies, pa
 ---
 
 ## Facebook Page
-**Page name:** `ASVELI`
+**Page name:** `Asveli` (Facebook не принял название капсом «ASVELI»; страница уже создана под именем Asveli)
 
 **Bio / Intro** (лимит 101):
 ```
@@ -58,6 +58,7 @@ ASVELI to katalog produktów dla firm: materiały biurowe i eksploatacyjne, opak
 ```
 ASVELI | B2B dla firm
 ```
+Если Instagram не примет капс, то `Asveli | B2B dla firm`.
 
 **Bio** (лимит 150):
 ```
