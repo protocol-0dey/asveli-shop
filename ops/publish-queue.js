@@ -33,9 +33,9 @@ const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) 
   console.log(`queue ${ids.length}: ready ${ok.length}, skipped ${skip.length}`); skip.slice(0, 20).forEach(s => console.log('  skip', s));
   if (!apply) { console.log('dry run, nothing changed (add --apply)'); return; }
 
-  // 2. Online Store publication, 50 per publicationUpdate (Shopify limit), up to 10 per request
+  // 2. Online Store publication, 50 per publicationUpdate (Shopify limit), 2 per request
   let published = 0;
-  for (const req of chunks(chunks(ok, 50), 10)) {
+  for (const req of chunks(chunks(ok, 50), 2)) {   // 2x50 per request: 10x50 timed out on 2026-12-05
     const body = req.map((_, i) => `p${i}: publicationUpdate(id: $pub, input: { publishablesToAdd: $a${i} }) { userErrors { field message } }`).join('\n');
     const vars = { pub }; req.forEach((c, i) => { vars['a' + i] = c; });
     const d = await client.gql(`mutation($pub: ID!, ${req.map((_, i) => `$a${i}: [ID!]`).join(', ')}) { ${body} }`, vars);

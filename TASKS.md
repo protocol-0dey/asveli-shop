@@ -27,7 +27,8 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - DONE 2026-12-05 [Claude] Mobile layout fixes in theme Asveli (card images overlap, price wrap, iOS input zoom, product header, tap targets), published with owner's yes. Before/after: docs/mobile-fix-2026-12-05/.
 - TODO [Owner] Fill /pages/contact (empty page: only the heading).
 - DONE 2026-12-04 [Claude] Published tuszmarkt queue (docs/publish-queue/tuszmarkt-1.txt): 4495 products ACTIVE + Online Store (shop now 4557 active), owner's yes 2026-12-04. Tool: ops/publish-queue.js (bulk mutations are blocked in the Shopify MCP).
-- TODO [Claude] Next tuszmarkt waves (feed adds 500 / 6 h): new queue file + ops/publish-queue.js. Owner rule (2026-12-04): ask for a yes before EVERY wave, no auto-publish.
+- DONE 2026-12-05 [Claude] tuszmarkt import finished (feed run created=0). Queue docs/publish-queue/tuszmarkt-2.txt: 6147 in-stock TM drafts (5 qty=0 excluded by Argon), all synced + categorized; published on the owner's yes 2026-12-05 ("Да, публикуй"): published 6147, active 6147, failed 0. Shopify now 10704 active, 76 draft. publish-queue.js: 2×50 publicationUpdate per request (10×50 timed out).
+- TODO [Claude] New supplier feeds (Argon task more-suppliers-wave): queue file per program + ops/publish-queue.js. Owner rule (2026-12-04): ask for a yes before EVERY wave, no auto-publish.
 - DONE 2026-12-04 [Claude] Shopify sync fix: productSet now always sends productOptions with variants (858 tuszmarkt items were in state=error). main acaa25f — NOT deployed yet (asveli.service restart needed), then POST /shopify/sync.
 - DONE [Claude] Supplier feed import (Ceneo XML, IOF 3.0, mapped XML, CSV/CP1250): dry run, schedule, price floor = cost + shipping + min profit, stock sync, sealed feed passwords. See ARGON.md → Supplier feeds.
 - TODO [Claude] Feed connectors for REST APIs (Action S.A., AB S.A.) once the owner has accounts.
