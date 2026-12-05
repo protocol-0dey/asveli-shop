@@ -124,3 +124,23 @@
 - `source`: ссылка, где проверен факт;
 - `verified`: yes, partly или no;
 - `status`, `notes`.
+
+## Маркетплейсы как партнёрские программы (`category=marketplace-publisher`)
+
+Добавлено 2026-12-05 по запросу сессии соцсетей. Это программы, где ASVELI выступает издателем (publisher) и ставит ссылки на маркетплейс. Ни один из девяти маркетплейсов **не найден в webePartners**.
+
+| Маркетплейс | Есть программа | Сеть | Фид | Что сделать владельцу |
+|---|---|---|---|---|
+| Amazon.pl | да | собственная (Associates PL) | нет, есть PA-API после 3 продаж | Регистрация на affiliate-program.amazon.pl (NIP, налоговая анкета) |
+| Amazon.de | да | собственная (PartnerNet) | PA-API | Отдельная регистрация на partnernet.amazon.de |
+| Allegro | частично | Allegro Share (программа рекомендаций, награды баллами). Есть данные о программе в Awin, но источник ненадёжный | нет | Изучить регламент Allegro Share. Проверить Allegro в Awin после регистрации там |
+| Empik | да | собственная + Tradedoubler (289664) | фид в Tradedoubler | Форма на empik.com/program-partnerski или через Tradedoubler |
+| Ceneo | да | собственная, CPC 0,20 PLN за переход (по данным affi.io), только трафик из PL | нет, только виджеты | Регистрация в программе партнёров Ceneo. BuyBox — механизм для продавцов, нам не нужен |
+| eMAG | нет (в PL) | Admitad PL закрыт, Profitshare работает только для RO | — | Ничего: eMAG ушёл из PL в 2020 |
+| Media Expert | да | собственная, регламент ссылается на сеть Performers | уточнить | Форма на mediaexpert.pl/lp,program-partnerski. Запрет SEM и фраз с брендом |
+| x-kom | да | Admitad (cookie 1 день) + собственная SalesMasters | XML в Admitad | Регистрация в Admitad или SalesMasters |
+| Morele | неясно | Affilitizer показывает одну активную сеть, Admitad закрыт | уточнить | Проверить в Convertiser и Admitad после регистрации |
+
+Поправки к `docs/affiliate-programs.md`:
+- у Media Expert сейчас **собственная** программа, а не Admitad или Convertiser;
+- у Morele сеть не подтверждена.
