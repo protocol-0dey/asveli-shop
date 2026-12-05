@@ -1,0 +1,33 @@
+# Запуск соцсетей ASVELI (2026-12-05)
+
+Запрос владельца: «заведёшь мне инсту, фейсбук, X, соц сети, маркетплейсы».
+
+Регистрировать аккаунты агенты не могут: нужны телефон/SMS, ваши данные и пароли, а правила проекта запрещают агентам вводить пароли. Регистрирует владелец, а всё остальное подготовлено здесь.
+
+| Файл | Что внутри |
+|---|---|
+| [01-checklist-akkaunty.md](01-checklist-akkaunty.md) | Пошагово: LinkedIn, Facebook + Business Suite, Instagram, Pinterest, X, TikTok, YouTube; почему не Google Business Profile; ники |
+| [02-teksty-profili.md](02-teksty-profili.md) | Готовые bio/описания (PL, частично EN), длины проверены по лимитам сетей |
+| [03-plan-postov.md](03-plan-postov.md) | 12 постов на 4 недели, расписание, правила UOKiK |
+| [04-marketplejsy-analiz.md](04-marketplejsy-analiz.md) | Какие маркетплейсы и товарные каналы подходят affiliate-каталогу, а какие нет |
+| [05-shopify-kanaly.md](05-shopify-kanaly.md) | Какие каналы продаж Shopify ставить и что кликнуть |
+| [grafika/](grafika/) | Аватары, обложки под размеры каждой сети, 6 карточек постов, скрипт рендера |
+
+## Порядок действий
+1. **Вы:** LinkedIn Company Page, затем Facebook Page + Business Suite, затем Instagram (привязать к FB). Потом Pinterest, X, TikTok по желанию.
+2. **Вы:** присылаете Claude публичные ссылки на профили (без паролей).
+3. **Claude:** ссылки на соцсети в футер сайта (после аудита темы, с вашего «да»).
+4. **Вы:** ставите в Shopify приложения Facebook & Instagram и Pinterest (без Shop/каталога), см. 05.
+5. **Вы или Claude по вашему тексту:** публикуете посты по плану 03 (FB+IG можно планировать в Business Suite).
+
+## Ники
+`@asveli` занят в X, TikTok, Pinterest, YouTube. Предложение: **`asvelipl`** (свободен в X, TikTok, Pinterest, YouTube, Threads на 2026-12-05). Instagram и Facebook проверяются при регистрации. LinkedIn: `linkedin.com/company/asveli`.
+
+## Брендинг
+- Цвета из темы Asveli (палитра cool):
+  - фон `#151a26` → `#262d3f`;
+  - синий `#2563eb`;
+  - циан `#22d3ee`;
+  - знак: градиент `#eefaff` → `#79c8f0`.
+- Шрифт: Manrope.
+- Знак «A» взят из `storefront/public/logo-stacked.svg`.
