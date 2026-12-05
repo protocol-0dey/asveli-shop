@@ -15,6 +15,8 @@
 
 Магазин на странице (FB/IG Shop) для affiliate, скорее всего, не одобрят (см. `04-marketplejsy-analiz.md`).
 
+**Предусловие (обязательно):** пиксель Meta не включаем, пока Claude не подтвердит на сайте рабочий баннер согласия на cookies (Shopify Customer Privacy API, GDPR). До этого приложение не ставим, или ставим без пикселя.
+
 Шаги владельца:
 1. Shopify Admin → **Settings → Apps and sales channels → Shopify App Store** → найти **Facebook & Instagram** (разработчик Meta) → **Add app / Install**.
 2. Откроется **Sales channels → Facebook & Instagram** → **Get started / Start setup** → **Connect account** → войти в Facebook (вы вводите пароль сами) → разрешить доступ.
@@ -24,7 +26,7 @@
    - **Instagram** = asvelipl;
    - **Ad account**: пропустить или создать без карты; карту добавлять только при решении запустить рекламу;
    - **Pixel**: создать новый (ASVELI Pixel);
-   - **Customer data sharing**: `Standard`. Для GDPR пиксель должен работать только после согласия на cookies. Перед включением Claude проверит баннер согласия (Shopify Customer Privacy) на сайте.
+   - **Customer data sharing**: `Standard`, только если предусловие выше выполнено (баннер cookies подтверждён).
 4. Принять **Terms** Meta (это ваше юридическое согласие).
 5. Если мастер предлагает **Facebook Shop / Instagram Shopping / Commerce**: пропустить или отключить. Отказ Commerce не мешает пикселю и каталогу.
 6. **Product sync:** выбрать «вручную/не все товары», если такая опция есть. Иначе сразу после установки написать Claude, я сниму лишнее из канала.
@@ -49,7 +51,9 @@ App Store → **TikTok** → **Install** → **Connect TikTok For Business** →
 ## 5. X (Twitter): ставить нечего
 Официального канала продаж X для Shopify сейчас нет (X Shopping свернут). Достаточно ссылки на профиль в футере сайта. Пиксель X нужен только при рекламе в X; это решение позже.
 
-## 6. Ссылки на соцсети в футере сайта (делает Claude)
+## 6. Ссылки на соцсети в футере сайта (делает Claude, эта сессия)
+Порядок: владелец даёт публичные ссылки → Claude делает `git pull`, правит тему и показывает изменение (скриншот/превью) → «да» владельца → публикация. Ссылки сохраняются в `docs/social-launch/profili.md`.
+
 После того как пришлёте публичные ссылки на профили, Claude добавит их в тему:
 - **Theme settings → Social media**, или блок футера;
 - проверит мобильный вид.
