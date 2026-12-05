@@ -33,6 +33,11 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-12-05 (2): аудит функций сайта
+- Таблица: `docs/site-audit-2026-12-05/README.md` (24 функции). Пункты 1–7 сделаны с «да» владельца, тема опубликована (theme commit bbce61ce).
+- Партнёрские товары больше не попадают в корзину: home-right/hot-deals mini-add, quick view, FBT проверяют `custom.buy_url`.
+- Поиск: фильтры и сортировка (`sections/main-search.liquid`), подсказки при вводе были и раньше. Contact: `templates/page.contact.json` + `sections/main-contact.liquid`.
+- Меню main-menu/catalog-menu: «More» с 5 пустыми коллекциями заменено на «All products». Фильтры каталога включает владелец (API нет).
 ### Claude — 2026-12-05: мобильная вёрстка темы Asveli
 - Проверено на 390px (theme_screenshot): главная, office, товар, поиск, корзина, contact. Viewport meta в порядке (зум разрешён). 375/412 не снимались: инструмент даёт только 390, Chrome-расширение не подключено.
 - Исправлено (assets/theme.css, блок `/* mobile fixes 2026-12-05 */`; snippets/product-card.liquid; sections/main-product.liquid): фото в мини-карточках главной налезали на названия (`.stage>.layer` grid-track); сетка «Popular supplies» на телефоне без широкой 5-й карточки; цена не переносит «zł», кнопка на всю ширину; ETA скрыт в карточках партнёрских товаров; поля ввода 16px на touch (iOS авто-зум); `html{overflow-x:clip}`; заголовок/крошки/галерея товара компактнее; `.fav`/`.mini-add` 36px.

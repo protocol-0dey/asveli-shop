@@ -21,6 +21,9 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.
 
 ## Claude (Shopify theme, collections, menus, platform code)
+- DONE 2026-12-05 [Claude] Site audit (docs/site-audit-2026-12-05/README.md), items 1–7 fixed with owner's yes: theme bbce61ce published, empty collections removed from main/catalog menu.
+- TODO [Owner] Search & Discovery → Filters: add Availability, Price, Vendor, Product type (no API).
+- TODO [Claude] Audit items 8–24 (texts of Delivery/Returns/About, policies, newsletter consent, store email, primary language) — need owner decisions.
 - DONE 2026-12-05 [Claude] Mobile layout fixes in theme Asveli (card images overlap, price wrap, iOS input zoom, product header, tap targets), published with owner's yes. Before/after: docs/mobile-fix-2026-12-05/.
 - TODO [Owner] Fill /pages/contact (empty page: only the heading).
 - DONE 2026-12-04 [Claude] Published tuszmarkt queue (docs/publish-queue/tuszmarkt-1.txt): 4495 products ACTIVE + Online Store (shop now 4557 active), owner's yes 2026-12-04. Tool: ops/publish-queue.js (bulk mutations are blocked in the Shopify MCP).
