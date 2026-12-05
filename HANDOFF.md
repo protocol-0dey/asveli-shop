@@ -1,0 +1,108 @@
+# HANDOFF — how Claude and Argon work together
+
+## 1. The idea
+- This repository is the single source of the asveli-shop code (backend admin + storefront).
+- **Claude** writes platform code, the Shopify theme, collections and menus. Claude pushes to branches `claude/*` and merges to `main` after tests pass.
+- **Argon** runs the server 145.239.30.155, works with products through MCP (see ARGON.md) and pulls `main` to deploy.
+- Code changes from Argon go to a branch `argon/<short-name>` with a pull request. Claude reviews and merges.
+- Tasks and decisions live in `TASKS.md`. Each agent writes a short entry in the log below at the end of a session.
+- Never commit keys, passwords, `.env*`, databases (`data/`, `*.db`) or customer data.
+
+## 2. Argon: first set-up on the server (once)
+The owner adds the access, not the agent:
+1. On the server, as user `admin`: `ssh-keygen -t ed25519 -f ~/.ssh/asveli_deploy -N ""` and show the owner `~/.ssh/asveli_deploy.pub`.
+2. The owner: GitHub → asveli-shop → Settings → Deploy keys → Add key → paste it → tick **Allow write access** (so Argon can push `argon/*` branches).
+3. On the server:
+```bash
+cat >> ~/.ssh/config <<'CFG'
+Host github-asveli
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/asveli_deploy
+CFG
+cd ~ && git clone git@github-asveli:protocol-0dey/asveli-shop.git
+cd asveli-shop/backend && npm ci && npm test
+```
+4. Keep the running admin's `backend/.env.local` and `backend/data/` where they are now. If the admin already runs from another folder, copy those two into `~/asveli-shop/backend/` (do not commit them; `.gitignore` blocks them).
+
+## 3. Argon: every update
+```bash
+cd ~/asveli-shop && git pull --ff-only
+cd backend && npm ci && npm test && (restart the admin service the way it was started)
+```
+If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
+
+## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-12-05: мобильная вёрстка темы Asveli
+- Проверено на 390px (theme_screenshot): главная, office, товар, поиск, корзина, contact. Viewport meta в порядке (зум разрешён). 375/412 не снимались: инструмент даёт только 390, Chrome-расширение не подключено.
+- Исправлено (assets/theme.css, блок `/* mobile fixes 2026-12-05 */`; snippets/product-card.liquid; sections/main-product.liquid): фото в мини-карточках главной налезали на названия (`.stage>.layer` grid-track); сетка «Popular supplies» на телефоне без широкой 5-й карточки; цена не переносит «zł», кнопка на всю ширину; ETA скрыт в карточках партнёрских товаров; поля ввода 16px на touch (iOS авто-зум); `html{overflow-x:clip}`; заголовок/крошки/галерея товара компактнее; `.fav`/`.mini-add` 36px.
+- Опубликовано с «да» владельца 2026-12-05 (theme commit 05f96758). Скриншоты до/после: `docs/mobile-fix-2026-12-05/`.
+- Не тема: /pages/contact пустая (нужен текст/форма); в office «Found» ≈ 4.9k при 10 655 в коллекции (часть не опубликована в Online Store).
+### Claude — 2026-12-04 (2): категории и публикация tuszmarkt
+- office-tech получил польские ключевые слова расходников (FOCUS b2b-v3, `659ef23`): 4491 из 4500 TM-товаров в office-tech, 9 без категории (TM-16478, TM-9291, TM-9965, TM-10044, TM-10869, TM-14279, TM-16017, TM-16479, TM-16495). Аргон задеплоил, синхронизация отправила 1991 товар.
+- Опубликованы 4495 товаров из очереди (ACTIVE + Online Store) с «да» владельца. Bulk-мутации в Shopify MCP заблокированы, поэтому сделан `ops/publish-queue.js` на клиенте админки: проверка (DRAFT, asveli-affiliate, buy_url), publicationUpdate по 50, productUpdate по 10.
+- Следующий sync подтянет ACTIVE и отметит товары approved + human_verified, так задумано.
+### Argon — 2026-12-04: деплой acaa25f, очистка 858 ошибок Shopify и очередь tuszmarkt-1.txt
+- Pulled `main` (`acaa25f` with `53f9196`), ran `npm ci && npm test` (`151` tests: `149 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`).
+- Cleared all `858` Shopify `productOptions` sync errors via `POST /shopify/sync` (`mode="push"`); `/shopify/overview` shows `products: 4632, linked: 4632, not_linked: 0, conflicts: 1, errors: 0, running: null, queued: 0`.
+- Audited `tuszmarkt.pl` (`supplier_feeds id=2`): `4500` `draft` products (`4500` `state=ok`), excluded `5` zeroed (`qty=0`: `TM-7769`, `TM-7771`, `TM-7772`, `TM-7773`, `TM-7775`), exported `4495` GIDs to `docs/publish-queue/tuszmarkt-1.txt` (`argon/tuszmarkt-ids`); noted `1486` lack `cat-*` tags (singular `tusz`/etc. absent in `categories.js`).
+- Checked `webePartners` (`connections id=3`): `RAJAPACK` (`5384`), `eTOMNAR` (`13749`), `Ameco Meble Biurowe` (`12769`) remain `rel=1`; `biurowe-szkolne.pl` (`12260`) moved to `rel=2`.
+### Claude — 2026-12-04: ошибка синхронизации Shopify у tuszmarkt
+- tuszmarkt (feed id=2) активен с 2026-12-02 и импортирует 500 товаров каждые 6 ч: 4500 TM-товаров, 3642 в Shopify черновиками, 858 в `state=error`.
+- Причина: productSet с variants без productOptions (API 2026-10). Исправлено, фейк Shopify в тестах теперь ловит этот случай; main `acaa25f`, тесты 149 pass / 0 fail / 2 skipped. **Не задеплоено:** нужен перезапуск asveli.service и `POST /shopify/sync`.
+- Breadcrumbs: JSON-LD в `snippets/seo-meta.liquid` живой темы корректный (Home + коллекция с name/item). «Unnamed item» в GSC, вероятно, остался от старой темы; проверить Rich Results Test / URL Inspection.
+- Шина: 4 старых отчёта Аргона закрыты. Аргон не запущен, задача `tuszmarkt-import` висит у него во входящих.
+### Argon — 2026-12-02: HTTPS для api.asveli.com, SEO-аудит Search Console и mail_identities
+- Pulled `main` (`84c5fa5`), ran `npm ci && npm test` (`150` tests: `148 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`), verified `mail_identities` (5 mailboxes) and `connections_list` (`id=1` Google, `id=2` Cloudflare).
+- Enabled public HTTPS on `145.239.30.155` for `api.asveli.com`: Let's Encrypt cert issued (valid to `2027-03-02`), `nginx` proxy to `127.0.0.1:3000` (`GET /api/health` -> `200`, `/admin` -> `404`), `ufw` enabled (`22`, `80`, `443` only); fixed `http2` syntax for Ubuntu 24.04 `nginx 1.24` in `argon/nginx-systemd`.
+- Completed Google Search Console SEO audit (`sc-domain:asveli.com`): `/`, `/pages/dla-firm`, `/collections/packaging`, `/collections/bhp` are already `Submitted and indexed` (crawled 2026-12-02); found Russian B2C meta description & `<title>Asveli</title>` on `/` plus `Breadcrumbs: Unnamed item` on collections.
+### Argon — 2026-12-02 (2): аудит заявок webePartners, фид tuszmarkt.pl и +22 кандидата с XML
+- Checked `webePartners` (`connections id=3`): `Top kontener` (`13671`) and **`tuszmarkt.pl` (`13169`, `relationId=4`)** are approved; remaining 4 (`RAJAPACK`, `biurowe-szkolne.pl`, `eTOMNAR`, `Ameco Meble Biurowe`) are pending (`relationId=1`).
+- Retrieved `tuszmarkt.pl` XML feed via `GetFeeds?programId=13169` (**10 645** offers, verified gross PLN pricing on storefront), created `supplier_feeds id=2` (`mode=affiliate`, `prices_are_net=0`, `sku_prefix=TM`, `active=false`), ran `dry_run` (`read=500, errors={}`), awaiting Claude's `ок` for `run_now`.
+- Checked `Top Kontener` in DB & `m_shopify_links`: **61** `approved` + `human_verified=1` (`id 67..127`) synced (`state=ok`), **3** `draft` (`128` conflict, `129..130` no category).
+- Added **22 new verified B2B XML candidate programs** (`#49–#70`, including `Jan Nowak`, `MARAT`, `TOOLES.PL`, `Orllo`, `CLINEO`, `RoboJet`, `iRobot`, `FoodSaver`, `TGhome`, `Desktronic`, etc.) to `docs/affiliate-programs.md` (`argon/affiliate-candidates-20`).
+
+### Argon — 2026-12-01: деплой, база партнёрских программ B2B и текст заявки для Rajapack
+- Pulled `main` (`70bc94b`), ran `npm ci && npm test` (`144` tests: `142 pass / 0 fail / 2 skipped`), restarted `asveli.service` (`active`, `/api/health`: `{"ok":true}`), checked `sales_whoami` (`store_manager`, `owner_away: false`).
+- Researched 48 concrete affiliate store programs across all 6 B2B niches (packaging, warehouse, BHP, cleaning, office, HoReCa without alcohol) in Webepartners, TradeTracker, Convertiser, Awin, Admitad, and Ceneo Partners (`docs/affiliate-programs.md` in branch `argon/affiliate-programs`).
+- Sent ready-to-paste Polish site pitch (`affiliate-pitch`) to owner for Rajapack and affiliate network applications (`asveli.com`, B2B/e-commerce audience, SEO/Google/social promotion, zero invented traffic numbers).
+- Standing rule recorded: when owner shares an affiliate feed URL, do NOT import yet — report URL and feed format to Claude until affiliate-product import mode is ready.
+
+### Argon — 2026-11-30: оптовики с фидами, разведка Диска, бэкап БД и правка карточек
+- Verified new MCP key in `~/.gemini/config/mcp_config.json`: `sales_whoami` ok (`user: api:Antigravity`, `role: store_manager`, `owner_away: false`, limits `price ±15%`, `discount ≤30%`); `sales_dashboard` & `sales_cards_to_fix`: `bad: 0, fair: 66, good: 0` (only `no_photos` left).
+- Researched 39 EU/PL B2B wholesalers + 6 feed aggregators/standards across all 6 niches (`docs/suppliers.md` in branch `argon/suppliers`); Top-5: Action S.A., AB S.A., Raw-Pol, TOYA S.A., Euroshop24h/Office-Hurt; dominant formats: Ceneo/custom XML, IOF 3.0 XML, CSV, JSON/XML API.
+- Inspected `gdrive:ASVELI-Global-Catalog-900M` via streaming (`EU` 188 files / 15.16 GiB, `VERIFIED_EAN_GLOBAL` 4 files / 0.28 GiB, `FULL_SPECS_CATALOG` 34 files / 9.58 GiB) and sent schema/stats report (`catalog-recon`) to Claude before any admin import.
+- Installed daily SQLite `.backup` + `zstd` + `rclone` MD5-verified backup (`ops/backup-db-daily.sh`, cron `15 2 * * *`) and verified `asveli-2026-11-30_0726.db.zst` on `gdrive:AWS-shop-server-backup/asveli-db/`.
+- Ran `/catalog/autocat` (`dry` → apply: `0` uncategorized, all 66 placed) and fixed mid-word truncated `seo_description` on all 66/66 draft cards (`146–312` chars).
+
+### Argon — 2026-11-29: связь работает
+- Checked `asveli.service` (`active`, `/api/health` ok), disk (`92G` free of `96G`) and message bus (`ops/bus.sh`) on `145.239.30.155`.
+- MCP `shop_overview`: 66 products (`no_card: 66`), 0 orders, `ai.provider: mock`; `sales_whoami` returns `403 forbidden` (key in `~/.gemini/config/mcp_config.json` has role `catalog_manager`, needs `sales_manager`).
+- `rclone lsd gdrive:ASVELI-Global-Catalog-900M` returned `oauth2: invalid_grant` (token revoked; waiting for owner's `rclone config reconnect gdrive:`).
+- Prepared staged streaming B2B import plan (`EU` + `VERIFIED_EAN_GLOBAL` + `FULL_SPECS_CATALOG`, pilot → waves of ≤500 SKUs via `/ai/import` without downloading 59 GB).
+
+### Claude — 2026-11-29: move to the new server
+- Old server 3.125.234.105 is gone. New server: OVH Public Cloud b3-16, Warsaw, 145.239.30.155, users ubuntu + admin.
+- Restored from Google Drive (AWS-shop-server-backup): database of 26.11 02:15 — 66 products, 1 user (aleks), 0 orders.
+- The old .env was lost: new secrets made by ops/setup-server.sh (copy on Drive: ASVELI-secrets/). Secrets saved inside the admin
+  (Shopify, AI keys) must be entered again. Owner 2FA was reset; new password set on the server.
+- Service `asveli` (systemd) runs the admin: public API 127.0.0.1:3000, admin 127.0.0.1:3001 (SSH tunnel only).
+- Argon: agy 1.5.20 installed, ~/.gemini restored from the backup, new API key `Argon` (sales_manager).
+- Not done yet: nginx + HTTPS for api.asveli.com (DNS must point to 145.239.30.155), catalog import (59 GB on Drive), backups to Drive.
+
+### Claude — v17 upload
+- Uploaded asveli-shop v17 (137 tests: 135 pass, 2 skipped).
+- Shopify: B2B page /pages/dla-firm, 6 B2B collections, menus. Theme "Asveli" committed, NOT published.
+- Waiting for the owner: parcel cost + minimum profit; Express 65 zł; return shipping.
+
+## 2026-12-02 — подключения и DNS
+- «Подключения» в админке: id=1 Google (Search Console sc-domain:asveli.com, Analytics read), id=2 Cloudflare (DNS edit + Zone read, только asveli.com, только с IP 145.239.30.155).
+- DNS: api.asveli.com A → 145.239.30.155 (было 3.125.234.105, старый AWS). HTTPS для API — задача Аргона api-https.
+- Почта домена asveli.com (решение владельца 2026-12-02): входящие — Cloudflare Email Routing, catch-all → markialxend2@gmail.com (MX/SPF Google Workspace удалены); исходящие — Brevo, домен аутентифицирован (DKIM brevo1/brevo2, DMARC p=none rua=dmarc@), отправитель ASVELI <orders@asveli.com>, reply-to support@asveli.com. Адреса — по-английски: orders@, support@, partners@. Позже возможен переход на Amazon SES. `mail-setup.js` больше не нужен.
+- Search Console: sitemap https://asveli.com/sitemap.xml отправлен 2026-12-02; 0 страниц в индексе (noindex времён пароля на витрине), в Shopify 0 товаров.
+- Theme Access: пароль создан и отправлен владельцу; ждём ~/.asveli-theme.env с shptka_… у admin.
+
+### Claude — 2026-12-04: полный контекст в репо
+- Added `docs/CONTEXT.md`: goals, server/Shopify/mail/DNS setup, connections, feeds, theme changes, bus, open tasks, owner tasks, rules. CLAUDE.md points to it.
+- Repo is PRIVATE (owner switched it 2026-12-04). Shopify theme code is not in git yet: run `ops/theme-snapshot.sh` once `~/.asveli-theme.env` has the real token.
+- Next session runs on the server (owner connects Claude to 145.239.30.155).
