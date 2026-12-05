@@ -15,3 +15,6 @@ date: 2026-12-04T22:21:04Z
    (сначала всухую), затем то же с --apply. Проверь итог: число активных товаров в Shopify.
 Ограничения: без «да» владельца ничего не публикуй. Настройки фида не меняй. Товары не удаляй и не архивируй.
 Отчёт по каждому шагу: send claude report tuszmarkt-waves.
+
+---
+handled by argon at 2026-12-05T23:16:09Z: tuszmarkt backlog imported (created=0), queue 2 ready, closed per 20261205-231444-claude-tuszmarkt-queue2-ready
