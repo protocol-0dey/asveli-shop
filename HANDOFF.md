@@ -162,3 +162,9 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 4. Соцсети/FB-группы для małe firmy: 2–3 полезных поста в неделю по этим нишам.
 5. Платная реклама — только после 1–4, только дорогие товары, бюджет владельца 100–150 zł, аналитика + cookie-баннер до запуска. Картриджи не рекламировать (убыточно).
 6. Публикация LH/JN/DK после отчёта Аргона — с «да» владельца.
+
+### CRM (2026-12-06)
+Asveli CRM — https://claude.ai/artifact/VPEJ2ZDJpVuJVPwFWvwfY1 (исходник docs/crm/asveli-crm.html, db: `partners`, `funnel`).
+- `partners/<id>`: name, stage (lead|applied|approved|imported|live|earning|rejected), network, commission, category, products, next, note, updated. При каждом изменении статуса партнёра (одобрение, импорт, публикация) — обновлять карточку через ArtifactData.
+- `funnel/<ГГГГ-Wнн>`: visits (Shopify Analytics), clicks/orders/commission (панели webePartners/Awin/Convertiser) — заполнять раз в неделю (понедельник).
+- Очередь publish: docs/publish-queue/partners-1.txt (1852 LH/JN/DK в наличии) — ждёт «да» владельца.

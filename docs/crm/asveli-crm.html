@@ -1,0 +1,256 @@
+<title>Asveli CRM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one working column — funnel summary up top, partner pipeline board below, edit drawer on demand */
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --ink:#151a24; --muted:#5d6577; --line:#dde1ea;
+  --accent:#2b5bd7; --accent-soft:#e3eafc; --good:#1f8a52; --good-soft:#dff3e7; --warn:#b26b00; --warn-soft:#fbefd9; --bad:#b3362b; --bad-soft:#f8e1de;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10131a; --panel:#181c25; --ink:#e8ebf2; --muted:#98a0b3; --line:#2a3040;
+  --accent:#7aa0ff; --accent-soft:#1f2a46; --good:#5cc98a; --good-soft:#163323; --warn:#e3a54a; --warn-soft:#3a2c14; --bad:#ef7b70; --bad-soft:#3d1c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10131a; --panel:#181c25; --ink:#e8ebf2; --muted:#98a0b3; --line:#2a3040;
+  --accent:#7aa0ff; --accent-soft:#1f2a46; --good:#5cc98a; --good-soft:#163323; --warn:#e3a54a; --warn-soft:#3a2c14; --bad:#ef7b70; --bad-soft:#3d1c19; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:28px;font-weight:800;margin:0;letter-spacing:-.02em}
+h2{font-size:19px;font-weight:700;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;max-width:62ch}
+.status{font-size:13px;color:var(--muted)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:16px;min-width:0}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0b1020}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0b1020}}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* funnel */
+.funnel{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:12px;align-items:center}
+.step .lbl{font-weight:600;font-size:14px}
+.step .lbl small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.bar{height:26px;background:var(--accent-soft);border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:7px;min-width:3px}
+.step .val{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:14px;text-align:right;min-width:88px}
+.conv{color:var(--muted);font-size:12px;font-family:var(--f-mono)}
+.hint{background:var(--warn-soft);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+th.n{text-align:right}
+
+/* pipeline */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--bg);border-radius:12px;padding:10px;display:grid;align-content:start;gap:8px;min-width:0}
+.col h3{margin:0;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.col h3 span{font-family:var(--f-mono)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;display:grid;gap:3px;text-align:left}
+.card b{font-size:14px}
+.card .meta{font-size:12px;color:var(--muted)}
+.card .next{font-size:12px}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--accent-soft);color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters select,.filters input{border:1px solid var(--line);background:var(--panel);border-radius:9px;padding:6px 10px;font-size:14px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,14,24,.45);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--panel);z-index:21;padding:20px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) 20px;padding-top:calc(20px + env(safe-area-inset-top,0px));overflow-y:auto;display:grid;align-content:start;gap:12px;border-left:1px solid var(--line)}
+.field{display:grid;gap:4px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:8px 10px;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.err{color:var(--bad);font-size:13px}
+@media (max-width:640px){.step{grid-template-columns:1fr auto}.step .bar{grid-column:1/-1;grid-row:2}.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Asveli CRM</h1>
+      <p class="sub">Воронка продаж по неделям и партнёры от первой заявки до первых денег. Данные общие: что меняешь ты, видит Claude, и наоборот.</p>
+    </div>
+    <div class="status" id="status">Загрузка…</div>
+  </header>
+
+  <section aria-labelledby="h-funnel">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-funnel">Воронка продаж</h2>
+        <p class="sub" id="funnel-week">Последняя неделя</p>
+      </div>
+      <button class="btn primary" id="add-week" type="button">Добавить неделю</button>
+    </div>
+    <div class="funnel" id="funnel"></div>
+    <div class="hint" id="funnel-hint" hidden></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Неделя</th><th class="n">Посетители</th><th class="n">Клики «Kup u dostawcy»</th><th class="n">Заказы</th><th class="n">Комиссия, zł</th><th>Заметка</th></tr></thead>
+      <tbody id="weeks"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-partners">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-partners">Партнёры</h2>
+        <p class="sub">Карточку двигай по этапам: нажми на неё и поменяй этап. Цель — довести каждого до «Приносит деньги».</p>
+      </div>
+      <div class="filters">
+        <select id="f-net" aria-label="Сеть"><option value="">Все сети</option></select>
+        <input id="f-q" type="search" placeholder="Поиск" aria-label="Поиск партнёра">
+        <button class="btn primary" id="add-partner" type="button">Новый партнёр</button>
+      </div>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-labelledby="d-title">
+  <h2 id="d-title">Партнёр</h2>
+  <form id="form" class="field" style="gap:12px"></form>
+</aside>
+
+<script>
+const STAGES=[
+  ["lead","Кандидат","нашли, ещё не писали"],
+  ["applied","Заявка / письмо","ждём ответа"],
+  ["approved","Одобрен","можно брать ссылки и фид"],
+  ["imported","Товары загружены","черновики в Shopify"],
+  ["live","Опубликованы","товары на сайте"],
+  ["earning","Приносит деньги","есть комиссия"],
+  ["rejected","Отказ / не подходит",""]
+];
+const STAGE=Object.fromEntries(STAGES.map(s=>[s[0],s]));
+const FUNNEL=[["visits","Посетители сайта","Shopify Analytics"],["clicks","Клики «Kup u dostawcy»","панели сетей"],["orders","Заказы","панели сетей"],["commission","Комиссия, zł","панели сетей"]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
+let db=null, partners=[], weeks=[], canWrite=true, loaded={p:false,w:false};
+
+function setStatus(t){$("#status").textContent=t}
+
+function renderFunnel(){
+  const box=$("#funnel"); box.textContent="";
+  const last=weeks[0];
+  $("#funnel-week").textContent=last?("Неделя "+last.week):"Пока нет данных";
+  const hint=$("#funnel-hint");
+  if(!last){hint.hidden=false;hint.textContent="Сюда раз в неделю записываются 4 цифры: посетители (Shopify → Аналитика), клики, заказы и комиссия (панели webePartners, Awin, Convertiser). Нажми «Добавить неделю» или попроси Claude заполнить.";}
+  else hint.hidden=true;
+  const top=last?Math.max(1,num(last.visits),num(last.clicks)):1;
+  FUNNEL.forEach(([k,label,src],i)=>{
+    const v=last?num(last[k]):0;
+    const prevK=i>0&&i<3?FUNNEL[i-1][0]:null;
+    const conv=last&&prevK&&num(last[prevK])>0?((v/num(last[prevK]))*100).toFixed(1)+"% от пред.":"";
+    const w=k==="commission"?(v>0?100:0):Math.round(v/top*100);
+    const el=document.createElement("div"); el.className="step";
+    el.innerHTML=`<div class="lbl">${esc(label)}<small>${esc(src)}</small></div><div class="bar"><i style="width:${w}%"></i></div><div class="val">${k==="commission"?v.toFixed(2):v}<div class="conv">${esc(conv)}</div></div>`;
+    box.appendChild(el);
+  });
+  const tb=$("#weeks"); tb.textContent="";
+  if(!weeks.length){const tr=document.createElement("tr");tr.innerHTML='<td colspan="6" style="color:var(--muted)">Недель пока нет.</td>';tb.appendChild(tr);}
+  for(const w of weeks){
+    const tr=document.createElement("tr"); tr.style.cursor="pointer"; tr.tabIndex=0;
+    tr.innerHTML=`<td>${esc(w.week)}</td><td class="n">${num(w.visits)}</td><td class="n">${num(w.clicks)}</td><td class="n">${num(w.orders)}</td><td class="n">${num(w.commission).toFixed(2)}</td><td>${esc(w.note)}</td>`;
+    tr.onclick=()=>openWeek(w); tr.onkeydown=e=>{if(e.key==="Enter")openWeek(w)};
+    tb.appendChild(tr);
+  }
+}
+
+function renderBoard(){
+  const net=$("#f-net").value, q=$("#f-q").value.trim().toLowerCase();
+  const nets=[...new Set(partners.map(p=>p.network).filter(Boolean))].sort();
+  const sel=$("#f-net"); const cur=sel.value;
+  sel.innerHTML='<option value="">Все сети</option>'+nets.map(n=>`<option${n===cur?" selected":""}>${esc(n)}</option>`).join("");
+  const list=partners.filter(p=>(!net||p.network===net)&&(!q||(p.name+" "+(p.category||"")+" "+(p.note||"")).toLowerCase().includes(q)));
+  const board=$("#board"); board.textContent="";
+  for(const [id,label] of STAGES){
+    const items=list.filter(p=>(p.stage||"lead")===id);
+    const col=document.createElement("div"); col.className="col";
+    col.innerHTML=`<h3>${esc(label)}<span>${items.length}</span></h3>`;
+    for(const p of items){
+      const c=document.createElement("button"); c.type="button"; c.className="card";
+      c.innerHTML=`<b>${esc(p.name)}</b><span class="meta">${esc([p.network,p.commission,p.category].filter(Boolean).join(" · "))}</span>${p.products?`<span><span class="pill">${esc(p.products)} товаров</span></span>`:""}${p.next?`<span class="next">→ ${esc(p.next)}</span>`:""}`;
+      c.onclick=()=>openPartner(p);
+      col.appendChild(c);
+    }
+    board.appendChild(col);
+  }
+}
+
+function openDrawer(title,html,onSubmit,onDelete){
+  $("#d-title").textContent=title;
+  const f=$("#form"); f.innerHTML=html+`<div class="err" id="ferr"></div><div class="actions"><div style="display:flex;gap:8px"><button class="btn primary" type="submit"${canWrite?"":" disabled"}>Сохранить</button><button class="btn" type="button" id="fcancel">Закрыть</button></div>${onDelete?'<button class="btn" type="button" id="fdel" style="color:var(--bad)"'+(canWrite?"":" disabled")+'>Удалить</button>':""}</div>`;
+  f.onsubmit=async e=>{e.preventDefault(); const b=f.querySelector('[type=submit]'); b.disabled=true; try{await onSubmit(new FormData(f)); closeDrawer();}catch(err){$("#ferr").textContent=err&&err.code==="invalid_argument"?"Нет прав на изменение.":"Не сохранилось, попробуй ещё раз."; if(err&&err.code==="invalid_argument"){canWrite=false} b.disabled=!canWrite;}};
+  $("#fcancel").onclick=closeDrawer;
+  if(onDelete){let armed=false; $("#fdel").onclick=async e=>{ if(!armed){armed=true;e.target.textContent="Точно удалить?";return;} try{await onDelete();closeDrawer();}catch{$("#ferr").textContent="Не удалилось."} };}
+  $("#scrim").hidden=false; $("#drawer").hidden=false; setTimeout(()=>f.querySelector("input,select")?.focus(),0);
+}
+function closeDrawer(){$("#scrim").hidden=true;$("#drawer").hidden=true}
+$("#scrim").onclick=closeDrawer; document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+
+const fld=(id,label,val,type="text")=>`<div class="field"><label for="${id}">${esc(label)}</label><input id="${id}" name="${id}" type="${type}" value="${esc(val)}"${type==="number"?' step="any" min="0"':""}></div>`;
+
+function openPartner(p){
+  const isNew=!p; p=p||{stage:"lead"};
+  const opts=STAGES.map(([id,l])=>`<option value="${id}"${(p.stage||"lead")===id?" selected":""}>${esc(l)}</option>`).join("");
+  openDrawer(isNew?"Новый партнёр":p.name,
+    fld("p-name","Название",p.name)+
+    `<div class="field"><label for="p-stage">Этап</label><select id="p-stage" name="p-stage">${opts}</select></div>`+
+    `<div class="row">${fld("p-network","Сеть / канал",p.network)}${fld("p-commission","Комиссия",p.commission)}</div>`+
+    `<div class="row">${fld("p-category","Категория",p.category)}${fld("p-products","Товаров на сайте",p.products)}</div>`+
+    fld("p-next","Следующий шаг",p.next)+
+    `<div class="field"><label for="p-note">Заметка</label><textarea id="p-note" name="p-note" rows="3">${esc(p.note)}</textarea></div>`,
+    async fd=>{
+      const name=String(fd.get("p-name")||"").trim(); if(!name) throw {code:"x"};
+      const body={name,stage:fd.get("p-stage"),network:String(fd.get("p-network")||"").trim(),commission:String(fd.get("p-commission")||"").trim(),category:String(fd.get("p-category")||"").trim(),products:String(fd.get("p-products")||"").trim(),next:String(fd.get("p-next")||"").trim(),note:String(fd.get("p-note")||"").trim(),updated:new Date().toISOString().slice(0,10)};
+      const ref=isNew?db.collection("partners").doc():db.collection("partners").doc(p._id);
+      await ref.set(body);
+    },
+    isNew?null:()=>db.collection("partners").doc(p._id).delete());
+}
+
+function isoWeek(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+"-W"+String(Math.ceil(((t-y)/864e5+1)/7)).padStart(2,"0")}
+function openWeek(w){
+  const isNew=!w; w=w||{week:isoWeek()};
+  openDrawer(isNew?"Новая неделя":"Неделя "+w.week,
+    fld("w-week","Неделя (ГГГГ-Wнн)",w.week)+
+    `<div class="row">${fld("w-visits","Посетители",w.visits,"number")}${fld("w-clicks","Клики «Kup u dostawcy»",w.clicks,"number")}</div>`+
+    `<div class="row">${fld("w-orders","Заказы",w.orders,"number")}${fld("w-commission","Комиссия, zł",w.commission,"number")}</div>`+
+    `<div class="field"><label for="w-note">Заметка</label><textarea id="w-note" name="w-note" rows="2">${esc(w.note)}</textarea></div>`,
+    async fd=>{
+      const week=String(fd.get("w-week")||"").trim(); if(!/^\d{4}-W\d{2}$/.test(week)) throw {code:"x"};
+      await db.collection("funnel").doc(week).set({week,visits:num(fd.get("w-visits")),clicks:num(fd.get("w-clicks")),orders:num(fd.get("w-orders")),commission:num(fd.get("w-commission")),note:String(fd.get("w-note")||"").trim()});
+    },
+    isNew?null:()=>db.collection("funnel").doc(w.week).delete());
+}
+
+$("#add-partner").onclick=()=>openPartner(null);
+$("#add-week").onclick=()=>openWeek(null);
+$("#f-net").onchange=renderBoard; $("#f-q").oninput=renderBoard;
+
+renderFunnel(); renderBoard();
+
+(async()=>{
+  db=await (window.claude?.use?.("db")??null);
+  if(!db){setStatus("Данные недоступны в этом просмотре");$("#add-partner").disabled=true;$("#add-week").disabled=true;return;}
+  try{const u=await window.claude.use("user"); const w=u&&await u.can("data.write"); if(w===false){canWrite=false;$("#add-partner").disabled=true;$("#add-week").disabled=true;}}catch{}
+  const timer=setTimeout(()=>{if(!loaded.p||!loaded.w)setStatus("Данные пока не загрузились, проверь связь")},10000);
+  const done=()=>{if(loaded.p&&loaded.w){clearTimeout(timer);setStatus("Обновлено "+new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}))}};
+  db.collection("partners").onSnapshot(s=>{partners=s.docs.map(d=>({_id:d.id,...d.data()})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));if(!s.metadata.fromCache)loaded.p=true;renderBoard();done();},e=>{clearTimeout(timer);setStatus("Ошибка загрузки партнёров")});
+  db.collection("funnel").orderBy("week","desc").limit(104).onSnapshot(s=>{weeks=s.docs.map(d=>d.data());if(!s.metadata.fromCache)loaded.w=true;renderFunnel();done();},e=>{clearTimeout(timer);setStatus("Ошибка загрузки воронки")});
+})();
+</script>
