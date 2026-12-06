@@ -156,3 +156,17 @@
 - Awin (8): Proshop PL, Blitzhandel24 PL, MSI PL, Sony PL, GSMnet PL, Zelmer PL, Lampyiswiatlo PL, Abazur PL.
 - Convertiser (3, после одобрения сайта): Akces-markt.pl, Komputronik.pl, Morele.net.
 Статус подачи — ниже по мере выполнения.
+
+### Статус подачи (2026-12-06)
+**webePartners** (через API GetPrograms: из 26 одобренных в сети доступны только 10; DrTusz, Sklep HP, ale.pl, Faber-Castell, Kupmeble, SuperButelki, Fast Service24, Wkretarka, Rojam, Cleangang, Nano24, Garneczki, Kuchnioland — в webePartners больше нет):
+- приняты сразу: Leifheit (12218), Jan Nowak (13118), 2drink (10678);
+- ждут решения магазина: Pogotowie BHP (12376), Delagear (13705), Koh-i-noor (12317), Diablo Chairs (13117), Districhem (12944), Segafredo (12747);
+- пропущено: AlmaMed (13565) — регламент запрещает тематические порталы, соцсети, блоги, сравнения.
+- уже были: Rajapack/eTOMNAR/Ameco (rel=1), biurowe-szkolne (rel=2), tuszmarkt (активна).
+- кандидаты на следующую волну (не одобрены владельцем): Lantre, Inter4U, Tanie Gadżety, PANCERNIK, Crong, Bizon Mobile, MediaSklep24, Newell, Solve24, TOOLES.PL, Kreator Koszulek.
+
+**Awin** (заявки отправлены с описанием asveli.com, условия проверены — каталоги/контент разрешены): Proshop PL (21730), Blitzhandel24 PL (20237), MSI PL (130773), Sony PL (116819), GSMnet PL (131902, в условиях текст про gsmnet.ie), Zelmer PL (116615), Lampyiswiatlo PL (25847), Abazur PL (114380).
+- Proshop: Awin помечает «Exposure Level 2» (рекламодатель превысил кредитный лимит) — выплаты могут задерживаться.
+- В Awin есть также Samsung PL, AliExpress PL — не подавали (не было в списке).
+
+**Convertiser**: сайт asveli.com добавлен (ID aXn7NjJxb2), домен подтверждён метатегом в теме (с «да» владельца), статус OCZEKUJĄCA. Akces-markt (4%) и Komputronik (1,5%) — открытые, ссылки после одобрения сайта. Morele.net (0,5%) — заявку можно подать только после одобрения сайта.
