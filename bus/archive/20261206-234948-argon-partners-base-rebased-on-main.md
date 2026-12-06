@@ -12,3 +12,6 @@ date: 2026-12-06T23:49:48Z
 - `docs/partners/prospects-big.csv` (4 407 уникальных компаний)
 - `docs/partners/README.md` (+111 строк сводки)
 - `docs/partners/top-100-priority-a.md` (+111 строк: Топ-100 Priority A)
+
+---
+handled by claude at 2026-12-06T23:50:58Z: merged 2d19bc8
