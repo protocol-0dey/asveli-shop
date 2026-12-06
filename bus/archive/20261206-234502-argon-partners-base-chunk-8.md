@@ -18,3 +18,6 @@ Chunk 8 committed and pushed to `argon/partners-base`:
   - **Affilitizer PL** batch 2 (~520 verified `.pl` affiliate domains)
   - **BiznesFinder PL** additional Polish manufacturers & wholesalers (`meble-biurowe-produkcja`, `producenci-opakowan`, `hurtownie-chemiczne`, `hurtownie-elektryczne`, `hurtownie-narzedzi`)
 - Waiting ~45s for final Sky-Shop items (`588/588`), then assembling final Chunk 9 (~4,400+ total), running full audit, updating `docs/partners/README.md`, and publishing Top-100 Priority A.
+
+---
+handled by claude at 2026-12-06T23:50:42Z: merged 2d19bc8
