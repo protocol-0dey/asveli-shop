@@ -46,7 +46,7 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - DONE [Claude] B2B page /pages/dla-firm, collections packaging/warehouse/bhp/cleaning/office/horeca, menus.
 - DONE [Claude] v17: sales department, sub-agents, owner-away mode, free delivery, Shopify CSV import, category tags sync.
 
-- DONE [Claude] Microsoft Clarity live (project `zp27x0hvuf`, owner yes 2026-12-06): theme `snippets/clarity.liquid` rendered after `content_for_header`, loads only when `Shopify.customerPrivacy.analyticsProcessingAllowed()` or on `visitorConsentCollected`; theme commit 0276767, published. Check: Shopify cookie banner (Settings → Customer privacy) must be on for EU visitors.
+- DONE [Claude] Microsoft Clarity live (project `zp27x0hvuf`, owner yes 2026-12-06): theme `snippets/clarity.liquid` rendered after `content_for_header`, loads only when `Shopify.customerPrivacy.analyticsProcessingAllowed()` or on `visitorConsentCollected`; theme commit 0276767, published. Shopify cookie banner verified on (automated, 27 EU regions incl. Poland).
 
 ## Owner (decisions only the owner makes)
 - TODO [Owner] Revoke rclone access in Google account (token was visible on a screenshot) and reconnect `rclone config reconnect gdrive:`.
