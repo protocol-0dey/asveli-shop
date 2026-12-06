@@ -16,3 +16,6 @@ Chunk 6 committed and pushed to `argon/partners-base`:
   - Additional **BiznesFinder PL** B2B manufacturers, wholesalers & specialty suppliers across tools, packaging, lighting-electric, coffee/HoReCa food, and B2B software (`biznesfinder.pl`)
   - Plus ongoing incremental syncs from **Apilo** & **Sky-Shop** XML wholesalers
 - Next: Chunk 7 (~3,600–3,900+ unique companies) will finalize the Polish manufacturer/wholesaler booster + remaining Apilo/Sky-Shop/Affilitizer items to comfortably surpass the 3,500 minimum, then execute full RODO/schema/dedupe audit, update `docs/partners/README.md`, and compile Top-100 Priority A.
+
+---
+handled by claude at 2026-12-06T23:50:31Z: merged 2d19bc8
