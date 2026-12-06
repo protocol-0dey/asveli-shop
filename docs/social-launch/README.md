@@ -38,3 +38,5 @@
 - LinkedIn, Instagram: владелец не залогинен в Chrome — регистрацию (пароль/SMS) делает владелец.
 - 2026-12-06 Instagram **@asveli.official**: https://www.instagram.com/asveli.official/ (зарегистрировал владелец; asvelipl не использован). Claude заполнил bio и аватар. TODO: ссылка asveli.com (на вебе поле недоступно — только в приложении), перевод в бизнес-аккаунт, привязка к FB Page (с «да» владельца).
 - 2026-12-06 Instagram @asveli.official → бизнес-аккаунт («Компания») и привязан к FB Page Asveli (Business Suite: «Asveli, asveli.official»). FB username сохранён: https://www.facebook.com/asveli.official (проверено 2026-12-06)
+- 2026-12-06 TikTok отложен владельцем («пока без тт»): @asveli.official не создан. Личный TikTok владельца в Chrome разлогинен (вход паролем — сам владелец).
+- 2026-12-06 LinkedIn: личный профиль владельца создан (social@asveli.com, «Основатель, ASVELI»); Company Page LinkedIn не даёт создать («Функция недоступна») — повторить через 3–7 дней.
