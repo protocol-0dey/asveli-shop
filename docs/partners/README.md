@@ -196,3 +196,114 @@
 | 3209 | Tanie Gadżety | 5 | рекламные гаджеты для фирм |
 | 13751 | Newell | 5 | батареи, зарядки, кабели |
 | 12119 | Stadler Form | 4 | очистители воздуха в офис |
+---
+
+## Большая база партнёров (`prospects-big.csv`)
+
+Дата сборки: **2026-12-06** (ветка `argon/partners-base`). Всего в [`prospects-big.csv`](./prospects-big.csv): **4407 уникальных компаний** (уникальность строго по нормализованному домену `domain`).
+
+### Правила и соблюдение ограничений
+- Сбор выполнен **только из открытых источников**, без обхода капчи/логинов/WAF, с соблюдением `robots.txt` (~1 запрос/сек на домен). Сайты с PoW/защитой (`panoramafirm.pl`) и запретом каталогов в `robots.txt` (`trustedshops.pl/shoplist/`) пропущены.
+- **Никаких контактов, писем и заявок не отправлялось.**
+- **RODO**: 0 личных имён и личных e-mail в контактах (только корпоративные формы / `info@` / `b2b@` / панели сетей).
+- Существующие записи из `prospects.csv` и партнёры из CRM / активные и ожидающие программы `webePartners` (`relationId != 0`) сохранены без дублей с отметкой `status=existing` (**142** строк); секретные URL XML-фидов (`xml.weben1.com/xml/...`) в git не сохранялись.
+
+### Сводка по приоритетам, верификации и фидам
+
+| Метрика | Значение | Кол-во | Доля |
+|---|---|---:|---:|
+| Приоритет A (высший — начать заявки первыми) | — | 652 | 14.8% |
+| Приоритет B (средний — профильные B2B-магазины/производители) | — | 2888 | 65.5% |
+| Приоритет C (низкий — непрофильный ритейл / длинный хвост) | — | 867 | 19.7% |
+| Статус `existing` (`prospects.csv` + CRM / `webePartners` rel!=0) | — | 142 | 3.2% |
+| Статус `new` (новые кандидаты) | — | 4265 | 96.8% |
+| Верификация `yes` (программа/XML-интеграция подтверждена) | — | 1569 | 35.6% |
+| Верификация `partly` (открытый каталог/домен проверен) | — | 2784 | 63.2% |
+| Верификация `no` (непроверенная заметка) | — | 54 | 1.2% |
+| Товарный фид `has_feed=yes` | — | 1170 | 26.5% |
+| Товарный фид `has_feed=unknown` | — | 3234 | 73.4% |
+| Товарный фид `has_feed=no` | — | 3 | 0.1% |
+
+### Сводка по партнёрским сетям и прямым каналам
+
+| Сеть / канал | Компаний | Источник |
+|---|---:|---|
+| none | 3303 | Прямые B2B-магазины, производители и XML-оптовики (Shoper, Apilo, Sky-Shop, BiznesFinder, Opineo, Okazje, suppliers.md) |
+| webePartners | 360 | Авторизованный API `GetPrograms` (`webepartners.pl`) + `docs/affiliate-programs.md` |
+| TradeTracker | 333 | `tradetracker.com/pl/campaigns/` + `campaign-sitemap.xml` |
+| Tradedoubler | 200 | `directory.tradedoubler.com/pl/programs?ps[countryCodes][]=PL` |
+| n/d | 159 | `affilitizer.com/programs/*.pl` (сеть требует логина в Affilitizer или уточнения) |
+| Admitad | 53 | `admitad.com/store/` (`-pl/` офферы) |
+| Awin | 32 | `prospects.csv`, `docs/affiliate-programs.md`, `affilitizer.com` |
+| INIS | 25 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| CityAds | 18 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Convertiser | 12 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Adtraction | 10 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| direct | 8 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Ceneo | 7 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| FlexOffers | 6 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| CJ | 5 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Daisycon | 3 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Webgains | 3 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Amazon | 2 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Sale Gains | 2 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| MyLead | 2 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Partnerize | 2 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| LeadAlliance | 2 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| PartnerStack | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Allegro | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| eBay | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| NetSalesMedia | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| Belboon | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| dgmaxinteractive | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+| WeDare | 1 | Открытые каталоги сетей (`affilitizer.com`, `docs/affiliate-programs.md`, `prospects.csv`) |
+
+### Сводка по категориям ASVELI (`our_category`)
+
+| Категория ASVELI | Компаний |
+|---|---:|
+| `home` | 578 |
+| `lighting-electric` | 294 |
+| `electronics` | 280 |
+| `furniture` | 275 |
+| `packaging` | 257 |
+| `tools` | 238 |
+| `cleaning` | 214 |
+| `office-supplies` | 196 |
+| `fashion` | 164 |
+| `horeca-equipment` | 143 |
+| `beauty` | 142 |
+| `office-b2b` | 140 |
+| `warehouse` | 140 |
+| `bhp-workwear` | 129 |
+| `horeca-food` | 122 |
+| `new:software-b2b` | 105 |
+| `new:finance-b2b` | 100 |
+| `bhp` | 90 |
+| `sport` | 90 |
+| `computers` | 80 |
+| `building-materials` | 74 |
+| `baby-kids` | 60 |
+| `new:travel` | 53 |
+| `new:marketplace` | 50 |
+| `office-tech` | 50 |
+| `packaging-boxes` | 50 |
+| `food` | 46 |
+| `auto` | 35 |
+| `gifts-jewelry` | 32 |
+| `services` | 32 |
+| `horeca` | 23 |
+| `new:education-b2b` | 22 |
+| `pets` | 22 |
+| `new:books-media` | 19 |
+| `garden` | 17 |
+| `new:health-supplements` | 13 |
+| `new:affiliate-network` | 11 |
+| `new:erotica-adult` | 11 |
+| `building` | 8 |
+| `logistics-services` | 1 |
+| `bhp-gloves` | 1 |
+
+### Топ-100 Priority A
+
+Отдельный рабочий список для старта заявок владельцем после одобрения: **[`top-100-priority-a.md`](./top-100-priority-a.md)** (69 проверенных программ партнёрских сетей + 31 ведущий польский B2B-оптовик с XML/CSV-фидом).
