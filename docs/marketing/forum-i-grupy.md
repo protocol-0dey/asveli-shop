@@ -5,6 +5,30 @@
 - Всегда раскрывай связь: «(to mój katalog)» / «(prowadzę ten katalog)». Это требование UOKiK и правил форумов.
 - Ссылку бери с asveli.com: найди товар через поиск на сайте и скопируй адрес страницы товара или коллекции.
 - Не копируй один и тот же текст в разные темы — меняй под вопрос.
+- **Никогда не давай ссылку на главную.** Только на подборку или конкретный товар (см. таблицу ниже).
+- **К каждой ссылке добавляй метку**, чтобы видеть, откуда пришли люди:
+  `?utm_source=ГДЕ&utm_medium=forum&utm_campaign=ПОДБОРКА`
+  ГДЕ: `elektroda`, `pclab`, `reddit`, `wykop`, `fb-grupa`, `facebook`, `instagram`, `pinterest`.
+  Для группы в FB вместо `forum` пиши `group`, для своих постов — `social`.
+  Пример: `https://asveli.com/collections/sejfy?utm_source=elektroda&utm_medium=forum&utm_campaign=sejfy`
+  Если ссылка на товар, в `utm_campaign` пиши подборку, к которой он относится.
+
+## Готовые подборки (куда вести людей)
+
+| Шаблон | Подборка | Ссылка (добавь метку) |
+|---|---|---|
+| 4, пост 2 | Fotele biurowe ergonomiczne (22) | asveli.com/collections/fotele-biurowe-ergonomiczne |
+| 5, пост 3 | Szafy biurowe na dokumenty (140) | asveli.com/collections/szafy-biurowe-na-dokumenty |
+| 8 (BHP) | Szafy socjalne i ubraniowe (43) | asveli.com/collections/szafy-socjalne-ubraniowe |
+| 5 | Szafy kartotekowe (28) | asveli.com/collections/szafy-kartotekowe |
+| 5 (warsztat) | Szafy warsztatowe (13) | asveli.com/collections/szafy-warsztatowe |
+| — | Sejfy (20) | asveli.com/collections/sejfy |
+| — | Biurka (36) | asveli.com/collections/biurka |
+| — | Suszarki Leifheit (44) | asveli.com/collections/suszarki-leifheit |
+| 7, пост 4 | Zestawy barmańskie (17) | asveli.com/collections/zestawy-barmanskie |
+| 9 | Regały metalowe (32) | asveli.com/collections/regaly-metalowe |
+
+Тонеры (шаблоны 1–3): ссылка на конкретный тонер, `utm_campaign=tonery`. Комиссия с тонера — копейки; приоритет — кресла, шкафы, сейфы, Leifheit.
 
 Где искать вопросы:
 - **elektroda.pl** → Drukarki, skanery; Komputery → Biuro. Поиск: «toner zamiennik», «jaki tusz», «drukarka nie widzi tonera».

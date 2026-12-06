@@ -158,7 +158,7 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 Факт: ~13 кликов/мес в webePartners, трафика с намерением покупки почти нет.
 1. Владелец: личные сообщения знакомым фирмам (не рассылка) — Claude готовит 2–3 текста.
 2. Claude: Search Console — sitemap, индексация 10.7k страниц; Bing Webmaster.
-3. Claude: 5–10 страниц-подборок под высокий чек/комиссию: кресла (Diablo, Delagear 4.5–7%), szafy metalowe (Jan Nowak 3.5% ~700 zł), BHP (10%), Leifheit (8%). Честные сравнения, rel=sponsored.
+3. [2026-12-06 сделано, СКРЫТЫ до «да» владельца] 10 умных коллекций-подборок (fotele-biurowe-ergonomiczne, szafy-biurowe-na-dokumenty, szafy-socjalne-ubraniowe, szafy-kartotekowe, szafy-warsztatowe, sejfy, biurka, suszarki-leifheit, zestawy-barmanskie, regaly-metalowe; 395 товаров, описания-гайды PL + SEO). Публикация: publishablePublish на Online Store. Ссылки с UTM — docs/marketing/forum-i-grupy.md. Было: Claude: 5–10 страниц-подборок под высокий чек/комиссию: кресла (Diablo, Delagear 4.5–7%), szafy metalowe (Jan Nowak 3.5% ~700 zł), BHP (10%), Leifheit (8%). Честные сравнения, rel=sponsored.
 4. Соцсети/FB-группы для małe firmy: 2–3 полезных поста в неделю по этим нишам.
 5. Платная реклама — только после 1–4, только дорогие товары, бюджет владельца 100–150 zł, аналитика + cookie-баннер до запуска. Картриджи не рекламировать (убыточно).
 6. Публикация LH/JN/DK после отчёта Аргона — с «да» владельца.

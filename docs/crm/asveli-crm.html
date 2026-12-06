@@ -73,6 +73,9 @@ th.n{text-align:right}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 .err{color:var(--bad);font-size:13px}
+.diag summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}
+.diag table{margin-top:8px}
+.diag td{vertical-align:top}
 @media (max-width:640px){.step{grid-template-columns:1fr auto}.step .bar{grid-column:1/-1;grid-row:2}.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
 </style>
@@ -100,6 +103,19 @@ th.n{text-align:right}
       <thead><tr><th>Неделя</th><th class="n">Посетители</th><th class="n">Клики «Kup u dostawcy»</th><th class="n">Заказы</th><th class="n">Комиссия, zł</th><th>Заметка</th></tr></thead>
       <tbody id="weeks"></tbody>
     </table></div>
+    <details class="diag">
+      <summary>Где ломается воронка и что чинить</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>Что видим в цифрах</th><th>Где проблема</th><th>Что делаем</th></tr></thead>
+        <tbody>
+          <tr><td>Посетителей почти нет</td><td>Нас не видят</td><td>Больше ответов на форумах и постов в группах; Search Console и индексация; ссылки только на подборки, не на главную</td></tr>
+          <tr><td>Посетители есть, кликов в магазин мало (меньше 5% от посетителей)</td><td>Страница товара или подборки</td><td>Проверить цену против рынка, фото, понятное описание; заметна ли кнопка «Kup u dostawcy»; совпадает ли товар с тем, что обещали в посте</td></tr>
+          <tr><td>Клики есть, заказов нет (меньше 1 заказа на 100 кликов)</td><td>У партнёра: цена, доставка, магазин</td><td>Вести на других партнёров с лучшей ценой; убрать из подборок товары без наличия; сравнить цену у партнёра с Ceneo</td></tr>
+          <tr><td>Заказы есть, комиссии мало</td><td>Дешёвые товары</td><td>Продвигать дорогое: кресла, шкафы, сейфы, Leifheit (5% от 1000 zł = 50 zł; от тонера за 40 zł = 2 zł)</td></tr>
+          <tr><td>Один источник даёт всё, остальные ноль</td><td>Каналы</td><td>Смотреть метки utm_source в аналитике Shopify; удваивать то, что работает, бросать то, что не даёт кликов 3 недели подряд</td></tr>
+        </tbody>
+      </table></div>
+    </details>
   </section>
 
   <section aria-labelledby="h-partners">
