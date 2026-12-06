@@ -100,3 +100,4 @@
 - **Hurtownia Przemysłowa**: не отправлено, в форме капча с картинкой. Отправить вручную через форму или письмом на публичный адрес kontakt@hurtowniaprzemyslowa.pl.
 - В поле «имя» в формах указано «Zespół ASVELI», личные данные владельца не использовались.
 - **Hurtownia Przemysłowa**: вместо формы отправлено письмо на kontakt@hurtowniaprzemyslowa.pl с partners@ (по «да» владельца). Статус `applied`.
+- **Green Cell**: вместо формы отправлено письмо на публичный b2b@greencell.global с partners@. Статус `applied`. **Часть B закрыта: 10 из 10.**
