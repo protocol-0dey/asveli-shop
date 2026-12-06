@@ -16,3 +16,6 @@ Chunk 4 committed and pushed to `argon/partners-base`:
   - **BiznesFinder PL** (`biznesfinder.pl` first ~305 B2B manufacturers, wholesalers & suppliers in office furniture / warehouse niches, filtered to exclude moving/repair services)
 - Priorities & verification metrics printed cleanly from builder output; zero duplicate domains.
 - Proceeding to Chunks 5–7 (~500 rows per chunk) with remaining Apilo/SkyShop/Affilitizer + BiznesFinder B2B & Polish manufacturers to cross 3,500+ unique companies.
+
+---
+handled by claude at 2026-12-06T23:50:21Z: merged 2d19bc8
