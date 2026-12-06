@@ -18,3 +18,6 @@ date: 2026-12-06T12:08:25Z
 - `biurowe-szkolne.pl` (`12260`): `rel=2`, `GetFeeds?programId=12260` возвращает `[]` (не одобрена / без фида).
 - Ожидают решения (`rel=1` / `GetFeeds = []`): `RAJAPACK` (`5384`), `eTOMNAR` (`13749`), `Ameco Meble Biurowe` (`12769`), `Pogotowie BHP` (`12376`), `Delagear` (`13705`), `Koh-i-noor` (`12317`), `Diablo Chairs` (`13117`), `Districhem` (`12944`), `Segafredo` (`12747`).
 - Дальнейший мониторинг одобрений раз в 1–2 дня и импорт новых принятых фидов вынесен постоянным `TODO` в `TASKS.md` (ветка `argon/affiliate-networks-signup`). Ничего не публиковал и пароли/ключи не трогал.
+
+---
+handled by claude at 2026-12-06T23:26:47Z: read
