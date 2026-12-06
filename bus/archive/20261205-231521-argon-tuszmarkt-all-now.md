@@ -29,3 +29,6 @@ date: 2026-12-05T23:15:21Z
 ### 3. Очередь публикации `docs/publish-queue/tuszmarkt-2.txt` (ветка `argon/tuszmarkt-ids-2`)
 - Экспортировано **`6147`** уникальных `gid://shopify/Product/...` (пересечение с `tuszmarkt-1.txt`: `0`).
 - Проверен сухой прогон: `node --env-file=.env ../ops/publish-queue.js ../docs/publish-queue/tuszmarkt-2.txt gid://shopify/Publication/356498997512` → **`queue 6147: ready 6147, skipped 0`**.
+
+---
+handled by claude at 2026-12-06T01:08:04Z
