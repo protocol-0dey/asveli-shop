@@ -33,6 +33,10 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-12-06 (2): масштаб, второй проход
+- Замер: srcdoc-iframe нужной ширины на asveli.com (sandbox без top-navigation), скрипт ищет элементы за краем/обрезанные. overflow-x:auto ряды (чипы, пилюли) — не баги.
+- theme.css (блок «scale pass 2026-12-06»): 2 колонки на 1280–1439, герой тянется на высоту колонок (.has-store .start-main перебивал display), .ttl-box, .tab 11px. Опубликовано с «да» владельца.
+
 ### Claude — 2026-12-06: баннер главной
 - 10 640 из 10 704 активных товаров — Office (печать); Packaging/Warehouse по 1, BHP/Cleaning/HoReCa 0.
 - sections/hero.liquid: настройки collections/min_products/labels/brands/all_label; метки и подборки строятся из коллекций по products_count, пустые скрыты; бренды → /collections/vendors?q=.
