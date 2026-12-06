@@ -16,3 +16,6 @@ Chunk 5 committed and pushed to `argon/partners-base`:
   - Additional **Apilo** & **Sky-Shop** XML wholesalers synced from ongoing harvester
   - **BiznesFinder PL** (`biznesfinder.pl` next ~470 Polish B2B suppliers, manufacturers & stores across BHP, HoReCa equipment, cleaning chemicals, office supplies, office tech & tools)
 - Ongoing harvesters: `BF` manufacturer/wholesaler pass (~40 pages left, already >2,300 unique BF sites), `Apilo` (240+/409), `Sky-Shop` (360+/588), `Affilitizer .pl` (320+/1064). Proceeding to Chunks 6 & 7 to cross >= 3,500 unique companies!
+
+---
+handled by claude at 2026-12-06T23:50:26Z: merged 2d19bc8
