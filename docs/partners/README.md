@@ -150,3 +150,9 @@
 - Awin: аккаунт издателя ASVELI создан 2026-12-06, publisher ID 3178679 (кабинет открывается; проверка/верификационный платёж — владелец). Заявки в программы ещё не подавали.
 - Convertiser: аккаунт издателя (частный, partners@asveli.com) создан 2026-12-06, кабинет открывается. Нужно: добавить сайт asveli.com, данные для выплат (владелец).
 - Admitad, Tradedoubler, Daisycon: ещё не регистрировались.
+
+## Заявки в программы сетей — одобрено владельцем 2026-12-06
+- webePartners (26): Biurowe-Szkolne, DrTusz, Sklep HP, ale.pl, Koh-i-Noor, SklepFC (Faber-Castell), Diablo Chairs, Delagear, Kupmeble, Rajapack, SuperButelki, Fast Service24, Jan Nowak, Wkretarka, Rojam Store, Pogotowie BHP, AlmaMed, Districhem, Cleangang, Leifheit, Nano24, Segafredo, Garneczki, Kuchnioland, 2drink, (+ Biurwa если есть в webePartners).
+- Awin (8): Proshop PL, Blitzhandel24 PL, MSI PL, Sony PL, GSMnet PL, Zelmer PL, Lampyiswiatlo PL, Abazur PL.
+- Convertiser (3, после одобрения сайта): Akces-markt.pl, Komputronik.pl, Morele.net.
+Статус подачи — ниже по мере выполнения.
