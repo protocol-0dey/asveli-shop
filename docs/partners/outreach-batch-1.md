@@ -99,3 +99,4 @@
 - **Green Cell**: не ушло, сайт ответил «Captcha error». Отправить вручную. Текст в `docs/outreach-drafts/batch1-green-cell.md`.
 - **Hurtownia Przemysłowa**: не отправлено, в форме капча с картинкой. Отправить вручную через форму или письмом на публичный адрес kontakt@hurtowniaprzemyslowa.pl.
 - В поле «имя» в формах указано «Zespół ASVELI», личные данные владельца не использовались.
+- **Hurtownia Przemysłowa**: вместо формы отправлено письмо на kontakt@hurtowniaprzemyslowa.pl с partners@ (по «да» владельца). Статус `applied`.
