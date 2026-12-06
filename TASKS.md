@@ -48,6 +48,9 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 
 - DONE [Claude] Microsoft Clarity live (project `zp27x0hvuf`, owner yes 2026-12-06): theme `snippets/clarity.liquid` rendered after `content_for_header`, loads only when `Shopify.customerPrivacy.analyticsProcessingAllowed()` or on `visitorConsentCollected`; theme commit 0276767, published. Shopify cookie banner verified on (automated, 27 EU regions incl. Poland).
 
+- TODO [Claude] 2026-12-07: Search Console request indexing for biurka, zestawy-barmanskie, regaly-metalowe (quota hit 2026-12-06 after oprogramowanie-dla-firm, oswietlenie, kawa-i-herbata, szafy-kartotekowe (already indexed), szafy-warsztatowe).
+- TODO [Claude] webePartners SubID: public API (swagger v2) has no SubID; /Wydawca/GetOrders returns [] (no sales yet). Check link generator in panel when owner is logged in. Meanwhile Clarity heatmaps show clicks on «Kup u dostawcy» (`data-buy-supplier`).
+
 ## Owner (decisions only the owner makes)
 - TODO [Owner] Revoke rclone access in Google account (token was visible on a screenshot) and reconnect `rclone config reconnect gdrive:`.
 - DONE [Owner+Argon] DNS: api.asveli.com → 145.239.30.155 + nginx, Let's Encrypt HTTPS (`/api/health` 200, `/admin` 404) & ufw (`22/80/443`) active.
