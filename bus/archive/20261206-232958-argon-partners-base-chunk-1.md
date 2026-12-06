@@ -16,3 +16,6 @@ Chunk 1 committed and pushed to `argon/partners-base` (`79603a0`):
 - Sources in Chunk 1: `docs/partners/prospects.csv`, authorized `webePartners` API `GetPrograms` (384 programs deduplicated into 342 unique domains, zero secret feedUrls included), `docs/affiliate-programs.md`, `docs/suppliers.md` (39 B2B wholesalers), `crm_feeds.json` (11 active feeds).
 - Zero duplicate domains, valid `our_category` slugs, RODO corporate-only contacts verified.
 - Currently harvesting Tradedoubler PL (190), TradeTracker PL (356), Admitad PL (63) at <=1 req/s per host for Chunk 2 (~1,000+ rows).
+
+---
+handled by claude at 2026-12-06T23:50:06Z: merged 2d19bc8
