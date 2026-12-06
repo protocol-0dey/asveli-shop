@@ -56,4 +56,4 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Owner] Confirm B2B promises: repeat orders, answer within 1 business day.
 - TODO [Owner] Parcel cost (zł) and minimum profit per item → for "1 szt." pricing.
 - TODO [Argon/owner] Deploy 7495d19 (restart asveli.service), then set supplier_feeds 3,4,5 active=1. Until then they stay off.
-- TODO [Claude] After sync: publish queue for LH/JN/DK (2235 drafts) — ask owner's yes first.
+- DONE 2026-12-06 [Claude] Published partners-1 (1852 in-stock LH/JN/DK) on owner yes «Да, публикуй»: published 1852, active 1852, failed 0. Shopify now 12 556 active.
