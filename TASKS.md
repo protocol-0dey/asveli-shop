@@ -51,3 +51,5 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Owner] Who pays return shipping?
 - TODO [Owner] Confirm B2B promises: repeat orders, answer within 1 business day.
 - TODO [Owner] Parcel cost (zł) and minimum profit per item → for "1 szt." pricing.
+- TODO [Argon/owner] Deploy 7495d19 (restart asveli.service), then set supplier_feeds 3,4,5 active=1. Until then they stay off.
+- TODO [Claude] After sync: publish queue for LH/JN/DK (2235 drafts) — ask owner's yes first.

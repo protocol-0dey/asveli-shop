@@ -170,3 +170,9 @@
 - В Awin есть также Samsung PL, AliExpress PL — не подавали (не было в списке).
 
 **Convertiser**: сайт asveli.com добавлен (ID aXn7NjJxb2), домен подтверждён метатегом в теме (с «да» владельца), статус OCZEKUJĄCA. Akces-markt (4%) и Komputronik (1,5%) — открытые, ссылки после одобрения сайта. Morele.net (0,5%) — заявку можно подать только после одобрения сайта.
+
+### Импорт принятых программ (2026-12-06)
+- supplier_feeds id=3 Leifheit (LH, 519), id=4 Jan Nowak (JN, 851; 45 пропущено invalid_description), id=5 2drink (DK, 865) — webePartners, формат Nokaut → `format=xml` + mapping (offer/name/price/image/producer/availability/url), utf-8, mode=affiliate.
+- Наличие текстом ("out of stock") → 0: правка supplier-feeds.js + test/feed-availability.test.js (commit 7495d19). **Фиды 3–5 стоят active=0**, пока сервер не перезапущен с этим кодом (иначе плановый прогон старым кодом поставит товарам «нет в наличии» неизвестный остаток). После деплоя — включить active=1.
+- Категории: по ключевым словам 250; остальные вручную по профилю магазина: LH→cleaning (436), JN→warehouse/storage (705), DK→horeca/horeca-equipment (844).
+- В Shopify уходят черновиками через плановую синхронизацию. Публикация — только с «да» владельца (очередь docs/publish-queue/).
