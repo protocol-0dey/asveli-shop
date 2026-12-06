@@ -2,9 +2,9 @@
 
 | Сеть | Ссылка | Имя | Статус |
 |---|---|---|---|
-| Facebook | https://www.facebook.com/profile.php?id=61597105927039 | Asveli | создана 2026-12-05; TODO: username `asveli.official` (у FB нет `_`, только точки), кнопка «Learn more» → asveli.com |
+| Facebook | https://www.facebook.com/asveli.official | Asveli | создана 2026-12-05, username задан 2026-12-06 |
 | LinkedIn | — | — | регистрирует владелец |
-| Instagram | https://www.instagram.com/asveli_official/ | @asveli_official | создан 2026-12-06 владельцем; bio и аватар есть. TODO (в приложении): ссылка asveli.com, Business-аккаунт, связь с FB-страницей |
+| Instagram | https://www.instagram.com/asveli_official/ | @asveli_official | создан 2026-12-06; Business, связан с FB-страницей (Business Suite: «Asveli, asveli_official») |
 | Pinterest | — | — | позже |
 | X | — | — | позже |
 | TikTok | — | — | по желанию |
@@ -20,8 +20,8 @@ Instagram зарегистрирован как `@asveli_official`, поэтом
 3. **Редактировать профиль → Страница → Подключить** → выбрать страницу Facebook «Asveli» (вход в FB при этом делаете вы).
 
 ## Иконки в футере сайта (Claude)
-В теме Asveli пока нет настроек соцсетей: в `sections/footer.liquid` и `settings_schema.json` нет полей social. Нужно добавить:
-- поля ссылок в `settings_schema.json`;
-- блок иконок в футер.
-
-Это небольшая правка кода темы. Порядок: собрать ссылки FB, LinkedIn и IG → `git pull` → правка → скриншот владельцу → «да» → публикация.
+Подготовлено 2026-12-06 в теме Asveli как **pending edits**: не сохранено и не опубликовано.
+- Новый сниппет `snippets/social-links.liquid` с иконками FB, IG и LinkedIn, ссылки открываются в новой вкладке (`rel="noopener me"`).
+- `sections/footer.liquid`: сниппет выводится в нижней строке подвала. В настройки секции «Подвал» добавлены поля Facebook, Instagram и LinkedIn. Пустое поле не выводится, LinkedIn пока пуст.
+- Превью: `footer-preview-desktop.webp`, `footer-preview-mobile.webp`.
+- Публикация: только после «да» владельца (theme_commit → theme_publish).
