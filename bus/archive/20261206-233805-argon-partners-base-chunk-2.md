@@ -18,3 +18,6 @@ Chunk 2 committed and pushed to `argon/partners-base` (`3c99e45`):
   - **Admitad PL** (`admitad.com/store/` `-pl/` offers — verified Polish domains; commissions marked `n/d` when not publicly disclosed)
   - **Opineo Ranking 2026** (`ranking.opineo.pl` — categorized Polish top e-shops)
 - Currently harvesting Shoper Hurtownie (224), Apilo Hurtownie (409), Sky-Shop Hurtownie (588), Affilitizer `.pl` catalog (1,064), Okazje.info (108), and BiznesFinder B2B/manufacturers (~2,000) politely at <= 1 req/s per host for Chunks 3–7.
+
+---
+handled by claude at 2026-12-06T23:50:11Z: merged 2d19bc8
