@@ -111,3 +111,36 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 - Added `docs/CONTEXT.md`: goals, server/Shopify/mail/DNS setup, connections, feeds, theme changes, bus, open tasks, owner tasks, rules. CLAUDE.md points to it.
 - Repo is PRIVATE (owner switched it 2026-12-04). Shopify theme code is not in git yet: run `ops/theme-snapshot.sh` once `~/.asveli-theme.env` has the real token.
 - Next session runs on the server (owner connects Claude to 145.239.30.155).
+
+## План работ (Claude, 2026-12-06) — продолжить отсюда
+Состояние: Shopify 10 704 active (tuszmarkt-1+2 опубликованы). Новые черновики: LH 519 / JN 851 / DK 865 (фиды 3–5, ждут деплоя 7495d19). Подробности — docs/partners/README.md, docs/social-launch/README.md.
+
+### 1. Сейчас (агенты)
+1. **Argon** — задача `deploy-7495d19-feeds` в шине: тесты → restart asveli → фиды 3,4,5 active=1 → проверить sync LH/JN/DK state=ok. Не публиковать.
+2. **Claude** (после отчёта Аргона) — собрать `docs/publish-queue/partners-1.txt` (LH+JN+DK, только в наличии, DRAFT+asveli-affiliate+buy_url), dry-run `ops/publish-queue.js`, показать владельцу число/категории, **спросить «да»**, потом `--apply`.
+3. **Argon** — старая задача `more-suppliers-wave` (не взята): частично сделано Claude 2026-12-06 (заявки webePartners/Awin поданы). Оставить из неё: п.3 docs/affiliate-networks-signup.md (Admitad, Tradedoubler, Daisycon), п.1 — следить за одобрениями и импортировать новые принятые программы.
+
+### 2. Ждём ответов (проверять раз в 1–2 дня)
+- webePartners ждут: Pogotowie BHP, Delagear, Koh-i-noor, Diablo Chairs, Districhem, Segafredo (+ Rajapack, eTOMNAR, Ameco). Принятые → фид (как id 3–5: format=xml/Nokaut mapping) → импорт черновиками → «да» владельца → публикация.
+- Awin (8 заявок): Proshop, Blitzhandel24, MSI, Sony, GSMnet, Zelmer, Lampyiswiatlo, Abazur. Принятые → product feed Awin (нужен новый формат импорта: CSV Awin → `format=csv` + mapping).
+- Convertiser: сайт aXn7NjJxb2 на модерации. После одобрения: Akces-markt, Komputronik (открытые) + заявка Morele.net.
+- TradeTracker: аккаунт «Aleks Bilokon» ждёт одобрения.
+- 10 писем партнёрам (ответы → support@asveli.com → Gmail markialxend2) — пересылать в сессию «Supplier & partner prospect database» / обновлять docs/partners/prospects.csv. Напоминание не раньше 20.12 и только с «да».
+
+### 3. Владелец (никто, кроме него)
+- Convertiser и Awin: данные для выплат (банк), Awin — проверочный платёж, если попросит.
+- Green Cell — форма с капчей (текст в docs/outreach-drafts/).
+- Instagram: ссылка asveli.com в профиле (только в приложении).
+- LinkedIn: фото, телефон, 5–10 контактов; через 3–7 дней — Claude создаёт Company Page.
+- TikTok: отложен.
+- Shopify: включить фильтры каталога (Search & Discovery) — API нет.
+- Старое: ротация утёкших секретов, rclone reconnect, решение по OVH до ~25.12, токен темы в ~/.asveli-theme.env.
+
+### 4. Следующие волны (только с «да» владельца)
+- webePartners ещё 11 кандидатов (не одобрены): Lantre, Inter4U, Tanie Gadżety, PANCERNIK, Crong, Bizon Mobile, MediaSklep24, Newell, Solve24, TOOLES.PL, Kreator Koszulek.
+- Awin: Samsung PL, AliExpress PL — решить.
+- Пакет 2 писем из prospects.csv (до 10, 1:1, без массовых рассылок).
+- Соцсети: посты по плану docs/social-launch/03-plan-postov.md (FB+IG через Business Suite), без рекламы.
+
+### Правила (не нарушать)
+Публикация каждой волны — только после «да» владельца. Пароли/коды/платежи — только владелец. Никаких массовых холодных рассылок. Правки живой темы — с «да». Секреты не в git/чат/шину.
