@@ -107,6 +107,11 @@ const cards = [
   ['post-04-kartony.png', 'OPAKOWANIA', ['Jak dobrać', 'karton do', 'wysyłki?'], 'Wymiary wewnętrzne, gramatura, fala'],
   ['post-06-rekawice.png', 'BHP', ['Co znaczą', 'oznaczenia', 'EN 388?'], 'Krótki przewodnik po rękawicach roboczych'],
   ['post-08-czystosc.png', 'CZYSTOŚĆ', ['Lista zakupów', 'do sprzątania', 'biura'], 'Środki, ręczniki, worki, dozowniki'],
+  ['post-05-checklista.png', 'BIURO', ['Checklista', 'zaopatrzenia', 'biura'], 'Papier, tonery, segregatory, środki czystości'],
+  ['post-07-oryginal.png', 'DRUK', ['Oryginał', 'czy zamiennik?', '4 kryteria'], 'Zgodność, wydajność, gwarancja, koszt strony'],
+  ['post-13-brother.png', 'TONERY BROTHER', ['Toner do', 'drukarki', 'Brother?'], 'Wpisz model drukarki i porównaj oferty'],
+  ['post-14-hp.png', 'TONERY HP', ['Toner do', 'drukarki HP?', 'Szukaj po kodzie'], 'Np. 117A, 207A, 59A: kod jest na starym tonerze'],
+  ['post-12-faq.png', 'FAQ', ['Kto sprzedaje,', 'kto wysyła,', 'kto daje fakturę?'], 'Krótko o tym, jak działa ASVELI'],
   ['post-03-jak-dziala.png', 'JAK TO DZIAŁA', ['Porównujesz', 'u nas, kupujesz', 'u dostawcy'], 'Linki partnerskie: ASVELI może otrzymać prowizję'],
 ];
 for (const [n, k, l, f] of cards) save(n, card(k, l, f));
