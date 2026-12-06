@@ -23,8 +23,8 @@
 | https://www.pepper.pl/dyskusji/fotel-biurowy-1193352 | крепкое кресло, ~180 см | fotele-biurowe-ergonomiczne |
 | https://www.pepper.pl/dyskusji/krzeslo-ergonomiczne-1211491 | эргономичное кресло | fotele-biurowe-ergonomiczne |
 | https://www.pepper.pl/dyskusji/krzeslo-biurowe-1133471 | офисное кресло | fotele-biurowe-ergonomiczne |
-| https://www.pepper.pl/dyskusji/fotel-do-pracygier-1252160 | кресло для работы и игр | fotele-gamingowe (Delagear, после публикации) |
-| https://www.pepper.pl/dyskusji/fotel-biurowydo-grania-do-25k-pin-1343642 | кресло для работы/игр | fotele-gamingowe (Delagear) |
+| https://www.pepper.pl/dyskusji/fotel-do-pracygier-1252160 | кресло для работы и игр | fotele-gamingowe |
+| https://www.pepper.pl/dyskusji/fotel-biurowydo-grania-do-25k-pin-1343642 | кресло для работы/игр | fotele-gamingowe |
 | https://www.gry-online.pl/forum/krzeslo-do-komputera/ze101b42d | кресло к компьютеру | fotele-gamingowe / fotele-biurowe |
 | https://www.elektroda.com/rtvforum/topic3391350.html | gaming vs ergonomic, ~1000 zł | fotele-biurowe-ergonomiczne |
 
@@ -36,7 +36,7 @@
 > Przy 8 godzinach dziennie najważniejsze są: regulowane podparcie lędźwiowe (najlepiej z regulacją wysokości), mechanizm synchroniczny i podłokietniki regulowane przynajmniej w pionie. Przy wzroście ~180 cm sprawdź jeszcze maksymalną wysokość siedziska i czy zagłówek da się podnieść. Siatkowe oparcie latem jest dużo przyjemniejsze niż ekoskóra. Zebrałem kilka modeli z tymi cechami w jednym miejscu: https://asveli.com/collections/fotele-biurowe-ergonomiczne?utm_source=pepper&utm_medium=forum&utm_campaign=fotele (to mój katalog, kupujesz bezpośrednio u producenta).
 
 **B. Gaming czy biurowy?**
-> Do samej pracy lepszy jest ergonomiczny z siatką i mechanizmem synchronicznym. Gamingowy ma sens, jeśli dużo odchylasz się do tyłu (oparcie do 150–180°) i lubisz poduszkę pod kark — ale wtedy sprawdź, czy poduszka lędźwiowa ma regulację wysokości, bo w tanich modelach jest tylko luźna poducha. Porównanie obu typów: [LINK do fotele-gamingowe lub fotele-biurowe z utm_campaign=fotele] (mój katalog, linki partnerskie).
+> Do samej pracy lepszy jest ergonomiczny z siatką i mechanizmem synchronicznym. Gamingowy ma sens, jeśli dużo odchylasz się do tyłu (oparcie do 150–180°) i lubisz poduszkę pod kark — ale wtedy sprawdź, czy poduszka lędźwiowa ma regulację wysokości, bo w tanich modelach jest tylko luźna poducha. Porównanie obu typów: https://asveli.com/collections/fotele-gamingowe?utm_source=pepper&utm_medium=forum&utm_campaign=fotele (mój katalog, linki partnerskie).
 
 **C. Szafa na dokumenty do firmy**
 > Do biura wystarczy blacha 0,6–0,8 mm, ważniejsze są regulowane półki pod segregatory A4 i zamek (klucz albo szyfrowy). Szerokość 900 mm mieści ~40 segregatorów na półkę. Jeśli szafa stoi w recepcji, wybierz wersję z frontem w kolorze drewna — wygląda jak zwykły mebel. Kilka modeli: https://asveli.com/collections/szafy-biurowe-na-dokumenty?utm_source=pepper&utm_medium=forum&utm_campaign=szafy-biurowe (to mój katalog).

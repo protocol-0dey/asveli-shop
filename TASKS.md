@@ -58,4 +58,4 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Argon/owner] Deploy 7495d19 (restart asveli.service), then set supplier_feeds 3,4,5 active=1. Until then they stay off.
 - DONE 2026-12-06 [Claude] Published partners-1 (1852 in-stock LH/JN/DK) on owner yes «Да, публикуй»: published 1852, active 1852, failed 0. Shopify now 12 556 active.
 - DONE 2026-12-06 [Claude] Delagear (webePartners 13705, 7%, approved) imported: supplier_feeds id=6 (Nokaut XML, copy of feed 4, prefix DG, active=1), 71 drafts, category office-b2b (28), all synced to Shopify (state ok).
-- TODO [Claude] Publish queue docs/publish-queue/delagear-1.txt (53 in-stock DG drafts; 18 qty=0 excluded) — waits for the owner's yes. After publish: collection fotele-gamingowe (vendor DELAGEAR).
+- DONE 2026-12-06 [Claude] Published delagear-1 (53 in-stock DG) on owner yes «Да, публикуй»: published 53, active 53, failed 0. Collection fotele-gamingowe (title contains "Fotel Gamingowy") created + published.
