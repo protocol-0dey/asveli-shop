@@ -40,3 +40,8 @@
 - 2026-12-06 Instagram @asveli.official → бизнес-аккаунт («Компания») и привязан к FB Page Asveli (Business Suite: «Asveli, asveli.official»). FB username сохранён: https://www.facebook.com/asveli.official (проверено 2026-12-06)
 - 2026-12-06 TikTok отложен владельцем («пока без тт»): @asveli.official не создан. Личный TikTok владельца в Chrome разлогинен (вход паролем — сам владелец).
 - 2026-12-06 LinkedIn: личный профиль владельца создан (social@asveli.com, «Основатель, ASVELI»); Company Page LinkedIn не даёт создать («Функция недоступна») — повторить через 3–7 дней.
+
+## Публикации FB + IG
+- 2026-12-06: пост #1 «Знакомство» опубликован в FB Asveli и IG asveli.official.
+- 2026-12-06: запланирована серия из 7 постов на 2026-12-07…13, 09:00 (офис и печать, ссылки на `/collections/office` и поиск тонеров, пометка «Linki partnerskie»). Тексты в [06-seria-7-dni.md](06-seria-7-dni.md). Без рекламы.
+- Посты про упаковку, BHP и уборку отложены: товары в этих коллекциях в статусе DRAFT, покупатель видит пустые страницы.
