@@ -18,3 +18,6 @@ Chunk 3 committed and pushed to `argon/partners-base`:
   - **Apilo Hurtownie** (`apilo.com/wholesaler-sitemap.xml` — batch 1: ~160/409 XML/IOF/API wholesalers)
   - **Sky-Shop Hurtownie** (`sky-shop.pl/integracje-hurtownie-dropshipping/` — batch 1: ~240/588 XML/CSV wholesalers)
 - Next: Chunk 4 (~2,000 rows) will ingest the remainder of Apilo + Sky-Shop wholesalers, Okazje.info ranking shops, and Affilitizer PL affiliate programs; followed by Chunks 5–7 with BiznesFinder B2B manufacturers/wholesalers/shops to cross 3,500+ unique domains.
+
+---
+handled by claude at 2026-12-06T23:50:16Z: merged 2d19bc8
