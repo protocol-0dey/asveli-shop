@@ -4,15 +4,18 @@
 |---|---|---|---|
 | Facebook | https://www.facebook.com/asveli.official | Asveli | создана 2026-12-05, username задан 2026-12-06 |
 | LinkedIn | — | — | регистрирует владелец |
-| Instagram | https://www.instagram.com/asveli_official/ | @asveli_official | создан 2026-12-06; Business, связан с FB-страницей (Business Suite: «Asveli, asveli_official») |
+| Instagram | https://www.instagram.com/asveli.official/ | @asveli.official | создан 2026-12-06; Business, связан с FB-страницей (Business Suite: «Asveli, asveli.official») |
 | Pinterest | — | — | позже |
 | X | — | — | позже |
 | TikTok | — | — | по желанию |
 
 После того как появится username FB, заменить ссылку на `https://www.facebook.com/asveli.official`, иначе в футере останется длинная ссылка с id.
 
-## Единый ник: `asveli_official`
-Instagram зарегистрирован как `@asveli_official`, поэтому дальше используем этот ник везде вместо `asvelipl`. Проверено 2026-12-06 по публичным страницам: `asveli_official` свободен в X, TikTok, Pinterest и YouTube. В Facebook нельзя использовать `_`, там `asveli.official`, а если занят, то `asveliofficial`. Для LinkedIn адрес остаётся `linkedin.com/company/asveli`.
+## Ник
+**Поправка 2026-12-06:** настоящий ник Instagram `asveli.official` (через точку), а не `asveli_official`. Видно в Business Suite и на instagram.com/asveli.official. Facebook тоже `asveli.official`, так что ник везде одинаковый. Для X, TikTok, Pinterest и YouTube точка в нике недопустима или нежелательна, там `asveli_official` (свободен на 2026-12-06).
+
+### Исходная заметка: `asveli_official`
+Устарело: считалось, что Instagram `asveli_official`. Проверено 2026-12-06 по публичным страницам: `asveli_official` свободен в X, TikTok, Pinterest и YouTube. В Facebook нельзя использовать `_`, там `asveli.official`, а если занят, то `asveliofficial`. Для LinkedIn адрес остаётся `linkedin.com/company/asveli`.
 
 ## Шаги в приложении Instagram (владелец, ~3 мин)
 1. **Профиль → Редактировать → Ссылки → Добавить внешнюю ссылку** → `https://asveli.com`.
@@ -25,3 +28,8 @@ Instagram зарегистрирован как `@asveli_official`, поэтом
 - `sections/footer.liquid`: сниппет выводится в нижней строке подвала. В настройки секции «Подвал» добавлены поля Facebook, Instagram и LinkedIn. Пустое поле не выводится, LinkedIn пока пуст.
 - Превью: `footer-preview-desktop.webp`, `footer-preview-mobile.webp`.
 - Статус: опубликовано, ссылки проверены на живом сайте.
+
+## Опубликованные посты
+| Дата | Пост | Где | Как |
+|---|---|---|---|
+| 2026-12-06 | #1 «Знакомство» + `post-01-start.png` | Facebook Asveli, Instagram asveli.official | Meta Business Suite, по просьбе владельца; от предложения рекламы отказались |

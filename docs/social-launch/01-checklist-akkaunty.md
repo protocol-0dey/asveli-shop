@@ -8,7 +8,7 @@
 ## Общие правила (для всех сетей)
 - **Почта для регистрации:** `social@asveli.com`. Catch-all Cloudflare перешлёт её вам в Gmail, создавать ящик не нужно. Так личный Gmail не светится в настройках страниц, а доступ легко передать, когда появится фирма.
 - **Пароли** храните в менеджере паролей. Включите 2FA (приложение-аутентификатор, не SMS). В чат и в git пароли/коды не присылать.
-- **Ник (handle), обновлено 2026-12-06:** Instagram уже зарегистрирован как `@asveli_official`, поэтому в остальных сетях используем тот же `asveli_official` (в Facebook `asveli.official`). Подробности в `profili.md`. Ниже исходная рекомендация.
+- **Ник (handle), обновлено 2026-12-06:** Instagram и Facebook: `asveli.official`; в X, TikTok, Pinterest, YouTube: `asveli_official`. Подробности в `profili.md`. Ниже исходная рекомендация.
 - **Ник (handle), исходно.** `@asveli` уже занят в X, TikTok, Pinterest и YouTube (проверено 2026-12-05 по публичным страницам, без входа). Предлагаю единый **`asvelipl`**. Он был свободен в X, TikTok, Pinterest, YouTube и Threads.
   - Instagram и Facebook без входа проверить нельзя. Если `asvelipl` занят, запасные варианты по порядку: `asveli.pl`, `asveli_pl`, `asveli.b2b`.
   - На LinkedIn адрес страницы `linkedin.com/company/asveli` выглядел свободным. Займите его.
