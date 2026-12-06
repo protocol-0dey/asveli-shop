@@ -21,6 +21,9 @@ Status: TODO · DOING · DONE · BLOCKED (with reason). Newest at the top of eac
 - TODO [Argon] After the owner connects Shopify: `POST /shopify/sync`.
 
 ## Claude (Shopify theme, collections, menus, platform code)
+- DONE 2026-12-06 [Claude] Home hero reworked and published with owner's yes (theme commit e8684b2e): floating labels are links (collections with ≥20 products sorted by count, then brands HP/Epson/Canon/Brother → /collections/vendors), CTA → /collections/office, honest copy, Popular queries + trust g3 text. Empty collections reappear automatically once drafts are published. Before/after: docs/hero-fix-2026-12-06/.
+- TODO [Claude] Second scale pass (widths 320–1920, zoom 90–150%) on home/collection/product/search/contact/footer — in progress 2026-12-06.
+- TODO [Owner] After Leifheit/Jan Nowak/2drink drafts go live: widen hero text and fix mobile category icons, header search chips, footer Shop list, SEO home title (still list packaging/BHP/HoReCa).
 - DONE 2026-12-05 [Claude] Site audit (docs/site-audit-2026-12-05/README.md), items 1–7 fixed with owner's yes: theme bbce61ce published, empty collections removed from main/catalog menu.
 - TODO [Owner] Search & Discovery → Filters: add Availability, Price, Vendor, Product type (no API).
 - TODO [Claude] Audit items 8–24 (texts of Delivery/Returns/About, policies, newsletter consent, store email, primary language) — need owner decisions.

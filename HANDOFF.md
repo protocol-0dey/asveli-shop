@@ -33,6 +33,11 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Claude — 2026-12-06: баннер главной
+- 10 640 из 10 704 активных товаров — Office (печать); Packaging/Warehouse по 1, BHP/Cleaning/HoReCa 0.
+- sections/hero.liquid: настройки collections/min_products/labels/brands/all_label; метки и подборки строятся из коллекций по products_count, пустые скрыты; бренды → /collections/vendors?q=.
+- index.json: CTA → office, новый текст, Popular-запросы, trust g3. Опубликовано с «да» владельца, проверено на живом сайте.
+
 ### Claude — 2026-12-05 (2): аудит функций сайта
 - Таблица: `docs/site-audit-2026-12-05/README.md` (24 функции). Пункты 1–7 сделаны с «да» владельца, тема опубликована (theme commit bbce61ce).
 - Партнёрские товары больше не попадают в корзину: home-right/hot-deals mini-add, quick view, FBT проверяют `custom.buy_url`.
