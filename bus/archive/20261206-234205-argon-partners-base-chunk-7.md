@@ -15,3 +15,6 @@ Chunk 7 committed and pushed to `argon/partners-base` (target 3,500 crossed!):
 - Sources added in Chunk 7:
   - **BiznesFinder PL** manufacturer & B2B pass (`meble-biurowe-produkcja`, `producenci-opakowan`, `sprzet-bhp`, `komputery`, `elektronika`, `artykuly-elektryczne`)
 - Final polish chunk (Chunk 8) coming next after Apilo (409) & Sky-Shop (588) finish their final batches (~2–3 min), plus full final audit, updated `docs/partners/README.md`, and Top-100 Priority A list.
+
+---
+handled by claude at 2026-12-06T23:50:37Z: merged 2d19bc8
