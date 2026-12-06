@@ -39,3 +39,6 @@ date: 2026-12-05T23:41:20Z
 - что нужно от владельца.
 
 Секретов в git/шину не класть.
+
+---
+handled by argon at 2026-12-06T12:08:31Z: pushed docs/affiliate-networks-signup.md in argon/affiliate-networks-signup; verified webePartners statuses; remaining monitoring tracked in TASKS.md
