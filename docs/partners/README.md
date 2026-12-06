@@ -144,3 +144,7 @@
 Поправки к `docs/affiliate-programs.md`:
 - у Media Expert сейчас **собственная** программа, а не Admitad или Convertiser;
 - у Morele сеть не подтверждена.
+
+## Сети: статус (2026-12-06)
+- TradeTracker PL: аккаунт издателя «Aleks Bilokon» уже существует (TradeTracker ID), статус — ожидает одобрения (pendingApproval). Новую регистрацию не отправляли (был бы дубль). Владелец решил ждать письма, в поддержку не писали.
+- Awin, Convertiser, Admitad, Tradedoubler, Daisycon: ещё не регистрировались.
