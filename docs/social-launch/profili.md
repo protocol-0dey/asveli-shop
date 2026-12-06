@@ -27,7 +27,7 @@
 - Новый сниппет `snippets/social-links.liquid` с иконками FB, IG и LinkedIn, ссылки открываются в новой вкладке (`rel="noopener me"`).
 - `sections/footer.liquid`: сниппет выводится в нижней строке подвала. В настройки секции «Подвал» добавлены поля Facebook, Instagram и LinkedIn. Пустое поле не выводится, LinkedIn пока пуст.
 - Превью: `footer-preview-desktop.webp`, `footer-preview-mobile.webp`.
-- Статус: опубликовано, ссылки проверены на живом сайте.
+- Статус: опубликовано, ссылки проверены на живом сайте. 2026-12-06 ссылка Instagram исправлена на asveli.official (коммит темы a37155d).
 
 ## Опубликованные посты
 | Дата | Пост | Где | Как |
