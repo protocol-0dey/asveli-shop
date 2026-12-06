@@ -180,7 +180,9 @@ function normalise(feed, raw) {
   const title = txt(raw.title, 200); if (!title || title.length < 3) return { ext, error: 'no_title' };
   const pr = pricing(feed, raw); if (!pr) return { ext, error: 'no_price' };
   if (feed.mode === 'affiliate' && !/^https:\/\/[^\s"'<>]{1,990}$/.test(String(raw.url || '').trim())) return { ext, error: 'no_buy_url' };
-  const ean = String(raw.ean || '').replace(/\D/g, ''), stock = num(raw.stock), w = num(raw.weight);
+  // Nokaut-style feeds give availability as text: "out of stock" / "niedostępny" means 0, "in stock" means unknown quantity
+  const textStock = /^\s*(out[\s_-]*of[\s_-]*stock|niedost[eę]pn[yae])\s*$/i.test(String(raw.stock ?? '')) ? 0 : null;
+  const ean = String(raw.ean || '').replace(/\D/g, ''), stock = textStock ?? num(raw.stock), w = num(raw.weight);
   const images = (Array.isArray(raw.images) ? raw.images : []).map(String).filter(u => /^https:\/\/[^\s"'<>]+$/.test(u) && u.length < 240).slice(0, 8);
   while (images.length && JSON.stringify(images).length > 2000) images.pop();
   return { ext, item: {
