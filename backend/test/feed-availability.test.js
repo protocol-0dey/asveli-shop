@@ -18,3 +18,10 @@ test('textual availability: out of stock is 0, in stock is unknown, numbers stay
   assert.equal(item('7').stock, 7);
   assert.equal(item('0').stock, 0);
 });
+
+test('long feed descriptions are cut to the product limit (5000), not rejected', () => {
+  const long = '<p>' + 'Ochrona komputera. '.repeat(2000) + '</p>';
+  const it = sf.normalise(feed, { id: '1', title: 'Bitdefender Total Security', price: '658.05', url: 'https://webep1.com/c/1/x', description: long }).item;
+  assert.ok(it, 'item is produced');
+  assert.equal(it.description.length, 5000);
+});

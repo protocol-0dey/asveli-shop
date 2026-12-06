@@ -186,7 +186,7 @@ function normalise(feed, raw) {
   const images = (Array.isArray(raw.images) ? raw.images : []).map(String).filter(u => /^https:\/\/[^\s"'<>]+$/.test(u) && u.length < 240).slice(0, 8);
   while (images.length && JSON.stringify(images).length > 2000) images.pop();
   return { ext, item: {
-    title, description: txt(raw.description, 20000), cost: pr.cost, price: pr.price, vat: pr.vat,
+    title, description: txt(raw.description, 5000), cost: pr.cost, price: pr.price, vat: pr.vat,
     stock: stock == null ? null : Math.max(0, Math.min(1e7, Math.floor(stock))), ean: /^\d{8,14}$/.test(ean) ? ean : null,
     brand: txt(raw.brand, 60), mpn: txt(raw.mpn, 80), category: txt(raw.category, 60), images,
     // Ceneo gives kg, IOF grams; a mapped feed: a decimal number is kg, a whole number grams
