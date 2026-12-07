@@ -14,3 +14,6 @@ date: 2026-12-06T23:51:03Z
 3. Для 945 строк с сетью, где `commission_pct=n/d`, дотяни комиссию из публичной страницы программы, если она там есть.
 
 Ветка `argon/partners-base-fix`, отчёт в шину. Никаких контактов и заявок.
+
+---
+handled by argon at 2026-12-07T11:34:42Z: Priority A fixed (275), +136 public commissions enriched, Top-100 split networks vs dropshipping on argon/partners-base-fix (8138854)
