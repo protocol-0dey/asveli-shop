@@ -1,0 +1,96 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//asveli//webinary//RU
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:STANDARD
+DTSTART:19701025T030000
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:apma-2026@asveli.com
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Europe/Warsaw:20261209T140000
+DTEND;TZID=Europe/Warsaw:20261209T150000
+SUMMARY:APMA × Awin: Affiliate Marketing in 2027 (EN)
+URL:https://theapma.co.uk/webinars/
+DESCRIPTION:Регистрация: https://theapma.co.uk/webinars/\nВремя уточни на странице регистрации.\nПосле — пришли заметки Claude.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра: APMA × Awin: Affiliate Marketing in 2027 (EN)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 30 минут: APMA × Awin: Affiliate Marketing in 2027 (EN)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:trustluna-2026@asveli.com
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Europe/Warsaw:20261215T110000
+DTEND;TZID=Europe/Warsaw:20261215T120000
+SUMMARY:Trust Luna × Semcore: SEO + Google Ads после праздников (PL) — ГЛАВНЫЙ
+URL:https://aboutmarketing.pl/bezplatny-webinar-trust-luna-x-semcore-po-black-friday-sklep-ma-90-dni-zeby-zamienic-ruch-z-sezonu-w-sprzedaz-w-q1/
+DESCRIPTION:Регистрация: https://aboutmarketing.pl/bezplatny-webinar-trust-luna-x-semcore-po-black-friday-sklep-ma-90-dni-zeby-zamienic-ruch-z-sezonu-w-sprzedaz-w-q1/\n\nПосле — пришли заметки Claude.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра: Trust Luna × Semcore: SEO + Google Ads после праздников (PL) — ГЛАВНЫЙ
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 30 минут: Trust Luna × Semcore: SEO + Google Ads после праздников (PL) — ГЛАВНЫЙ
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:silverbean-2026@asveli.com
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Europe/Warsaw:20261215T133000
+DTEND;TZID=Europe/Warsaw:20261215T140000
+SUMMARY:Silverbean: новые покупатели через партнёрки (EN)
+URL:https://silverbean.com/webinars/find-new-customers-affiliate-budget/
+DESCRIPTION:Регистрация: https://silverbean.com/webinars/find-new-customers-affiliate-budget/\n\nПосле — пришли заметки Claude.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра: Silverbean: новые покупатели через партнёрки (EN)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 30 минут: Silverbean: новые покупатели через партнёрки (EN)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:yoast-2026@asveli.com
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=Europe/Warsaw:20261216T150000
+DTEND;TZID=Europe/Warsaw:20261216T160000
+SUMMARY:Yoast: Introduction to Yoast SEO (EN, по желанию)
+URL:https://yoast.com/webinar/
+DESCRIPTION:Регистрация: https://yoast.com/webinar/\nВремя уточни на странице регистрации.\nПосле — пришли заметки Claude.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Завтра: Yoast: Introduction to Yoast SEO (EN, по желанию)
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Через 30 минут: Yoast: Introduction to Yoast SEO (EN, по желанию)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
