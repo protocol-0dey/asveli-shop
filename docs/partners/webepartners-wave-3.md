@@ -42,3 +42,8 @@
 | 12537 | Store.Godox | фото/студийный свет | 5% |
 | 12111 | irobot.pl | роботы-пылесосы | 4% |
 | 7543 | CLINEO | чистота/дом | 4% |
+
+## Результат (2026-12-08, заявки поданы в браузере владельца после «Да, подавай»)
+- **Одобрены сразу (13):** Kursy Zdalne, Leone, Songea (приглашения); Modern-Decor, Estetyka w drewnie, Deco-Strefa, Plantimax, Inter4U, illuminations.pl, domodes.pl, Luminis, Meble Pumo, Wajdrew. Фиды 17–29 созданы (KZ = 17 пока пустой: каталог не импортирован сетью).
+- **Ждут решения (17):** Fotako, Deco-Wall, Bizon Mobile, TopBuy.eu, RajOgrodnika, WALLY, PANCERNIK, Manufaktura Luster, Galeria Plakatu, TGhome, From Nord, Alfaram, SpiroPrint, Orllo Energy, Store.Godox, iRobot, CLINEO.
+- **Не подавали:** Kreator Koszulek (запрещает сайты сравнения/контентные/поradniki — это мы), Medica-Group (интим-товары, не медицина), PheroStrong, sekrecik.pl.
