@@ -1,0 +1,97 @@
+{%- comment -%}
+  AI-поиск «по потребности»: покупатель пишет, что ему нужно (PL/EN/RU) → бэкенд api.asveli.com/api/ai/search
+  подбирает категории/коллекции и товары нашего каталога и возвращает ссылки. Ключей и секретов здесь НЕТ.
+  Открывается кнопками [data-ai-open] (AI-шар на главной) и кнопкой ✨ в строке поиска шапки.
+  Если AI выключен или лимит исчерпан — бэкенд всё равно отдаёт товары по словам (без AI), окно не ломается.
+  Подключается в layout/theme.liquid вместе с support-chat одной строкой.
+{%- endcomment -%}
+<div class="ai-s" data-ai-s hidden role="dialog" aria-modal="true" aria-labelledby="ai-s-h">
+  <div class="ai-s-back" data-ai-s-close></div>
+  <div class="ai-s-box">
+    <div class="glass" aria-hidden="true"></div>
+    <div class="relative flex items-center gap-3 border-b border-white/10 p-4">
+      <span class="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-aqua-500 to-aqua-300 text-ink-950">{% render 'icon', n: 'spark', class: 'h-4 w-4' %}</span>
+      <b id="ai-s-h" class="min-w-0 flex-1" data-ai-t="title"></b>
+      <button type="button" class="icon-btn" data-ai-s-close aria-label="{{ 'general.close' | t }}">{% render 'icon', n: 'close', class: 'h-4 w-4' %}</button>
+    </div>
+    <form class="relative flex gap-2 p-4 pb-2" data-ai-s-form>
+      <input class="field" maxlength="200" autocomplete="off" data-ai-s-q>
+      <button class="btn !px-4" data-ai-t="go"></button>
+    </form>
+    <div class="relative max-h-[60vh] overflow-y-auto px-4 pb-4" data-ai-s-out aria-live="polite"></div>
+  </div>
+</div>
+<style>
+  .ai-s{position:fixed;inset:0;z-index:240;display:grid;place-items:start center;padding:8vh 12px 12px}
+  .ai-s[hidden]{display:none}
+  .ai-s-back{position:absolute;inset:0;background:rgb(0 0 0/.45);backdrop-filter:blur(4px)}
+  .ai-s-box{position:relative;width:min(640px,100%);border-radius:22px;overflow:hidden;background:var(--glass-bg-m);border:1px solid var(--glass-bd);box-shadow:0 32px 64px -24px rgb(0 0 0/.6)}
+  .ai-s-p{display:flex;gap:.75rem;align-items:center;padding:.55rem .25rem;border-bottom:1px solid rgb(var(--fg)/.06)}
+  .ai-s-p:hover{background:rgb(var(--fg)/.04)}
+  .ai-s-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9999px;color:rgb(var(--aq3))}
+  .ai-s-btn:hover{background:rgb(var(--fg)/.08)}
+</style>
+<script>
+(function () {
+  if (window.__asAiSearch) return; window.__asAiSearch = 1;
+  var API = 'https://api.asveli.com/api/ai/search';
+  var L = (document.documentElement.lang || (window.AS && AS.locale) || 'pl').slice(0, 2);
+  var TX = {
+    ru: { title: 'AI-подбор: опишите, что нужно', go: 'Найти', ph: 'Например: стул для офиса со спинкой', wait: 'Подбираю…', cats: 'Разделы', prods: 'Товары', all: 'Все результаты поиска', none: 'Ничего не нашлось. Попробуйте другими словами.', err: 'Не получилось. Попробуйте ещё раз или воспользуйтесь обычным поиском.', open: 'AI-подбор' },
+    pl: { title: 'Asystent AI: opisz, czego potrzebujesz', go: 'Szukaj', ph: 'Np. krzesło biurowe z oparciem', wait: 'Szukam…', cats: 'Kategorie', prods: 'Produkty', all: 'Wszystkie wyniki', none: 'Nic nie znaleziono. Spróbuj innymi słowami.', err: 'Nie udało się. Spróbuj ponownie lub użyj zwykłej wyszukiwarki.', open: 'Asystent AI' },
+    en: { title: 'AI finder: describe what you need', go: 'Find', ph: 'E.g. an office chair with back support', wait: 'Searching…', cats: 'Categories', prods: 'Products', all: 'All search results', none: 'Nothing found. Try other words.', err: 'Something went wrong. Try again or use the normal search.', open: 'AI finder' }
+  };
+  var T = TX[L] || TX.en;
+  var root = document.querySelector('[data-ai-s]'); if (!root) return;
+  var form = root.querySelector('[data-ai-s-form]'), q = root.querySelector('[data-ai-s-q]'), out = root.querySelector('[data-ai-s-out]');
+  root.querySelectorAll('[data-ai-t]').forEach(function (n) { n.textContent = T[n.getAttribute('data-ai-t')]; });
+  q.placeholder = T.ph; q.setAttribute('aria-label', T.title);
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+  var safe = function (u) { return typeof u === 'string' && u.charAt(0) === '/' && u.charAt(1) !== '/' ? u : '#'; };
+  var rootUrl = ((window.AS && AS.routes && AS.routes.root) || '/').replace(/\/$/, '');
+  var href = function (u) { return esc(rootUrl + safe(u)); };
+  var fmt = function (p) { if (p == null) return ''; try { return new Intl.NumberFormat(L === 'en' ? 'en-GB' : L, { style: 'currency', currency: 'PLN', maximumFractionDigits: 2 }).format(p); } catch (e) { return p + ' zł'; } };
+  var last = null;
+  function open(prefill) {
+    last = document.activeElement; root.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (prefill) q.value = prefill; setTimeout(function () { q.focus(); }, 30);
+    if (prefill) run(prefill);
+  }
+  function close() { root.hidden = true; document.documentElement.style.overflow = ''; if (last && last.focus) last.focus(); }
+  function render(d) {
+    var h = '';
+    if (d.answer) h += '<p class="mb-3 text-sm">' + esc(d.answer) + '</p>';
+    if (d.collections && d.collections.length) h += '<p class="mb-1.5 text-xs text-slate-400">' + esc(T.cats) + '</p><div class="mb-3 flex flex-wrap gap-1.5">' + d.collections.map(function (c) { return '<a class="chip" href="' + href(c.url) + '">' + esc(c.title) + '</a>'; }).join('') + '</div>';
+    if (d.products && d.products.length) h += '<p class="mb-1 text-xs text-slate-400">' + esc(T.prods) + '</p>' + d.products.map(function (p) { return '<a class="ai-s-p" href="' + href(p.url) + '"><span class="min-w-0 flex-1 text-sm line-clamp-2">' + esc(p.title) + '</span><span class="shrink-0 text-xs font-bold text-orange-300">' + esc(fmt(p.price)) + '</span></a>'; }).join('');
+    if (!h) h = '<p class="text-sm text-slate-400">' + esc(T.none) + '</p>';
+    h += '<a class="link-arrow mt-3" href="' + href(d.search_url || ('/search?q=' + encodeURIComponent(q.value))) + '">' + esc(T.all) + ' →</a>';
+    out.innerHTML = h;
+  }
+  var ctl = null;
+  function run(text) {
+    text = String(text || '').trim().slice(0, 200); if (!text) return;
+    out.innerHTML = '<p class="text-sm text-slate-400">' + esc(T.wait) + '</p>';
+    ctl && ctl.abort(); ctl = window.AbortController ? new AbortController() : null;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: text, lang: L }), signal: ctl && ctl.signal })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(render)
+      .catch(function (e) { if (e && e.name === 'AbortError') return; out.innerHTML = '<p class="text-sm text-rose-300">' + esc(T.err) + '</p><a class="link-arrow mt-3" href="' + href('/search?q=' + encodeURIComponent(text)) + '">' + esc(T.all) + ' →</a>'; });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(q.value); });
+  root.addEventListener('click', function (e) { if (e.target.closest('[data-ai-s-close]')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !root.hidden) close(); });
+  // AI-шар на главной ([data-ai-open]) теперь открывает этот подбор вместо подсказки в строке поиска
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ai-open]'); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var s = document.querySelector('[data-search-input]'); open(s && s.value.trim().length > 2 ? s.value.trim() : '');
+  }, true);
+  // кнопка ✨ в строке поиска шапки
+  document.querySelectorAll('form[data-search]').forEach(function (f) {
+    if (f.querySelector('[data-ai-open]')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ai-s-btn'; b.setAttribute('data-ai-open', ''); b.setAttribute('aria-label', T.open); b.title = T.open;
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+    var inp = f.querySelector('[data-search-input]'); if (inp && inp.parentNode === f) inp.insertAdjacentElement('afterend', b); else f.appendChild(b);
+  });
+})();
+</script>

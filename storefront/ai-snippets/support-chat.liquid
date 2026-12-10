@@ -1,0 +1,73 @@
+{%- comment -%}
+  AI-ответы в плавающем чате поддержки (snippets/support-fab). Бэкенд: api.asveli.com/api/ai/support (ключей здесь НЕТ).
+  Пока AI на сервере выключен / лимит исчерпан — ничего не перехватывает: чат работает как раньше (письмо через форму обратной связи).
+  Когда AI включён: отвечает сразу; если нужен человек — кнопка «Передать в поддержку» отправляет переписку письмом
+  через ту же форму обратной связи (нужна почта для ответа). Заказы не принимает и не обрабатывает.
+{%- endcomment -%}
+<script>
+(function () {
+  if (window.__asAiChat) return; window.__asAiChat = 1;
+  var API = 'https://api.asveli.com/api/ai/support';
+  var L = (document.documentElement.lang || (window.AS && AS.locale) || 'pl').slice(0, 2);
+  var TX = {
+    ru: { hello: 'Здравствуйте! Я AI-помощник ASVELI. Спросите о товарах, о том, как проходит покупка у партнёра, или о доставке.', human: 'Передать в поддержку', sent: 'Переписка отправлена в поддержку. Ответим на вашу почту.', fail: 'Не получилось отправить. Напишите на support@asveli.com', mail: 'Укажите почту для ответа (поле выше) и нажмите ещё раз.', err: 'AI сейчас не отвечает. Можно передать вопрос в поддержку.', note: 'Отвечает AI, может ошибаться.' },
+    pl: { hello: 'Dzień dobry! Jestem asystentem AI ASVELI. Zapytaj o produkty, o to, jak wygląda zakup u partnera, albo o dostawę.', human: 'Przekaż do obsługi', sent: 'Rozmowa wysłana do obsługi. Odpowiemy na Twój e-mail.', fail: 'Nie udało się wysłać. Napisz na support@asveli.com', mail: 'Podaj e-mail do odpowiedzi (pole wyżej) i kliknij ponownie.', err: 'AI teraz nie odpowiada. Możesz przekazać pytanie do obsługi.', note: 'Odpowiada AI, może się mylić.' },
+    en: { hello: 'Hi! I am the ASVELI AI assistant. Ask about products, how buying from our partner shops works, or delivery.', human: 'Send to support', sent: 'Conversation sent to support. We will reply by e-mail.', fail: 'Could not send. Please write to support@asveli.com', mail: 'Enter your e-mail for the reply (field above) and click again.', err: 'The AI is not answering right now. You can send your question to support.', note: 'Answers by AI, may be wrong.' }
+  };
+  var T = TX[L] || TX.en, KEY = 'asveli.aichat';
+  var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+  var safe = function (u) { return typeof u === 'string' && u.charAt(0) === '/' && u.charAt(1) !== '/' ? u : '#'; };
+  var rootUrl = ((window.AS && AS.routes && AS.routes.root) || '/').replace(/\/$/, '');
+  var get = function () { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  var put = function (l) { try { localStorage.setItem(KEY, JSON.stringify(l.slice(-40))); } catch (e) {} };
+  var enabled = false;
+  fetch(API.replace('/support', '/status')).then(function (r) { return r.json(); }).then(function (d) { enabled = !!(d && d.enabled); if (enabled) boot(); }).catch(function () {});
+
+  function boot() {
+    var wrap = document.querySelector('[data-fab]'); if (!wrap) return;
+    var chat = wrap.querySelector('[data-chat]'); if (!chat) return;
+    var logEl = chat.querySelector('[data-chat-log]'), input = chat.querySelector('[data-chat-input]'), compose = chat.querySelector('[data-chat-compose]');
+    var cf = chat.querySelector('[data-chat-form]'), mail = chat.querySelector('[data-chat-email]');
+    var online = wrap.querySelector('.text-emerald-300'); if (online) online.textContent = T.note;
+    var log = get(); if (!log.length) log = [{ who: 'bot', t: T.hello }];
+    var busy = false;
+    function draw() {
+      logEl.innerHTML = log.map(function (m, i) {
+        var h = '<div class="bub ' + (m.who === 'me' ? 'bub-me' : 'bub-bot') + '">' + esc(m.t);
+        if (m.p && m.p.length) h += '<span class="mt-2 block space-y-1">' + m.p.map(function (p) { return '<a class="block underline underline-offset-2" href="' + esc(rootUrl + safe(p.url)) + '">' + esc(p.title) + '</a>'; }).join('') + '</span>';
+        if (m.esc && i === log.length - 1) h += '<button type="button" class="chip mt-2" data-ai-human>' + esc(T.human) + '</button>';
+        return h + '</div>';
+      }).join('') + (busy ? '<div class="bub bub-bot typing"><i></i><i></i><i></i></div>' : '');
+      logEl.scrollTop = logEl.scrollHeight; put(log);
+    }
+    function ask(text) {
+      text = String(text || '').trim().slice(0, 600); if (!text || busy) return;
+      log.push({ who: 'me', t: text }); busy = true; draw();
+      var msgs = log.filter(function (m) { return m.t && !m.local; }).slice(-8).map(function (m) { return { role: m.who === 'me' ? 'user' : 'assistant', content: m.t }; });
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: msgs }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || d.enabled === false || !d.reply) log.push({ who: 'bot', t: T.err, esc: true, local: true });
+          else log.push({ who: 'bot', t: d.reply, p: d.products || [], esc: !!d.escalate });
+        })
+        .catch(function () { log.push({ who: 'bot', t: T.err, esc: true, local: true }); })
+        .then(function () { busy = false; draw(); });
+    }
+    function handOff() {
+      if (!cf) return;
+      if (mail) { if (!/.+@.+\..+/.test(mail.value)) { mail.focus(); mail.classList.add('!border-rose-400'); log.push({ who: 'bot', t: T.mail, local: true }); draw(); return; } mail.classList.remove('!border-rose-400'); cf.querySelector('[data-chat-mail]').value = mail.value; }
+      cf.querySelector('[data-chat-body]').value = log.filter(function (m) { return !m.local; }).slice(-16).map(function (m) { return (m.who === 'me' ? 'Клиент: ' : 'AI: ') + m.t; }).join('\n\n').slice(0, 5000);
+      fetch(cf.action, { method: 'POST', body: new FormData(cf) }).then(function (r) { return r.ok; }).catch(function () { return false; })
+        .then(function (ok) { log.push({ who: 'bot', t: ok ? T.sent : T.fail, local: true }); draw(); });
+    }
+    // перехватываем отправку раньше обработчика темы (фаза захвата) — тема в этом режиме письмо не шлёт
+    document.addEventListener('submit', function (e) { if (e.target !== compose) return; e.preventDefault(); e.stopImmediatePropagation(); var v = input.value; input.value = ''; ask(v); }, true);
+    document.addEventListener('click', function (e) {
+      var q = e.target.closest('[data-chat-quick-q]'); if (q && chat.contains(q)) { e.preventDefault(); e.stopImmediatePropagation(); ask(q.textContent); return; }
+      if (e.target.closest('[data-ai-human]') && chat.contains(e.target)) { handOff(); return; }
+      if (e.target.closest('[data-fab-toggle]')) setTimeout(draw, 0);   // тема рисует свой журнал при первом открытии — перерисовываем свой
+    }, true);
+    draw();
+  }
+})();
+</script>

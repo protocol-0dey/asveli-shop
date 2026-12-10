@@ -29,6 +29,7 @@ app.get('/feeds/:token/:kind', (req, res) => {
 });
 app.use(require('./services/mailer').publicRouter());       // unsubscribe page/one-click and the mail service's event webhook
 app.use(require('./routes/public'));
+app.use(require('./routes/ai-public'));                         // storefront AI search + support chat (off unless AI_PUBLIC=1 and ANTHROPIC_API_KEY are set)
 require('./modules');                                          // table definitions only (no admin routes/sessions): the order service and the storefront share them
 app.use(require('./routes/store'));
 app.use(require('./routes/seller'));
