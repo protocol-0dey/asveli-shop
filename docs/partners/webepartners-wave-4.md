@@ -51,4 +51,4 @@
 Не подано (3): Laurastar, RoboJet, FoodSaver — кнопка не сработала, повторить вручную.
 
 ## Awin
-Приглашение от Cybercart.pl (Awin 126569): e-rowery, hulajnogi, fitness, dom; 5%, cookie 30 дней, есть фид. Принять = согласиться с условиями → нужно «да» владельца.
+Cybercart.pl (Awin 126569): ПРИНЯТО 2026-12-10 по «Да, принимай» владельца (статус Joined). e-rowery, hulajnogi, fitness, dom; 5%, cookie 30 дней. Следующий шаг: фид товаров через Awin «Create-a-Feed» (нужен ключ фида, вводит владелец; в git/чат не класть).
