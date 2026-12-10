@@ -44,3 +44,11 @@
 | 13130 | BOTANIC | 3 | Ogród | garden |
 
 Статус волны 3 на 2026-12-09: одобрены TOOLES, Stadler Form, Classbach, PLAUD, Manufaktura Luster (импортированы, фиды 30–34); Orllo Energy отказал; 17 ждут ответа.
+
+## Результат подачи (2026-12-10)
+Одобрены сразу (11): Witt, Sportservice, Animax, Ogrodzenia24, NEXUS, Homms, Belluna, Myeko, Aiper, zlewozmywak.pl, bizzotto-meble.pl.
+Ждут ответа (22): Aluramy, omegasoft, Crock-Pot, Breville, domodeo24, Sklep Kohersen, Jagadżet, scyzoryki.net, MediaSklep24, Sigma Foto, Dekorujsciany, BOTANIC, Zabudowa AGD, MARAT, Ekagro, Kodak, AgfaPhoto, Meteor, Kryształy3D, Ministerstwo Gadżetów, MARBO-SPORT, helios-szklo.
+Не подано (3): Laurastar, RoboJet, FoodSaver — кнопка не сработала, повторить вручную.
+
+## Awin
+Приглашение от Cybercart.pl (Awin 126569): e-rowery, hulajnogi, fitness, dom; 5%, cookie 30 дней, есть фид. Принять = согласиться с условиями → нужно «да» владельца.
