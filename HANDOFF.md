@@ -36,7 +36,7 @@ If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owne
 ### Argon — 2026-12-14: бэкап БД 64k товаров, аудит guard.maintenance и +7 одобрений webePartners
 - Fixed silent cron bug in `ops/backup-db-daily.sh` & `~/.local/bin/asveli-db-backup.sh` (`$USER` unbound under `set -u` in cron) and uploaded MD5-verified backup `asveli-2026-12-14_0643.db.zst` (`53.4 MB`, `64 252` products) to `gdrive:AWS-shop-server-backup/asveli-db/`.
 - Checked MCP & store health: `guard.maintenance=true` since `2026-12-10` (`price_crash` on affiliate feed markdowns `#18597..` Leone & `#467..` tuszmarkt) — `/api/store/*` returns `503` and Shopify push is paused (`342` unlinked) until owner lifts maintenance in admin.
-- Checked `webePartners` (`id=3`, `GetOrders=[]`): **7 newly approved programs** with live XML feeds ready (`55 042` offers: `MARAT` 44 401, `TopBuy.eu` 5014, `Dekorujsciany` 2244, `SpiroPrint` 1987, `Deco-Wall` 814, `Aluramy` 539, `BOTANIC` 43); `eTOMNAR`/`Kursy Zdalne` still `503`, `RAJAPACK` pending.
+- Imported **6 newly approved `webePartners` feeds (`id=46..51`, `active=1`)** as drafts (`10 641` created, `0` errors: `TB` TopBuy.eu 5014, `DY` Dekorujsciany 2244, `SP` SpiroPrint 1987, `DW` Deco-Wall 814, `AR` Aluramy 539, `BT` BOTANIC 43; DB now `74 893` products) and ran `/catalog/autocat` (`+11 971` placed; `ORDER BY id LIMIT 5000` saturates at `4998` unplaced before `id 69880`). `MARAT` (`13205`, 44 401 offers / 147 MB) held pending owner confirmation.
 - Checked `theme-snapshots` task in `bus/`: `~/.asveli-theme.env` still contains a 4-char placeholder (awaits owner's `shptka_…` token).
 
 ### Claude — 2026-12-06 (2): масштаб, второй проход
