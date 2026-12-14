@@ -116,7 +116,7 @@ module.exports.seed = () => cats.seed();
 module.exports.routes = (r, h) => {
   r.post('/catalog/autocat', h.need('products.write'), h.wrap(async (req, res) => {
     const b = req.body || {};
-    const out = await require('../services/autocat').run({ limit: b.limit, all: !!b.all, dry: !!b.dry });
+    const out = await require('../services/autocat').run({ limit: b.limit, after_id: b.after_id, all: !!b.all, dry: !!b.dry });
     require('../db').audit(req, 'catalog.autocat', `placed ${out.placed}/${out.checked}${out.dry ? ' (dry)' : ''}`, req.user.username);
     res.json(out);
   }));

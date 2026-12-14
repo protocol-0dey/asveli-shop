@@ -164,6 +164,15 @@ test('AI placement files unplaced products into shop nodes only, never overwrite
   // the storefront sees the AI placement at once
   const r2 = (await api('GET', '/api/store/search?cat=packaging')).body;
   assert.ok(r2.items.some(i => i.slug === `p-${a.id}` || i.title.startsWith('Folia stretch 23')));
+  // after_id pages past earlier unplaced rows and places Polish partner keywords (TopBuy/MARAT)
+  const ph1 = await product({ title: 'Pancerne etui Samsung Galaxy S24 MagSafe', category: 'NOWA: ETUI SAMSUNG' });
+  const ph2 = await product({ title: 'Szkło hartowane na ekran iPhone 15 Pro', category: 'NOWA: SZKŁO IPHONE' });
+  const brg = await product({ title: '6207 C3 SKF łożysko kulkowe zwykłe', category: 'Łożyska' });
+  const paged = await ok(owner, 'POST', '/catalog/autocat', { limit: 100, after_id: pc.id });
+  assert.ok(paged.after_id === pc.id && paged.last_id >= brg.id && paged.placed >= 3, JSON.stringify(paged));
+  assert.equal(cs((await get(ph1.id)).category_id), 'phone-accessories');
+  assert.equal(cs((await get(ph2.id)).category_id), 'phone-accessories');
+  assert.equal(cs((await get(brg.id)).category_id), 'tools');
 });
 
 test('delivery is free for the buyer on every order, even one item; a Shopify product CSV imports as is', async () => {

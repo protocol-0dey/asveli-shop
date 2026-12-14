@@ -21,11 +21,11 @@ const SYSTEM = list => `You file marketplace products into a category tree. For 
   + `Answer JSON only: {"items":[{"id":<product id>,"slug":"<slug>"|null}]}.\nCategories (slug: path):\n${list.map(c => `${c.slug}: ${c.path}`).join('\n')}`;
 
 // products nobody placed by hand; `all` also re-checks earlier AI answers (after the tree changed)
-const pending = (limit, all) => db.prepare(`SELECT id, title, brand FROM m_products WHERE ${all ? "(category_id IS NULL OR category_source='ai')" : 'category_id IS NULL'} ORDER BY id LIMIT ?`).all(limit);
+const pending = (limit, all, afterId) => db.prepare(`SELECT id, title, brand, category FROM m_products WHERE ${all ? "(category_id IS NULL OR category_source='ai')" : 'category_id IS NULL'} AND id>? ORDER BY id LIMIT ?`).all(afterId, limit);
 
 async function classify(rows, list) {
   const allowed = new Set(list.map(c => c.slug));
-  const mock = () => ({ items: rows.map(r => { const id = cats.place({ title: r.title }); return { id: r.id, slug: id ? cats.tree().byId.get(id).slug : null }; }) });
+  const mock = () => ({ items: rows.map(r => { const id = cats.place({ title: r.title, category: r.category }); return { id: r.id, slug: id ? cats.tree().byId.get(id).slug : null }; }) });
   const user = JSON.stringify({ products: rows.map(r => ({ id: r.id, title: String(r.title).slice(0, 200), brand: r.brand || undefined })) });
   const out = await ai.json('categorize', SYSTEM(list), user, mock);
   const items = Array.isArray(out?.items) ? out.items : [];
@@ -34,9 +34,10 @@ async function classify(rows, list) {
   return res;
 }
 
-async function run({ limit = 400, all = false, dry = false } = {}) {
+async function run({ limit = 400, after_id = 0, all = false, dry = false } = {}) {
   limit = Math.max(1, Math.min(Number(limit) || 400, 5000));
-  const list = targets(), rows = pending(limit, !!all), t = cats.tree();
+  const afterId = Math.max(0, Math.floor(Number(after_id) || 0));
+  const list = targets(), rows = pending(limit, !!all, afterId), t = cats.tree();
   const upd = db.prepare("UPDATE m_products SET category_id=?, category_source='ai', updated_at=? WHERE id=? AND (category_id IS NULL OR category_source='ai')");
   let placed = 0, failed = 0; const sample = [], by = {};
   for (let i = 0; i < rows.length; i += BATCH) {
@@ -50,7 +51,8 @@ async function run({ limit = 400, all = false, dry = false } = {}) {
     }
   }
   if (!dry && placed) try { require('../store/catalog').invalidate(); } catch { /* storefront not loaded */ }
-  return { checked: rows.length, placed, unplaced: rows.length - placed - failed, failed, dry: !!dry, mock: ai.isMock(), by, sample,
+  const last_id = rows.length ? rows[rows.length - 1].id : afterId;
+  return { checked: rows.length, placed, unplaced: rows.length - placed - failed, failed, dry: !!dry, mock: ai.isMock(), after_id: afterId, last_id, by, sample,
     left: db.prepare('SELECT COUNT(*) n FROM m_products WHERE category_id IS NULL').get().n };
 }
 
