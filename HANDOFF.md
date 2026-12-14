@@ -33,6 +33,12 @@ cd backend && npm ci && npm test && (restart the admin service the way it was st
 If tests fail: do not restart, write it in TASKS.md as BLOCKED and tell the owner.
 
 ## 4. Session log (newest first, 3–6 lines each)
+### Argon — 2026-12-14: бэкап БД 64k товаров, аудит guard.maintenance и +7 одобрений webePartners
+- Fixed silent cron bug in `ops/backup-db-daily.sh` & `~/.local/bin/asveli-db-backup.sh` (`$USER` unbound under `set -u` in cron) and uploaded MD5-verified backup `asveli-2026-12-14_0643.db.zst` (`53.4 MB`, `64 252` products) to `gdrive:AWS-shop-server-backup/asveli-db/`.
+- Checked MCP & store health: `guard.maintenance=true` since `2026-12-10` (`price_crash` on affiliate feed markdowns `#18597..` Leone & `#467..` tuszmarkt) — `/api/store/*` returns `503` and Shopify push is paused (`342` unlinked) until owner lifts maintenance in admin.
+- Checked `webePartners` (`id=3`, `GetOrders=[]`): **7 newly approved programs** with live XML feeds ready (`55 042` offers: `MARAT` 44 401, `TopBuy.eu` 5014, `Dekorujsciany` 2244, `SpiroPrint` 1987, `Deco-Wall` 814, `Aluramy` 539, `BOTANIC` 43); `eTOMNAR`/`Kursy Zdalne` still `503`, `RAJAPACK` pending.
+- Checked `theme-snapshots` task in `bus/`: `~/.asveli-theme.env` still contains a 4-char placeholder (awaits owner's `shptka_…` token).
+
 ### Claude — 2026-12-06 (2): масштаб, второй проход
 - Замер: srcdoc-iframe нужной ширины на asveli.com (sandbox без top-navigation), скрипт ищет элементы за краем/обрезанные. overflow-x:auto ряды (чипы, пилюли) — не баги.
 - theme.css (блок «scale pass 2026-12-06»): 2 колонки на 1280–1439, герой тянется на высоту колонок (.has-store .start-main перебивал display), .ttl-box, .tab 11px. Опубликовано с «да» владельца.

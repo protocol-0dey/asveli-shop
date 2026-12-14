@@ -5,9 +5,11 @@
 set -Eeuo pipefail
 
 umask 077
+export PATH="/usr/local/bin:/usr/bin:/bin:${PATH:-}"
+ME_USER="${USER:-${LOGNAME:-$(id -un)}}"
 DB="${ASVELI_DB:-$HOME/asveli-shop/backend/data/asveli.db}"
 REMOTE_DIR="${ASVELI_DB_REMOTE:-gdrive:AWS-shop-server-backup/asveli-db}"
-WORK_DIR="${ASVELI_DB_WORK:-/var/tmp/asveli-db-backup-$USER}"
+WORK_DIR="${ASVELI_DB_WORK:-/var/tmp/asveli-db-backup-$ME_USER}"
 LOG_DIR="$HOME/.local/state"
 LOG_FILE="$LOG_DIR/asveli-db-backup.log"
 
@@ -17,6 +19,7 @@ chmod 700 "$WORK_DIR"
 log() {
   printf '%s  %s\n' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "$*" | tee -a "$LOG_FILE"
 }
+trap 'rc=$?; log "ERROR: backup failed at line $LINENO (exit $rc)"; exit $rc' ERR
 
 [ -f "$DB" ] || { log "ERROR: database not found at $DB"; exit 1; }
 
