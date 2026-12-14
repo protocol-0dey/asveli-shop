@@ -80,7 +80,7 @@ function scan() {
     if (z.length) n += incident('price_zero', `Цена 0 у ${z.length} товар(ов) в продаже`, z.slice(0, 5).map(p => `#${p.id} ${p.title}`).join(', '), 'zero:' + z.map(p => p.id).slice(0, 20).join(','));
   }
   if (c.price_crash) {
-    const crash = db.prepare('SELECT DISTINCT product_id FROM m_price_history WHERE created_at>? AND old_price>0 AND new_price*100 <= old_price*(100-?)').all(now - 10 * 60e3, c.crash_pct);
+    const crash = db.prepare("SELECT DISTINCT h.product_id FROM m_price_history h JOIN m_products p ON p.id=h.product_id WHERE h.created_at>? AND h.old_price>0 AND h.new_price*100 <= h.old_price*(100-?) AND COALESCE(p.offer_type,'own')<>'affiliate'").all(now - 10 * 60e3, c.crash_pct);
     if (crash.length >= c.crash_count) n += incident('price_crash', `Цены упали на ≥${c.crash_pct}% у ${crash.length} товаров за 10 минут`, 'товары: ' + crash.slice(0, 10).map(x => '#' + x.product_id).join(', '), 'crash:' + Math.floor(now / 600e3));
   }
   if (c.order_zero) {

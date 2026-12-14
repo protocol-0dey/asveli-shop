@@ -80,6 +80,21 @@ test('price guard: no zero prices and no ≥50 % cuts by hand without confirmati
   assert.notEqual((await fetch(T.base + '/api/store/catalog')).status, 503);
 });
 
+test('price_crash guard ignores ≥50 % supplier markdowns on affiliate products while still protecting own products', async () => {
+  for (let i = 0; i < 4; i++) {
+    const ap = await mk({ price: 10000, offer_type: 'affiliate', buy_url: `https://partner.example/p-${i}` });
+    await ok(owner, 'PATCH', `/m/products/${ap.id}`, { price: 3000, price_confirm: true });
+  }
+  assert.equal((await ok(owner, 'POST', '/guard/scan')).maintenance, false, 'affiliate promo cuts must not trip price_crash');
+  for (let i = 0; i < 3; i++) {
+    const op = await mk({ price: 10000, offer_type: 'own' });
+    await ok(owner, 'PATCH', `/m/products/${op.id}`, { price: 4000, price_confirm: true });
+  }
+  const tripped = await ok(owner, 'POST', '/guard/scan');
+  assert.equal(tripped.maintenance, true); assert.equal(tripped.rule, 'price_crash');
+  assert.equal((await ok(owner, 'POST', '/guard/maintenance', { on: false })).maintenance, false);
+});
+
 test('AI service catalog: pick a service, models come from the live list (free ones first), keys are kept per service', async () => {
   const v0 = await ok(owner, 'GET', '/ai/settings'); assert.ok(v0.services.length >= 10); assert.ok(v0.services.find(s => s.id === 'openrouter').oauth);
   const m = await ok(owner, 'POST', '/ai/settings/models', { service: 'groq', apiKey: 'gsk_test_key_12345' });
